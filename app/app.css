@@ -1,0 +1,97 @@
+/*
+  Tailwind and the app's design tokens. The rules for using them are in skills.md.
+  The landing page has its own sheets (see routes/home.tsx) and shares the fonts and colours, not this file.
+*/
+@import "tailwindcss";
+
+/*
+  Tier 1: the three colours everything is mixed from. Never use these in a component. They are Ink's dark
+  three in public/assets/product/theme.css: change both together.
+*/
+:root {
+  --ground: #0c0c0c;
+  --ink: #f3f3f1;
+  --tint: #5a97ff;
+}
+
+/*
+  Tier 2: what components use, named by job. Tailwind's own colours, text sizes and radii are switched off,
+  so only these exist. A new colour is a new mix of the three, never a new hue.
+  bg-*, text-* and border-* names are separate: a border colour cannot become text.
+*/
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --background-color-screen: var(--ground);
+  --background-color-surface: color-mix(in oklab, var(--ink) 6%, var(--ground));
+  --background-color-raised: color-mix(in oklab, var(--ink) 11%, var(--ground));
+  --background-color-raised-hover: color-mix(in oklab, var(--ink) 25%, var(--ground));
+  --background-color-raised-active: color-mix(in oklab, var(--ink) 17%, var(--ground));
+  --background-color-action: var(--ink);
+  --background-color-action-hover: color-mix(in oklab, var(--ink) 84%, var(--ground));
+  --background-color-danger: var(--ink);
+  --background-color-added: color-mix(in oklab, var(--tint) 18%, var(--ground));
+  --background-color-removed: color-mix(in oklab, var(--ink) 11%, var(--ground));
+  --background-color-scrim: rgb(0 0 0 / 0.6);
+
+  --text-color-primary: var(--ink);
+  --text-color-secondary: color-mix(in oklab, var(--ink) 84%, var(--ground));
+  --text-color-muted: color-mix(in oklab, var(--ink) 67%, var(--ground));
+  --text-color-disabled: color-mix(in oklab, var(--ink) 48%, var(--ground));
+  --text-color-inverse: var(--ground);
+  --text-color-success: var(--tint);
+  --text-color-danger: var(--ink);
+
+  --border-color-separator: color-mix(in oklab, var(--ink) 17%, var(--ground));
+  --border-color-edge: color-mix(in oklab, var(--ink) 25%, var(--ground));
+  --border-color-control: color-mix(in oklab, var(--ink) 48%, var(--ground));
+  --border-color-danger: var(--ink);
+
+  --outline-color-focus: var(--tint);
+
+  /* "Now": the playhead and the selected item, nothing else. The brightest, so it shows over a playing clip */
+  --color-now: var(--ink);
+
+  /* The timeline. Every clip is one part; only the voice takes the tint */
+  --background-color-clip: color-mix(in oklab, var(--ink) 11%, var(--ground));
+  --background-color-clip-playing: color-mix(in oklab, var(--ink) 25%, var(--ground));
+  --color-wave: color-mix(in oklab, var(--tint) 78%, var(--ground));
+  --color-wave-playing: var(--tint);
+
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-time: 11px;
+  --text-time--line-height: 16px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-ui: 13px;
+  --text-ui--line-height: 18px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-title: 20px;
+  --text-title--line-height: 28px;
+
+  --radius-clip: 4px;
+  --radius-control: 8px;
+  --radius-field: 8px;
+  --radius-panel: 12px;
+
+  --shadow-float: 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.45);
+
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* The editor's frame, as h-topbar, w-library and so on */
+  --spacing-topbar: 48px;
+  --spacing-controls: 48px;
+  --spacing-library: 264px;
+  --spacing-agent: 344px;
+  --spacing-timeline: 260px;
+  --spacing-ruler: 24px;
+  --spacing-lane-video: 96px;
+  --spacing-lane-voice: 48px;
+  --spacing-lane-captions: 32px;
+}

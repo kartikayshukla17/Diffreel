@@ -1,0 +1,69 @@
+/* The hero: words centred on the left, the editor rising from the foot of the screen on the right.
+   Its ground is two ridges (hero-ridges.tsx) in one sky wash from theme.css: plain under the header,
+   tinted at the foot, where the next section's plain ground cuts the window. */
+.hero.hero--editor {
+  overflow: clip;
+  padding-block: var(--nav) 0;
+  background: var(--wash-from);
+}
+.hero--editor > .wrap { position: relative; z-index: 1; }
+
+/* Never narrower than 960px, so a phone sees part of the slopes, not all of them squeezed into peaks */
+.hero-ridges { position: absolute; inset: var(--nav) auto 0 0; width: 100%; min-width: 960px; max-width: none; height: calc(100% - var(--nav)); pointer-events: none; }
+.hero-ridges svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.hero-pixels { position: absolute; inset: 0 auto auto 0; }
+.ridge-plain { stop-color: var(--wash-from); }
+.ridge-sky { stop-color: var(--wash-cool); }
+.ridge-haze { stop-color: color-mix(in oklab, var(--wash-cool) 60%, var(--wash-from)); }
+.hero--editor .hero-text { display: grid; grid-template-columns: minmax(0, 408px) minmax(0, 1fr); column-gap: 40px; height: 100%; }
+
+.hero--editor .hero__text { align-self: center; padding-block: var(--s-6); }
+.hero--editor h1 { font-size: clamp(44px, 1.9vw + 33.4px, 62px); line-height: 1.04; text-wrap: balance; }
+.hero--editor .hero__lead { max-width: 60ch; line-height: 1.5; color: var(--ink-soft, var(--ink)); text-wrap: pretty; }
+.hero--editor .hero__proof { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+
+/* "Works with" stays, the agent changes: the old name leaves upwards, quickly, as the next one rises in */
+.works { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: var(--s-6); font-size: var(--t-body); line-height: 24px; }
+.works__label { color: var(--muted); }
+.works__names { display: grid; }
+.works__name { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 500; opacity: 0; transform: translateY(8px); }
+.works__name svg { width: 20px; height: 20px; flex: none; }
+.works__name[data-state="on"] { opacity: 1; transform: none; transition: opacity .24s cubic-bezier(.23, 1, .32, 1) .08s, transform .24s cubic-bezier(.23, 1, .32, 1) .08s; }
+.works__name[data-state="out"] { transform: translateY(-8px); transition: opacity .14s ease-out, transform .14s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .works__names { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .works__name, .works__name[data-state] { opacity: 1; transform: none; transition: none; }
+}
+
+/* The stage keeps its 800:664 shape inside the desktop (78px above it, 28px each side), so a low window
+   makes it narrower and it never reaches the header. Under 620px it would turn into its phone design */
+.hero--editor .hero__art {
+  align-self: end; justify-self: end; overflow: visible; height: auto; min-height: 0; border-radius: 0; background: none;
+  width: min(100%, max(620px, (100svh - var(--nav) - 110px) * 800 / 664 + 56px));
+}
+
+/* The desktop starts 32px under the header at every window size: where the window cannot grow any wider,
+   the photo shows more sky and water above it */
+@media (min-width: 1024px) {
+  .hero--editor .hd { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(100svh - var(--nav) - 32px, 1040px); }
+}
+
+/* A small laptop: narrower words, and the demo's small design drawn large */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero--editor .hero-text { grid-template-columns: minmax(0, 344px) minmax(0, 1fr); column-gap: 40px; }
+  .hero--editor h1 { font-size: 52px; }
+  .hero--editor .hero__art { width: min(100%, (100svh - var(--nav) - 110px) * 358 / 456 + 56px); }
+}
+
+/* Stacked: the words, then the editor. The hero grows on a low screen, so nothing overlaps */
+@media (max-width: 1023px) {
+  main > .hero.hero--editor { height: auto; min-height: 100svh; display: grid; }
+  .hero--editor > .wrap { display: grid; height: auto; }
+  .hero--editor .hero-text { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; row-gap: var(--s-7); }
+  .hero--editor .hero__text { padding-block: var(--hgap) 0; }
+  .hero--editor .hero__art { width: 100%; }
+}
+@media (max-width: 639px) {
+  .hero--editor h1 { font-size: clamp(38px, 11vw, 46px); }
+  .hero--editor .btn-row { display: grid; grid-template-columns: 1fr; gap: var(--s-3); }
+}

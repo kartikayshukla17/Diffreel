@@ -1,0 +1,125 @@
+/* One press turns a session into its video. The strip is the whole session; each bright line in it is a
+   moment at its true width, and a beam carries it to the frame it becomes. Across when there is
+   room for five readable frames, down when there is not. */
+
+/* One line, edge to edge with the picture under it */
+.say { margin: 0; max-width: none; font: var(--display-weight) calc(min(100vw - 2 * var(--gut), var(--container)) * .0617)/1 var(--font-display); letter-spacing: -.04em; color: var(--p-ink); text-wrap: balance; }
+.say__word { display: inline-block; }
+#statement .say__sub { margin-top: var(--s-5); max-width: 52ch; font-size: var(--t-lead); line-height: 1.5; color: var(--p-muted); text-wrap: pretty; }
+#statement { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+#statement > .wrap { flex: 1 0 auto; height: auto; container: reel / inline-size; }
+
+.reel { flex: 1 0 auto; display: flex; flex-direction: column; margin-top: 40px; font: 400 14px/20px var(--font-text); color: var(--p-ink);
+  --wait: color-mix(in oklab, var(--p-ink) 26%, var(--p-bg)); --gap: 3px; }
+.reel p, .reel ul { margin: 0; padding: 0; max-width: none; list-style: none; }
+.reel__length { display: flex; align-items: baseline; gap: 12px; color: var(--p-muted); }
+.reel__length b { font: 500 28px/32px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--p-ink); white-space: nowrap; }
+
+/* the press */
+.reel__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.reel__agent svg { display: inline-block; width: 16px; height: 16px; margin-inline-end: 6px; vertical-align: -3px; }
+.reel__make { position: relative; flex: none; }
+.reel__make .btn { width: 132px; padding-inline: 0; }
+/* the story's cursor presses it like a hand would */
+html[data-buttons] .reel[data-phase="press"] .reel__make .btn.btn--secondary { transform: translateY(1px) scale(.96); background-color: var(--p-ink); border-color: var(--p-ink); box-shadow: none; color: var(--p-bg); }
+.reel__cursor { position: absolute; left: 84%; top: 58%; pointer-events: none; opacity: 0; }
+@media (hover: none) { .reel__cursor { display: none; } }
+
+.reel__picture { flex: 1 0 auto; display: grid; grid-template-rows: 64px 72px minmax(168px, 1fr); margin-block: 16px 12px; }
+/* Everything that moves is its own element (data-move, see direct() in statement.tsx), and only
+   transform and opacity change. What is written here is the finished picture */
+.reel div[data-way], .reel [data-way] :is(div, svg), .reel__line { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel [data-way="down"] { display: none; }
+
+/* the session */
+.reel__session, .reel__beams { position: relative; }
+.reel__wait { fill: none; stroke: var(--wait); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.reel__mark { position: absolute; inset-block: 0; background: var(--c); }
+/* At rest the cut has read it all, so the unread half is out of sight */
+.reel__unread { --wait: color-mix(in oklab, var(--p-ink) 52%, var(--p-bg)); overflow: hidden; transform: translateX(100%); }
+.reel__unread > svg { transform: translateX(-100%); }
+/* the line that reads the session */
+.reel__line { opacity: 0; }
+.reel__line::before { content: ""; position: absolute; left: -5.5px; top: -13px; width: 11px; height: 11px; border-radius: 3px 3px 6px 6px; background: var(--p-ink); }
+.reel__line::after { content: ""; position: absolute; left: -1px; top: -9px; width: 2px; height: calc(100% + 9px); background: var(--p-ink); }
+
+/* the beams: each one pours out of its moment the instant it is found */
+.reel__beam { overflow: hidden; }
+.reel__beam svg { opacity: .85; }
+.reel__beam stop { stop-color: var(--c); }
+
+/* the video: dark in every theme, like the editor */
+.reel__film { position: relative; display: flex; border-radius: 0 0 12px 12px; overflow: hidden; }
+.reel__frame { position: relative; flex: var(--wide) 1 0; min-width: 0; display: grid; color: var(--d-ink);
+  background: color-mix(in oklab, var(--p-ink) 5%, var(--p-bg)); box-shadow: inset 0 2px 0 color-mix(in oklab, var(--p-ink) 16%, var(--p-bg)); }
+/* The gap lies over the frame, so frames, beams and playhead share exact edges */
+.reel__frame:not(:nth-child(5))::after { content: ""; position: absolute; inset: 0 0 0 auto; width: var(--gap); background: var(--p-bg); }
+/* The scene lies over its empty frame, with the lane's line on the edge the beam comes from */
+.reel__shot { position: relative; min-width: 0; min-height: 0; display: grid; background: color-mix(in oklab, var(--c) 9%, var(--d-bg)); box-shadow: inset 0 2px 0 var(--c); }
+.reel__glow { position: absolute; inset: 2px 0 0; background: color-mix(in oklab, var(--c) 14%, transparent); opacity: 0; }
+.reel__words { position: relative; min-width: 0; display: flex; flex-direction: column; padding: 14px 14px 14px; }
+.reel__name { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.reel__name small { font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--d-ink-2); }
+.reel__words > :last-child { margin-block: auto; }
+.reel__say { font-size: 14px; line-height: 20px; text-wrap: pretty; }
+.reel__code { font: 400 12px/22px var(--font-mono); white-space: pre; color: var(--d-ink-2); }
+.reel__code span { display: block; margin-inline: -6px; padding-inline: 6px; }
+.reel__code [data-line="add"] { background: color-mix(in oklab, var(--d-add) 22%, transparent); color: var(--d-ink); }
+.reel__code [data-line="del"] { background: color-mix(in oklab, var(--d-del) 18%, transparent); color: var(--d-gone); }
+.reel__code b { font-weight: 400; color: var(--d-add); }
+.reel__rows li { display: flex; justify-content: space-between; gap: 12px; padding-block: 5px; white-space: nowrap; }
+.reel__rows em { font-style: normal; color: var(--d-add); }
+.reel__rows em[data-bad] { color: var(--d-gone); }
+.reel__head { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.reel__head::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--d-ink); }
+
+.reel__foot { display: flex; align-items: center; }
+.reel__clock { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--p-muted); opacity: 0; transition: opacity .2s ease; }
+.reel[data-phase="play"] .reel__clock { opacity: 1; }
+.reel .bt-toggle { position: static; margin-block: -6px; margin-inline-end: -12px; }
+
+@container reel (min-width: 1100px) and (max-width: 1180px) { .reel__code { font-size: 11.5px; } }
+@container reel (min-width: 1240px) { .reel__code { font-size: 13px; line-height: 24px; } }
+
+/* down the page */
+@container reel (max-width: 1099px) {
+  .reel [data-way="across"] { display: none; }
+  .reel [data-way="down"] { display: block; }
+  .reel__picture { grid-template: minmax(500px, 1fr) / 88px 120px minmax(0, 1fr); }
+  .reel__wait { stroke-width: 2px; }
+  .reel__mark { inset-block: auto; inset-inline: 0; }
+  .reel__unread { transform: translateY(100%); }
+  .reel__unread > svg { transform: translateY(-100%); }
+  .reel__line::before { left: -13px; top: -5.5px; border-radius: 3px 6px 6px 3px; }
+  .reel__line::after { left: -9px; top: -1px; width: calc(100% + 9px); height: 2px; }
+  .reel__film { flex-direction: column; border-radius: 0 12px 12px 0; }
+  .reel__frame { flex: var(--tall) 1 0; min-height: 0; box-shadow: inset 2px 0 0 color-mix(in oklab, var(--p-ink) 16%, var(--p-bg)); }
+  .reel__frame:not(:nth-child(5))::after { inset: auto 0 0; width: auto; height: var(--gap); }
+  .reel__shot { box-shadow: inset 2px 0 0 var(--c); }
+  .reel__glow { inset: 0 0 0 2px; }
+  .reel__head::before { inset: 0 0 auto; width: auto; height: 2px; }
+  .reel__words { padding-block: 10px; }
+  .reel__rows { width: min(100%, 320px); }
+  .reel__rows li { padding-block: 2px; }
+}
+@container reel (max-width: 640px) { .say { font-size: clamp(40px, 12.4vw, 80px); } }
+@container reel (max-width: 560px) {
+  .reel__top .reel__length { flex-direction: column; gap: 0; }
+  .reel__more { display: none; }
+  .reel { margin-top: var(--s-6); }
+  .reel__picture { grid-template: 540px / 28px 44px minmax(0, 1fr); }
+  .reel__words { padding-inline: 14px 12px; }
+  .reel__code { font-size: 11px; line-height: 20px; }
+  .reel__say { font-size: 13px; line-height: 18px; }
+}
+@container reel (max-width: 320px) {
+  .reel__picture { grid-template: 644px / 24px 32px minmax(0, 1fr); }
+  .reel__code { white-space: pre-wrap; }
+  .reel__length { gap: 8px; font-size: 13px; white-space: nowrap; }
+  .reel__make .btn { width: 120px; }
+  .reel__length b { font-size: 24px; }
+  .reel__clock { display: none; }
+  .reel .bt-toggle { margin-inline-start: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) { .reel__clock, .reel__make { display: none; } }

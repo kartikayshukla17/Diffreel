@@ -1,0 +1,13 @@
+{
+  "cliVersion": "1.0.0",
+  "selections": {
+    "database": "sqlite",
+    "orm": "drizzle",
+    "extras": {
+      "shadcn": false,
+      "docker": false,
+      "example": false
+    }
+  },
+  "generatedAt": "2026-12-14T07:10:22.061Z"
+}

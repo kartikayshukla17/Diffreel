@@ -1,0 +1,128 @@
+import { PauseCircleIcon, PlayCircleIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+
+import type { Act } from "../../stageshow/act";
+import type { Theme } from "../../stageshow/looks";
+import { useReducedMotion } from "../../stageshow/reduced-motion";
+import { type LookTokens, Stage } from "../../stageshow/stage";
+
+type TileProps = {
+  id: string;
+  title: string;
+  text: string;
+  /** A real control, kept outside the picture because that is hidden from screen readers */
+  control?: ReactNode;
+  children: ReactNode;
+};
+
+/** One tile: page text on top, one picture under it. */
+export function Tile({ id, title, text, control, children }: TileProps) {
+  return (
+    <article className={`bt bt--${id}`} id={id}>
+      <div className="bt__copy">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
+      {control}
+      <div className="bt__picture" aria-hidden="true">
+        {children}
+      </div>
+    </article>
+  );
+}
+
+type PauseProps = { what: string; paused: boolean; onToggle: () => void };
+
+/** Every tile that loops has one. Its name says which tile it stops and what a press will do. */
+export function PauseButton({ what, paused, onToggle }: PauseProps) {
+  return (
+    <button
+      type="button"
+      className="bt-toggle"
+      aria-label={`${paused ? "Play" : "Pause"} the ${what} animation`}
+      onClick={onToggle}
+    >
+      <PikaIcon icon={paused ? PlayCircleIcon : PauseCircleIcon} size={20} />
+    </button>
+  );
+}
+
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+type PictureProps<S extends object> = {
+  from: S;
+  to: S;
+  play: (a: Act<S>) => Promise<void>;
+  /** Starts over after each run. A picture that loops needs a pause button on its tile */
+  loop?: boolean;
+  /** Rests on the last frame */
+  paused?: boolean;
+  theme?: Theme;
+  tokens: LookTokens;
+  children: (s: S) => ReactNode;
+};
+
+/**
+ * A stage exactly as big as its slot, so text is never scaled. It plays once, when half of it is on
+ * screen, and then stays on its last frame, unless it is told to loop. Under reduced motion, or
+ * paused, it only shows that frame.
+ */
+export function Picture<S extends object>({
+  from,
+  to,
+  play,
+  loop = false,
+  paused = false,
+  theme = "light",
+  tokens,
+  children,
+}: PictureProps<S>) {
+  const slot = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const still = reduced || paused;
+  const [size, setSize] = useState({ width: 340, height: 220 });
+  const [seen, setSeen] = useState(false);
+
+  useBrowserLayoutEffect(() => {
+    const node = slot.current;
+    if (!node) return;
+    const measure = () =>
+      setSize({ width: Math.max(1, node.clientWidth), height: Math.max(1, node.clientHeight) });
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(node);
+    const view = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        view.disconnect();
+        setSeen(true);
+      },
+      { threshold: 0.5 },
+    );
+    view.observe(node);
+    return () => {
+      resize.disconnect();
+      view.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={slot} className="bt__slot">
+      {/* A stage does not notice a new poster, unless its script changes too, so these two cases mount a fresh one */}
+      <Stage<S>
+        key={reduced || (paused && !seen) ? "still" : "play"}
+        {...size}
+        theme={theme}
+        fidelity="realistic"
+        tokens={tokens}
+        initial={from}
+        poster={still ? to : from}
+        play={loop ? "loop" : "once"}
+        script={seen && !still ? play : undefined}
+      >
+        {(s) => children(s)}
+      </Stage>
+    </div>
+  );
+}

@@ -1,0 +1,59 @@
+/* Every button on the page: rounder, raised off the ground, and lit by the pointer (app/landing/button-light.ts).
+   The depth is light and shadow only, so a button keeps its one flat token colour under the words. */
+html[data-radius][data-buttons] { --r-btn: 14px; }
+html[data-mode="light"] { --light-face: 7%; }
+@media (prefers-color-scheme: light) { html[data-mode="system"] { --light-face: 7%; } }
+
+:root {
+  /* the light on a top edge, and the shade on a bottom one */
+  --lit: inset 0 1px 0 light-dark(rgb(255 255 255 / .9), rgb(255 255 255 / .12));
+  --lit-fill: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 -1px 0 rgb(0 0 0 / .18), inset 0 -10px 12px -12px rgb(0 0 0 / .3);
+  --rest: 0 1px 2px light-dark(rgb(0 0 0 / .08), rgb(0 0 0 / .5)), 0 4px 10px -4px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .6));
+  --lift: 0 2px 4px light-dark(rgb(0 0 0 / .08), rgb(0 0 0 / .5)), 0 10px 20px -8px light-dark(rgb(0 0 0 / .24), rgb(0 0 0 / .7));
+  --raised: light-dark(var(--p-bg), color-mix(in oklab, var(--p-ink) 9%, var(--p-bg)));
+}
+
+:is(.btn, .theme-btn, .nav__toggle) { position: relative; isolation: isolate; }
+html[data-buttons] :is(.btn.btn, .theme-btn.theme-btn, .nav__toggle.nav__toggle) {
+  transition: transform .16s cubic-bezier(.23, 1, .32, 1), box-shadow .2s ease-out, background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;
+}
+
+/* The main button glows in its own colour */
+html[data-buttons] .btn.btn--primary { border: 0; box-shadow: var(--lit-fill), 0 1px 2px rgb(0 0 0 / .24), 0 6px 18px -6px color-mix(in oklab, var(--action) 60%, transparent); }
+
+/* The quieter ones are raised off the ground */
+html[data-buttons] :is(.btn.btn--secondary, .theme-btn.theme-btn, .nav__toggle.nav__toggle) { background-color: var(--raised); box-shadow: var(--lit), var(--rest); }
+
+/* The pointer's light. Round the main button it spills past the edge; on the others it falls on the face */
+:is(.btn, .theme-btn, .nav__toggle)::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease-out;
+  background: radial-gradient(circle 72px at var(--light-x, 50%) var(--light-y, 50%), color-mix(in oklab, var(--p-accent) var(--light-face, 15%), transparent), transparent); }
+/* Blurred, so it takes the button's own shape and has no edge of its own */
+.btn--primary::before { background: radial-gradient(circle 84px at var(--light-x, 50%) var(--light-y, 50%), var(--action), transparent); filter: blur(12px); }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn, .theme-btn, .nav__toggle):hover::before { opacity: 1; transition-duration: .15s; }
+  html[data-buttons] .btn.btn--primary:hover { background: var(--action); box-shadow: var(--lit-fill), 0 2px 4px rgb(0 0 0 / .24), 0 12px 28px -8px color-mix(in oklab, var(--action) 75%, transparent); }
+  html[data-buttons] :is(.btn.btn--secondary, .theme-btn.theme-btn, .nav__toggle.nav__toggle):hover { background-color: var(--raised); border-color: color-mix(in oklab, var(--p-ink) 18%, transparent); box-shadow: var(--lit), var(--lift); }
+}
+
+/* Pressed: it goes down, and its shadow goes with it */
+html[data-buttons] :is(.btn.btn, .theme-btn.theme-btn, .nav__toggle.nav__toggle):active { transform: translateY(1px) scale(.97); transition-duration: .08s; }
+html[data-buttons] .btn.btn--primary:active { box-shadow: inset 0 2px 4px rgb(0 0 0 / .28), 0 1px 1px rgb(0 0 0 / .2); }
+html[data-buttons] :is(.btn.btn--secondary, .theme-btn.theme-btn, .nav__toggle.nav__toggle):active { box-shadow: inset 0 2px 4px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .5)); }
+
+/* The beam from Libraries.dev runs round the edge of a raised button, under the words */
+/* One line in the palette's own colour. The package adds glows in colours of its own, so those are off */
+.btn__beam { --beam-line: color-mix(in oklab, var(--p-accent) 55%, light-dark(#000, #fff)); --beam-strength-line: .9; --beam-inner-opacity: 0; --beam-bloom-opacity: 0; position: absolute; z-index: -1; inset: -1px; pointer-events: none; }
+.btn__beam > [data-beam], .btn__beam i { display: block; width: 100%; height: 100%; border-radius: inherit; }
+/* A filled button wears it on a hairline 3px outside its edge, where every palette shows it. Only the line, no glow */
+.btn__beam[data-outside] { --beam-strength-line: .55; inset: -4px; }
+
+/* On a phone the second button in a row is a plain link, so it has no body to light */
+@media (max-width: 639px) {
+  html[data-buttons] .btn-row > .btn.btn--secondary { background: none; box-shadow: none; }
+  .btn-row > .btn--secondary::before { content: none; }
+  .btn-row > .btn--secondary .btn__beam { display: none; }
+}
+/* The package keeps its beam turning here, so it is switched off */
+@media (prefers-reduced-motion: reduce) { .btn__beam { display: none; } html[data-buttons] :is(.btn.btn, .theme-btn.theme-btn, .nav__toggle.nav__toggle):is(:hover, :active) { transform: none; } }
+@media (forced-colors: active) { html[data-buttons] .btn.btn--primary { border: 1px solid; } :is(.btn, .theme-btn, .nav__toggle)::before { content: none; } }

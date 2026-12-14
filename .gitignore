@@ -1,0 +1,14 @@
+.DS_Store
+.env
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+
+# Local database
+sqlite.db*
+
+# Local tool output
+/.taste-skill/
+*.tsbuildinfo

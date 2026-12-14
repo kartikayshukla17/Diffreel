@@ -1,0 +1,100 @@
+/* The hero's product shot. Sizes are the stage's own: 800 x 664, or 358 x 456 on a phone.
+   Colours are the editor's tokens, from product.css. */
+
+/* The Mac desktop: a wallpaper and a menu bar, with the window in front. The hero cuts its foot */
+.hd { --side: 28px; --menu: 30px; --drop: 48px; position: relative; overflow: hidden; border-radius: 16px 16px 0 0; padding: calc(var(--menu) + var(--drop)) var(--side) 0; background: var(--d-screen); --shot-shadow: 0 0 0 1px rgb(0 0 0 / .5), 0 28px 56px -16px rgb(0 0 0 / .6), 0 8px 20px -8px rgb(0 0 0 / .4); }
+.hd-wall { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+/* The photo keeps its light and loses its own colours: the second layer gives it the palette's tint */
+.hd { isolation: isolate; }
+.hd-wall { z-index: -2; filter: grayscale(1) brightness(var(--photo, 1)); }
+.hd::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--d-tint); mix-blend-mode: color; opacity: .34; }
+html[data-mode="dark"] .hd { --photo: .82; }
+@media (prefers-color-scheme: dark) { html[data-mode="system"] .hd { --photo: .82; } }
+.hd-shot { position: relative; }
+.hd-menu { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: var(--menu); padding-inline: 16px; background: color-mix(in srgb, var(--d-screen) 62%, transparent); color: var(--d-ink); font: 400 13px/18px var(--font-text); white-space: nowrap; }
+.hd-menu__items { display: flex; gap: 18px; }
+.hd-menu b { font-weight: 500; }
+.hd { container-type: inline-size; }
+@container (max-width: 480px) {
+  .hd-menu__items { gap: 14px; }
+  .hd-menu__items > :nth-child(n + 4) { display: none; }
+}
+
+.hd .ss-stage, .hd .ss-fit { overflow: visible; }
+
+/* Off the bottom of the hero: the window is taller than the stage, and the section cuts it */
+.hd-win { position: absolute; inset: 0 0 auto; height: 760px; }
+.hd-win .ss-window__bar { height: 44px; --ss-lights-y: 22px; }
+.hd-win .ss-window__title { font-size: 13px; font-weight: 500; color: var(--d-ink); }
+.hd-win .hd-export { --ss-accent: var(--d-ink); border-radius: 8px; background: var(--d-ink); color: var(--d-screen); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgb(0 0 0 / .2), 0 2px 8px -2px rgb(255 255 255 / .28); }
+
+.hd-main { display: grid; grid-template-columns: minmax(0, 1fr) 224px; border-bottom: 1px solid var(--d-line); }
+.hd-player { min-width: 0; }
+
+/* The video */
+.hd-screen { position: relative; margin: 12px 12px 0; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--d-screen); overflow: hidden; }
+.hd-scene { position: absolute; inset: 0; padding: 20px 24px; font: 400 13px/22px var(--font-mono); color: var(--d-ink-2); white-space: pre; opacity: 0; transition: opacity .25s ease; }
+.hd-scene[data-on] { opacity: 1; }
+.hd-file { margin-bottom: 8px; font: 400 12px/18px var(--font-text); color: var(--d-muted); }
+.hd-line { margin: 0 -8px; padding: 0 8px; }
+.hd-line[data-kind="add"] { background: color-mix(in oklab, var(--d-add) 18%, var(--d-screen)); color: var(--d-ink); }
+.hd-line[data-kind="del"] { background: color-mix(in oklab, var(--d-del) 18%, var(--d-screen)); color: var(--d-gone); }
+.hd-test { opacity: 0; transition: opacity .2s ease; }
+.hd-test[data-on] { opacity: 1; }
+.hd-test b { font-weight: 400; color: var(--d-add); }
+.hd-total { margin-top: 8px; color: var(--d-ink); }
+.hd-caption { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; padding: 7px 14px; border-radius: 6px; background: var(--d-raise); color: var(--d-ink); font: 500 14px/20px var(--font-text); white-space: nowrap; }
+
+.hd-controls { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; }
+.hd-play { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 6px; background: none; color: var(--d-ink); }
+.hd-time { display: flex; gap: 5px; font: 400 12px/16px var(--font-text); font-variant-numeric: tabular-nums; color: var(--d-muted); }
+.hd-time b { font-weight: 400; color: var(--d-ink); }
+.hd-size { margin-inline-start: auto; font: 400 12px/16px var(--font-text); font-variant-numeric: tabular-nums; color: var(--d-muted); }
+
+/* The agent */
+.hd-agent { display: flex; flex-direction: column; min-height: 0; padding: 14px 12px 12px; border-inline-start: 1px solid var(--d-line); font-size: 13px; line-height: 1.45; }
+.hd-thread { flex: 1; min-height: 0; }
+.hd-me { width: fit-content; max-width: 92%; margin-inline-start: auto; padding: 7px 11px; border-radius: 10px; background: var(--d-raise); color: var(--d-ink); text-wrap: pretty; }
+.hd-reply { display: block; margin-top: 10px; color: var(--d-ink-2); font-size: 13px; line-height: 1.45; text-wrap: pretty; }
+.hd-turn { padding-top: 18px; }
+.hd-ask { font-size: 13px; }
+
+/* Undo's keycaps, light enough to read on the timeline */
+.hd .ss-key { background: var(--d-line-2); color: var(--d-ink); box-shadow: inset 0 -2px 0 var(--d-screen), 0 0 0 1px var(--d-line); }
+
+/* The timeline (app/landing/timeline.css), with room here for bigger frames */
+.hd-timeline .tl { --ruler: 26px; --film: 76px; --voice: 42px; --say: 28px; --gap: 6px; --side: 78px; padding: 0 14px; }
+/* A cut closes its gap: the clip gets shorter and the rest follow */
+.hd-timeline .tl__clip { transition: left .7s cubic-bezier(.45, 0, .1, 1), width .7s cubic-bezier(.45, 0, .1, 1); }
+.hd-timeline .tl__face { transition: background-color .2s ease; }
+.hd-timeline .tl__head { bottom: -120px; transition: left .5s cubic-bezier(.45, 0, .1, 1); }
+.hd-timeline .tl__head[data-playing] { transition: left .65s linear; }
+
+/* Phone and small laptop: the video, the request and the timeline */
+.hd .ss-stage[data-layout="compact"] .hd-win { height: 540px; }
+.hd .ss-stage[data-layout="compact"] .hd-end { display: none; }
+.hd .ss-stage[data-layout="compact"] .hd-main { grid-template-columns: minmax(0, 1fr); padding-bottom: 12px; }
+.hd .ss-stage[data-layout="compact"] .hd-ask { margin: 12px 12px 0; }
+.hd .ss-stage[data-layout="compact"] .hd-scene { padding: 12px 14px; font-size: 9.5px; line-height: 16px; }
+.hd .ss-stage[data-layout="compact"] .hd-file { margin-bottom: 4px; font-size: 10px; line-height: 14px; }
+.hd .ss-stage[data-layout="compact"] .hd-caption { bottom: 10px; padding: 4px 9px; font-size: 11px; line-height: 16px; }
+.hd .ss-stage[data-layout="compact"] .hd-total { margin-top: 2px; }
+.hd .ss-stage[data-layout="compact"] .tl { --film: 72px; --voice: 32px; --gap: 4px; grid-template-columns: minmax(0, 1fr); }
+.hd .ss-stage[data-layout="compact"] :is(.tl__names, .tl__lane--captions, .tl__face > b, .tl__frame:not(:last-child)) { display: none; }
+.hd .ss-stage[data-layout="compact"] .tl__lane--video { height: var(--film); }
+
+/* Pauses everything that moves by itself. It sits in the menu bar, with a 44px area to press */
+.hd-toggle { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: opacity .15s ease; }
+.hd-toggle::after { content: ""; position: absolute; inset: 0 -12px -14px; }
+@media (hover: hover) { .hd-toggle:hover { opacity: .8; } }
+.hd-toggle:active { opacity: .7; }
+.hd-toggle:focus-visible { outline: 2px solid var(--d-ink); outline-offset: -3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .hd-toggle { display: none; } }
+
+/* A short window: less sky, so the menu bar stays clear of the header */
+@media (min-width: 1024px) and (max-height: 640px) { .hd { --drop: 24px; } }
+
+/* A phone: the desktop runs to both edges of the screen, so the window keeps its size */
+@media (max-width: 639px) {
+  .hd { --side: 16px; --drop: 28px; margin-inline: calc(-1 * var(--gut)); border-radius: 0; }
+}

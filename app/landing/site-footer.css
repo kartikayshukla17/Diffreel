@@ -1,0 +1,41 @@
+/* The last screen: what it does and the links on top, the name as the floor of the page under them
+   (footer-floor.tsx). It takes the hero's wash, plain at the top and tinted at the foot.
+   All of it fits on one screen, the name included, and it grows rather than cut anything off. */
+footer.closing.foot { display: flex; flex-direction: column; height: auto; min-height: 100svh; overflow: clip; padding-block-end: 0; background: linear-gradient(to bottom, var(--wash-from) 34%, var(--wash-cool)); }
+footer.closing.foot > .wrap { display: block; flex: none; height: auto; }
+.foot__top { row-gap: var(--s-8); }
+.foot h2 { max-width: 12ch; text-wrap: balance; }
+.foot .footer__lede { margin-block-start: var(--s-5); font: 400 var(--t-lead)/1.5 var(--font-text); letter-spacing: 0; color: var(--muted); max-width: 40ch; }
+.foot .footer__legal { margin-block-start: var(--s-8); }
+
+.floor { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; padding-block-start: 72px; cursor: default; -webkit-tap-highlight-color: transparent; }
+.floor > .wrap { position: relative; }
+.floor__pixels { position: absolute; inset: 0 auto auto 0; }
+/* Solid type, from the edge of the D to the edge of the l. As wide as the column, unless the
+   window is too short for that. It stands on the foot of the page and sinks
+   into the ground there. The ground stays still while a letter rises out of it, so
+   the mask is on the word, with room above for a raised letter (footer-floor.tsx) */
+.floor__word { --size: min(min(100vw - 2 * var(--gut), 1280px) * .3372, max(120px, (100svh - 376px) / .76)); margin: 0; max-width: none; height: calc(var(--size) * .88); margin-block-start: calc(var(--size) * -.12); padding-block-start: calc(var(--size) * .15); font-family: var(--font-display); font-size: var(--size); font-weight: 500; font-stretch: 100%; line-height: .73; letter-spacing: -.053em; text-indent: -.074em; color: var(--p-ink); white-space: nowrap; user-select: none; -webkit-mask-image: var(--sink); mask-image: var(--sink); --sink: linear-gradient(#000 33%, rgb(0 0 0 / .82) 50%, rgb(0 0 0 / .42) 72%, rgb(0 0 0 / .12) 90%, transparent); pointer-events: none; }
+.floor__letter { display: inline-block; text-indent: 0; }
+/* A short window: the same things, closer together */
+@media (min-width: 640px) and (max-height: 820px) {
+  footer.closing.foot { padding-block-start: calc(var(--nav) + 32px); }
+  .foot .foot__top { row-gap: var(--s-5); }
+  .foot .footer__lede { margin-block-start: var(--s-4); }
+  .foot .footer__legal { margin-block-start: var(--s-6); padding-block-start: var(--s-4); }
+  .foot .floor { padding-block-start: 32px; }
+}
+@media (max-width: 639px) {
+  footer.closing.foot { min-height: 100svh; padding-block-start: calc(var(--nav) + 28px); }
+  .foot .foot__top { row-gap: var(--s-5); }
+  .foot .footer__lede { margin-block-start: var(--s-3); }
+  .foot .footer__col h3 { margin-block-end: var(--s-1); }
+  .foot .footer__legal { gap: var(--s-1); margin-block-start: var(--s-4); padding-block-start: var(--s-4); }
+  .floor { padding-block-start: 40px; }
+}
+/* A tall tablet keeps the two halves side by side and ends where the name does, with no empty band */
+@media (min-width: 640px) and (max-width: 1023px) {
+  footer.closing.foot { min-height: 0; }
+  .foot .foot__top > .span-6 { grid-column: 1 / span 6; }
+  .floor { padding-block-start: 112px; }
+}
