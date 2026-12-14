@@ -72,7 +72,7 @@ html[data-mode="dark"] { color-scheme: dark; }
 :root, :is(html, .theme-swatch):is([data-palette="ink"], [data-palette="sky"], [data-palette="lagoon"]) { --p-action-ink: var(--p-bg); }
 
 /* Product pictures are dark in both modes, so they always take the dark three */
-:is(.dr, .dk, .dkv, .ed) {
+:is(.dr, .ed) {
   --d-screen: var(--core-ground-dark); --d-ink: var(--core-ink-dark); --d-tint: var(--core-tint-dark);
   --d-bg: color-mix(in oklab, var(--d-ink) 6%, var(--d-screen));
   --d-raise: color-mix(in oklab, var(--d-ink) 11%, var(--d-screen));
@@ -89,7 +89,7 @@ html[data-mode="dark"] { color-scheme: dark; }
 /* Parts of a picture that lie straight on the page follow light and dark */
 :is(.bt-cut, .bt-edit, .reel__session, .reel__beams) { --lane-ground: var(--p-bg); --lane-ink: var(--p-ink); --lane-tint: var(--p-tint); }
 /* What was said is ink. What was made is the tint: code is the full one, the others step away from it */
-:is(.dr, .dk, .dkv, .ed, .bt-cut, .bt-edit, .reel__session, .reel__beams) {
+:is(.dr, .ed, .bt-cut, .bt-edit, .reel__session, .reel__beams) {
   --l-chat: color-mix(in oklab, var(--lane-ink) 74%, var(--lane-ground));
   --l-code: var(--lane-tint);
   --l-term: color-mix(in oklab, var(--lane-tint) 58%, var(--lane-ink));

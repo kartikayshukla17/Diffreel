@@ -1,150 +1,154 @@
+import { CheckTickCircleIcon, CheckTickCircleSolidIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
+import type { ReactNode } from "react";
+import { AGENTS } from "./agent-logos";
+import { useStepsRun } from "./steps-run";
+import "./steps.css";
+
+/*
+  Each step is the "How to use" card from Libraries.dev (sites/home/how-to-use.html, MIT): one surface, a
+  small lit number, the words, and a picture that runs to the card's edges and fades out at its foot.
+*/
+
+const logo = Object.fromEntries(AGENTS.map(({ name, Logo }) => [name, Logo]));
+
+const SESSIONS: [agent: string, name: string, length: string][] = [
+  ["Claude Code", "Add retry waits", "2 h 14 min"],
+  ["Cursor", "Fix the cart total", "48 min"],
+  ["Codex", "Move to Node 26", "3 h 06 min"],
+  ["Devin", "Speed up search", "1 h 32 min"],
+  ["Kiro", "Write the API docs", "37 min"],
+  ["Claude Code", "Split the tests", "55 min"],
+  ["Cursor", "Log every refund", "1 h 11 min"],
+];
+
+const CHAT: [ask: string, done: string, where: string][] = [
+  [
+    "Cut the setup. Start on my prompt.",
+    "Removed the install and two dead ends. The video now opens on your prompt.",
+    "0:00 to 0:12",
+  ],
+  [
+    "Make the test run shorter.",
+    "It now runs for 18 seconds and holds on the last line.",
+    "0:52 to 1:10",
+  ],
+  [
+    "Explain the wait in one line.",
+    "Added a caption: “Now each retry waits longer than the last.”",
+    "0:30 to 0:52",
+  ],
+];
+
+const SIZES: [name: string, shape: string, pixels: string][] = [
+  ["Wide", "16 / 9", "1920 × 1080"],
+  ["Square", "1 / 1", "1080 × 1080"],
+  ["Tall", "9 / 16", "1080 × 1920"],
+];
+
 export function Steps() {
+  const list = useStepsRun();
   return (
     <section className="section" id="steps" aria-labelledby="steps-h">
       <div className="wrap">
         <div className="section-head">
           <h2 id="steps-h">Make a video in 3 steps</h2>
         </div>
-        <div className="grid">
-          <article className="card card--row card--open span-4">
-            <span className="step-num">1</span>
-            <h3>Open a session</h3>
-            <p>Pick one from the list. Diffreel reads the file your agent saved.</p>
-            <div className="panel">
-              <div className="stage stage--fade-b">
-                <div
-                  className="at-rise fit"
-                  style={{
-                    "--fit-max": "360px",
-                    "--ax": "24px",
-                    "--ay": "32px",
-                    "--ay-sm": "20px",
-                  }}
-                >
-                  <div className="ui dk" aria-hidden="true">
-                    <div className="dk__bar">
-                      <b>Sessions</b>
-                      <span>shop/api</span>
-                    </div>
-                    <ul className="dk__rows">
-                      <li className="is-on">
-                        Add retry waits<span>2 h 14 min</span>
-                      </li>
-                      <li>
-                        Fix the cart total<span>48 min</span>
-                      </li>
-                      <li>
-                        Move to Node 26<span>3 h 06 min</span>
-                      </li>
-                      <li>
-                        Speed up search<span>1 h 32 min</span>
-                      </li>
-                      <li>
-                        Write the API docs<span>37 min</span>
-                      </li>
-                      <li>
-                        Split the tests<span>55 min</span>
-                      </li>
-                      <li>
-                        Log every refund<span>1 h 11 min</span>
-                      </li>
-                      <li>
-                        Drop the old cron<span>26 min</span>
-                      </li>
-                      <li>
-                        Cache the prices<span>44 min</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+        <ol className="steps" ref={list}>
+          <Step
+            n={1}
+            title="Open a session"
+            text="Pick one from the list. Diffreel reads the file your agent saved."
+          >
+            <div className="step__bar">
+              <b>Sessions</b>
+              <span>shop/api</span>
             </div>
-          </article>
-          <article className="card card--row card--open span-4">
-            <span className="step-num">2</span>
-            <h3>Edit the video by chat</h3>
-            <p>Say what to cut, shorten or explain, and the timeline updates.</p>
-            <div className="panel">
-              <div className="stage stage--fade-b">
-                <div
-                  className="at-rise fit"
-                  style={{
-                    "--fit-max": "360px",
-                    "--ax": "24px",
-                    "--ay": "32px",
-                    "--ay-sm": "20px",
-                  }}
-                >
-                  <div className="ui dk" aria-hidden="true">
-                    <div className="dr__msgs">
-                      <p className="dr__me">Cut the setup. Start on my prompt.</p>
-                      <div className="dr__ai">
-                        <p>
-                          Removed the install and two dead ends. The video now opens on your prompt.
-                        </p>
-                        <p className="dr__did">0:00 to 0:12</p>
-                      </div>
-                      <p className="dr__me">Make the test run shorter.</p>
-                      <div className="dr__ai">
-                        <p>It now runs for 18 seconds and holds on the last line.</p>
-                        <p className="dr__did">0:52 to 1:10</p>
-                      </div>
-                      <p className="dr__me">Explain the wait in one line.</p>
-                      <div className="dr__ai">
-                        <p>Added a caption: “Now each retry waits longer than the last.”</p>
-                        <p className="dr__did">0:30 to 0:52</p>
-                      </div>
-                    </div>
-                  </div>
+            <ul className="step__rows">
+              {SESSIONS.map(([agent, name, length], i) => {
+                const Logo = logo[agent];
+                return (
+                  <li key={name} data-on={i === 0 || undefined}>
+                    <i>
+                      <Logo />
+                    </i>
+                    {name}
+                    <span>{length}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </Step>
+          <Step
+            n={2}
+            title="Edit the video by chat"
+            text="Say what to cut, shorten or explain, and the timeline updates."
+          >
+            <div className="step__chat">
+              {CHAT.map(([ask, done, where]) => (
+                <div key={ask}>
+                  <p className="step__ask">{ask}</p>
+                  <p>{done}</p>
+                  <p className="step__where">{where}</p>
                 </div>
-              </div>
+              ))}
             </div>
-          </article>
-          <article className="card card--row card--open span-4">
-            <span className="step-num">3</span>
-            <h3>Export the video</h3>
-            <p>Choose a size and save an MP4 to your computer.</p>
-            <div className="panel">
-              <div className="stage">
-                <div
-                  className="at-rise fit"
-                  style={{
-                    "--fit-max": "360px",
-                    "--ax": "24px",
-                    "--ay": "32px",
-                    "--ay-sm": "20px",
-                  }}
-                >
-                  <div className="ui dk" aria-hidden="true">
-                    <div className="dk__bar">
-                      <b>Export</b>
-                      <span>1:32</span>
-                    </div>
-                    <ul className="dk__rows">
-                      <li className="is-on">
-                        Wide, 16:9<span>1920 × 1080</span>
-                      </li>
-                      <li>
-                        Square, 1:1<span>1080 × 1080</span>
-                      </li>
-                      <li>
-                        Tall, 9:16<span>1080 × 1920</span>
-                      </li>
-                      <li>
-                        Voiceover<span>On</span>
-                      </li>
-                      <li>
-                        Captions<span>On</span>
-                      </li>
-                    </ul>
-                    <div className="dk__btn">Export MP4</div>
-                  </div>
-                </div>
-              </div>
+          </Step>
+          <Step
+            n={3}
+            title="Export the video"
+            text="Choose a size and save an MP4 to your computer."
+          >
+            <div className="step__bar">
+              <b>Export</b>
+              <span className="step__button">
+                <span>Export MP4</span>
+                <span>
+                  <PikaIcon icon={CheckTickCircleIcon} size={16} />
+                  Saved
+                </span>
+              </span>
             </div>
-          </article>
-        </div>
+            <ul className="step__rows">
+              {SIZES.map(([name, shape, pixels], i) => (
+                <li key={name} data-on={i === 0 || undefined}>
+                  <i>
+                    <em style={{ aspectRatio: shape }} data-tall={name === "Tall" || undefined} />
+                  </i>
+                  {name}
+                  <span>{pixels}</span>
+                  {i === 0 && <PikaIcon icon={CheckTickCircleSolidIcon} size={18} />}
+                </li>
+              ))}
+              <li>
+                Voiceover<span>On</span>
+              </li>
+              <li>
+                Captions<span>On</span>
+              </li>
+            </ul>
+          </Step>
+        </ol>
       </div>
     </section>
+  );
+}
+
+type StepProps = { n: number; title: string; text: string; children: ReactNode };
+
+function Step({ n, title, text, children }: StepProps) {
+  return (
+    <li className="step">
+      <span className="step__num" aria-hidden="true">
+        {n}
+      </span>
+      <div className="step__copy">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
+      <div className="step__shot" aria-hidden="true">
+        {children}
+      </div>
+    </li>
   );
 }

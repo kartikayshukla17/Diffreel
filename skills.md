@@ -177,6 +177,8 @@ Look here before building an effect or a component from nothing:
 | `metal-fx` | Metal on buttons, icons, text |
 | `img-fx` | A loader that turns into the image (needs `three`) |
 
+  It has no card package. Its cards are page styles in `sites/home` (`how-to-use.html`, `public/assets/site.css`, also MIT): copy the design into our tokens, as `steps.css` does.
+
   Install one with `npm install <package>`. They are MIT. The models and their kits (Magnetic UI, Voice position, Mood recognition) are not: they need a paid plan in a commercial product. Give an effect our tokens, use one per tile and two per section at most, and check it under reduced motion. Inside a stage, pass `theme={useTheme().shown}`, because `auto` reads the stage's theme and not the page's. Give `voice-glow` our own colours: its stock ones have a lilac rim.
 - **[Pikaicons](https://pikaicons.com/free-icons)**: every icon on the page. `<PikaIcon icon={SunIcon} size={20} />` from `@pikaicons/react`, icons from `@pikaicons/core-free` (MIT, 221 free). Outline by default, `Solid` for play, pause and locks inside product pictures. Never mix in a second set or draw one by hand. Real product logos are the exception.
 - **stageshow**, in `app/stageshow/`: product demos, windows and phones.
@@ -273,6 +275,20 @@ The features section is the model: `app/landing/features.tsx`, with one file per
 - The voice is a wave that starts at the microphone and moves outward. It is ours (`voice-wave.tsx`), takes the page's ink, and goes quiet when the microphone does. The glow behind it follows the same level, stays behind the microphone and the words, and fades right out when the microphone is off.
 - The three video sizes play the same moment at once, from one timeline under them. Code is broken again for each shape, never shrunk.
 - Under reduced motion a tile shows its result from the start. An effect that draws nothing there needs a still stand-in.
+
+## Step cards
+
+`app/landing/steps.tsx` and `steps.css`. This is the "How to use" card from Libraries.dev (`sites/home/how-to-use.html`, MIT), in our tokens. Use it for any numbered steps.
+
+- One surface per card, the bento tile's: same ground, radius, inset and type. Never a window in a panel under loose text.
+- In order: the number, the heading, one or two lines of text, the picture.
+- The number is the only tint on the card: a 22px disc with a 5px ring of itself at 20%.
+- The picture is part of the card. It starts on a line, takes the full width, fades out at the foot and follows light and dark. It has no window of its own.
+- The thing that matters sits in the top half of the picture, above the fade.
+- A chosen row has a lighter ground, never a line down its side. The cards are not links, so they do not lift.
+- Three across from 1024px, two and one wide below that, one on a phone.
+- The pictures play once, 1 then 2 then 3, and rest on the result (`steps-run.ts`, times in `steps.css`): a session is picked, the chat answers, "Export MP4" becomes "Saved". Under 5 seconds in all, so there is no pause button. A longer run needs one.
+- The page is served with every picture finished. The script sets them back only when they are off screen and motion is allowed, and no card is ever empty while it waits. Nothing but these three things moves: no fading cards, pulsing numbers or lift.
 
 ## The timeline
 
@@ -390,6 +406,8 @@ Editor
 
 ## Decisions
 
+- **2026-12-14** The step pictures play once, in order. As stills they showed a request and a saved file but not that one leads to the other.
+- **2026-12-14** The three steps use the Libraries.dev step card. Before, each was text, then a bordered panel, then a bordered window: three boxes to say one thing.
 - **2026-12-14** Rebuilt the timeline in the hero and the editor demo as three lanes. Six equal lanes were mostly empty and read as a project chart, and the clips came in six colours with a coloured edge each. One of them named a file the video was not showing.
 - **2026-12-14** In a short window the editor section grows. The video used to shrink to 17px wide on a small phone.
 - **2026-12-14** The footer's name became something to play with. It already looked half buried, so the letters come up out of the ground. No links or sounds on it: it is the end of the page, not a control.

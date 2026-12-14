@@ -1,27 +1,20 @@
 
-#steps .panel { --p-h: 440px; }
-#steps .step-num { margin-bottom: var(--s-3); }
 #editor .dr--full { margin-top: var(--s-7); }
-@media (min-width: 1024px) and (max-width: 1279px) { #steps { --h: 2; } #steps .panel { --p-h: 400px; }
+@media (min-width: 1024px) and (max-width: 1279px) {
   #questions { margin-top: var(--s-5) !important; } #questions .faq__item { padding: 10px 0; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   #questions { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; } #questions .faq__item { padding: var(--s-4) 0; align-content: start; }
-  #steps { --h: 2; } #steps .panel { --p-h: calc((200svh - 800px) / 3); }
 }
-/* a phone shows the few lines that make the point, whole */
 @media (max-width: 639px) {
-  #steps .stage { -webkit-mask: none; mask: none; }
   #questions { margin-top: var(--s-5) !important; }
-  #steps { --hm: 2; } #steps .panel { --p-h: 296px; }
-  #steps .dk__rows li:nth-child(n+5), #steps article:last-child .dk__rows li:nth-child(n+4), #steps .dr__msgs > :nth-child(n+5) { display: none; }
 }
 
-/* The kit locks a section to the window's height. In a short window these two need more, so they grow
+/* The kit locks a section to the window's height. In a short window the form needs more, so it grows
    instead of running over the next section */
 @media (min-width: 1280px) {
-  main > :is(#steps, #waitlist) { height: auto; min-height: 100svh; }
-  main > :is(#steps, #waitlist) > .wrap { height: auto; }
+  main > #waitlist { height: auto; min-height: 100svh; }
+  main > #waitlist > .wrap { height: auto; }
 }
 
 /* In a short window the section grows, so the video is never squeezed out of its own editor */

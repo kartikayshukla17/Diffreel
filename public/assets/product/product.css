@@ -1,13 +1,13 @@
 /* Diffreel product UI: the editor window and the small pieces cut from it.
    One dark surface set everywhere. Its colours (--d-* and the lanes, --l-*) are in theme.css. */
-.dr, .dk, .dkv, .ed {
+.dr, .ed {
   --fx-bg: var(--d-bg); --fx-surface: var(--d-raise); --fx-ink: var(--d-ink); --fx-muted: var(--d-muted); --fx-accent: var(--d-tint); --fx-accent-ink: var(--d-screen);
 }
 /* A window's three buttons would bring red, yellow and green */
 .ed .ss-window__lights > .ss-window__dot { background: var(--d-line-2); box-shadow: none; }
 .dr { font: 400 13px/18px var(--font-text); color: var(--d-ink); background: var(--d-bg); border: 1px solid var(--d-line); border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: 40px minmax(0, 1fr) auto; text-align: left; letter-spacing: 0; }
-.dr *, .dk * { box-sizing: border-box; }
-:where(.dr, .dk) :where(p, ul) { margin: 0; padding: 0; list-style: none; max-width: none; }
+.dr * { box-sizing: border-box; }
+:where(.dr) :where(p, ul) { margin: 0; padding: 0; list-style: none; max-width: none; }
 .dr svg { flex: none; }
 
 /* top bar */
@@ -68,23 +68,6 @@ button.dr__play:focus-visible { outline: 2px solid var(--d-now); outline-offset:
 .sc__ok { color: var(--d-add); } .sc__bad, .sc__dim { color: var(--d-muted); }
 .sc__cap { position: absolute; left: 50%; bottom: 4cqw; transform: translateX(-50%); width: max-content; max-width: 90%; padding: 1.1cqw 2.2cqw; border-radius: 1.2cqw; background: var(--d-raise); color: var(--d-ink); font: 500 2.7cqw/3.6cqw var(--font-text); text-align: center; }
 
-/* small pieces on the feature and step panels */
-.dk { background: var(--d-bg); color: var(--d-ink); border: 1px solid var(--d-line); border-radius: 12px; overflow: hidden; font: 400 13px/20px var(--font-text); text-align: left; }
-.dk__bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--d-line); white-space: nowrap; }
-.dk__bar b { font-weight: 500; } .dk__bar span { color: var(--d-muted); margin-left: auto; }
-.dk__code { padding: 10px 0 !important; font: 400 13px/24px var(--font-mono); white-space: pre; }
-.dk__code li { padding: 0 14px; display: flex; }
-.dk__code li > i { font-style: normal; color: var(--d-muted); width: 18px; margin-right: 14px; text-align: right; flex: none; }
-.dk__code .is-add { background: color-mix(in oklab, var(--d-add) 18%, transparent); }
-.dk__code .is-del { background: color-mix(in oklab, var(--d-del) 16%, transparent); }
-.dk__code .is-typing::after { content: ""; width: 2px; height: 16px; margin: 4px 0 0 1px; background: var(--d-now); }
-.dk__hide { display: inline-block; align-self: center; height: 14px; width: var(--w, 120px); border-radius: 4px; background: repeating-linear-gradient(90deg, var(--d-line-2) 0 8px, var(--d-line) 8px 16px); }
-.dk__rows li { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-bottom: 1px solid var(--d-line); white-space: nowrap; }
-.dk__rows li > span { margin-left: auto; color: var(--d-muted); font: 400 12px/1 var(--font-text); font-variant-numeric: tabular-nums; }
-.dk__rows .is-on { background: var(--d-raise); box-shadow: inset 2px 0 0 var(--d-now); }
-.dk__btn { display: flex; align-items: center; justify-content: center; height: 36px; margin: 14px; border-radius: 10px; background: var(--d-ink); color: var(--d-screen); font-weight: 500; box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgb(0 0 0 / .2), 0 2px 8px -2px rgb(255 255 255 / .28); }
-.dk .dr__msgs { gap: 14px; }
-
 /* one video in three shapes: wide over square on the left, tall on the right, sharing both edges */
 .sizes { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; }
 .sizes > div { width: min(100cqw - 48px, (100cqh - 40px) * 1.215); display: grid; grid-template-columns: 287fr 261fr; gap: 2.9%; }
@@ -101,4 +84,3 @@ button.dr__play:focus-visible { outline: 2px solid var(--d-now); outline-offset:
 @media (max-width: 1279px) { .dr__body { grid-template-columns: minmax(0, 1fr) 264px; } .dr__lib { display: none; } }
 @media (max-width: 1023px) { .dr__body { grid-template-columns: minmax(0, 1fr); } .dr__chat { display: none; } }
 @media (max-width: 639px) { .dr__view { padding: 10px; } .dr__screen { width: min(100%, calc((100cqh - 60px) * 16 / 9)); } .dr__top span.dr__len { display: none; } }
-.dk__bar--mid { border-top: 1px solid var(--d-line); }
