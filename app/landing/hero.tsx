@@ -1,13 +1,13 @@
-import { useState } from "react";
 import { ButtonBeam } from "./button-beam";
 import { HeroDemo } from "./hero-demo/hero-demo";
 import { HeroRidges } from "./hero-ridges";
+import { usePaused } from "./touch";
 import { WorksWith } from "./works-with";
 import "./hero.css";
 
 export function Hero() {
-  // One button stops everything in the hero that moves by itself
-  const [paused, setPaused] = useState(false);
+  // One button stops everything in the hero that moves by itself, and the lights on the rest of the page
+  const [paused, toggle] = usePaused();
 
   return (
     <section className="hero hero--editor" data-enter="" aria-labelledby="hero-h">
@@ -34,7 +34,7 @@ export function Hero() {
             <p className="hero__proof">Exports MP4 in 3 sizes: 16:9, 1:1 and 9:16.</p>
           </div>
           <div className="hero__art">
-            <HeroDemo paused={paused} onToggle={() => setPaused(!paused)} />
+            <HeroDemo paused={paused} onToggle={toggle} />
           </div>
         </div>
       </div>

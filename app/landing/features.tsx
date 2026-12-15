@@ -12,8 +12,8 @@ export function Features() {
       <div className="wrap">
         <div className="section-head">
           <h2 id="features-h">
-            {"Code, tests and results on video. "}
-            <span className="muted">Built from the session file.</span>
+            Code, tests and results on video.{" "}
+            <span className="section-head__more muted">Built from the session file.</span>
           </h2>
         </div>
         <div className="bento ed">

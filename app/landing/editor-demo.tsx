@@ -31,11 +31,9 @@ export function EditorDemo() {
   return (
     <section className="section ground-inverse" id="editor" aria-labelledby="editor-h">
       <div className="wrap">
-        <div className="grid">
-          <h2 className="span-5" id="editor-h">
-            One timeline for the whole session
-          </h2>
-          <p className="span-6 start-7">
+        <div className="section-head">
+          <h2 id="editor-h">One timeline for the whole session</h2>
+          <p>
             Chat, code, terminal and browser share one lane, with the voice and captions under it.
             Drag the playhead, or ask the agent for a change.
           </p>

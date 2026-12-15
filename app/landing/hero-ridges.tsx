@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import { HeroPixels } from "./hero-pixels";
+import { acrossHero, followFinger, wander } from "./touch";
 
 /*
   The hero's ground: two ridges that split the sky wash into three bands. The shapes come from a hand
-  sketch. Each ridge leans a little towards the pointer and settles back when it leaves. Nothing
-  moves on its own, on touch, or under reduced motion. The pixels on the crests are in hero-pixels.tsx.
+  sketch. Each ridge leans a little towards the pointer or the finger and settles back when it leaves.
+  On touch they keep leaning by themselves, after a slow light that crosses the hero. Nothing moves under
+  reduced motion. The pixels on the crests are in hero-pixels.tsx.
 */
 
 // Only the tops and bottoms of the sketch's waves, as fractions of the hero's width and height. The ends
@@ -28,6 +30,7 @@ const SAMPLES = 64;
 const REACH_X = 0.15; // how wide a bend is
 const REACH_Y = 0.16; // how near the pointer has to be
 const PULL = 0.36;
+const PULL_TOUCH = 0.24; // gentler, because on a phone a ridge fills the screen
 
 /** One rolling line through the points: each slope eases in and out, then the joins are softened. */
 function sample(points: [number, number][]) {
@@ -87,6 +90,7 @@ export function HeroRidges({ paused }: { paused: boolean }) {
     let pointer: { x: number; y: number } | null = null;
     let frame = 0;
     let last = 0;
+    const pull = fine.matches ? PULL : PULL_TOUCH;
 
     const tick = (now: number) => {
       const dt = Math.min(0.032, (now - last) / 1000);
@@ -102,7 +106,7 @@ export function HeroRidges({ paused }: { paused: boolean }) {
           if (pointer) {
             const dx = (i / SAMPLES - pointer.x) / REACH_X;
             const dy = pointer.y - ys[i];
-            target = dy * PULL * Math.exp(-(dx * dx) / 2 - (dy * dy) / (2 * REACH_Y * REACH_Y));
+            target = dy * pull * Math.exp(-(dx * dx) / 2 - (dy * dy) / (2 * REACH_Y * REACH_Y));
           }
           speed[i] += ((target - offset[i]) * stiffness - speed[i] * damping) * dt;
           offset[i] += speed[i] * dt;
@@ -134,10 +138,24 @@ export function HeroRidges({ paused }: { paused: boolean }) {
       wake();
     };
 
+    const lean = (at: typeof pointer) => {
+      pointer = reduced.matches ? null : at;
+      wake();
+    };
+    const unfollow = followFinger(hero, (finger) => {
+      const box = root.getBoundingClientRect();
+      lean(
+        finger && { x: (finger.x - box.left) / box.width, y: (finger.y - box.top) / box.height },
+      );
+    });
+    const unwander = wander(hero, acrossHero, lean);
+
     hero.addEventListener("pointermove", onMove, { passive: true });
     hero.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(frame);
+      unfollow();
+      unwander();
       hero.removeEventListener("pointermove", onMove);
       hero.removeEventListener("pointerleave", onLeave);
     };

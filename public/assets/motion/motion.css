@@ -38,12 +38,12 @@ html:not([data-motion="off"]) .btn {
               transform var(--m-press) var(--m-ease);
 }
 /* the tone moves toward the ground: a black button greys a little on white, a white one on black */
-html:not([data-motion="off"]) .btn--primary:hover { background: color-mix(in oklab, var(--action) 84%, var(--bg)); }
-html:not([data-motion="off"]) .btn--secondary:hover {
+@media (hover: hover) { html:not([data-motion="off"]) .btn--primary:hover { background: color-mix(in oklab, var(--action) 84%, var(--bg)); } }
+@media (hover: hover) { html:not([data-motion="off"]) .btn--secondary:hover {
   background: color-mix(in oklab, var(--bg) 92%, var(--ink));
   border-color: color-mix(in oklab, var(--ink) 32%, transparent);
-}
-html:not([data-motion="off"]) .btn:hover { transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-in), var(--m-press); }
+} }
+@media (hover: hover) { html:not([data-motion="off"]) .btn:hover { transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-in), var(--m-press); } }
 html:not([data-motion="off"]) .btn:active { transform: translateY(1px) scale(.985); }
 /* the step: a button rises 1px on hover (2px on the large size) and presses 1px down with a 1.5% shrink on
    click; pointer only. The text-link secondary (arrow and block looks) keeps its underline and does not step.
@@ -60,18 +60,18 @@ html:not([data-motion="off"]) .btn:active { transform: translateY(1px) scale(.98
    stem and moves its head 3px, the way a good product site's "Learn more" does. The pointer's move
    only for a fine pointer; keyboard focus shows it anywhere */
 html:not([data-motion="off"]) :is(.btn--arrow, .link)::after { transition: transform var(--m-out) var(--m-ease); }
-html:not([data-motion="off"]) :is(.btn--arrow, .link):focus-visible::after { transform: translateX(3px); transition-duration: var(--m-in); }
-.m-arrow { width: 12px; height: 12px; flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6;
+html:not([data-motion="off"]) :is(.btn--arrow, .link):focus-visible::after { transform: translateX(0.1875rem); transition-duration: var(--m-in); }
+.m-arrow { width: 0.75rem; height: 0.75rem; flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6;
            stroke-linecap: round; stroke-linejoin: round; }
 .m-arrow__stem { opacity: 0; transform: scaleX(.2); transform-origin: 1px 50%; transform-box: fill-box;
                  transition: opacity var(--m-out) var(--m-ease), transform var(--m-out) var(--m-ease); }
 .m-arrow__head { transition: transform var(--m-out) var(--m-ease); }
 :is(a, button):focus-visible > .m-arrow .m-arrow__stem { opacity: 1; transform: none; transition-duration: var(--m-in); }
-:is(a, button):focus-visible > .m-arrow .m-arrow__head { transform: translateX(3px); transition-duration: var(--m-in); }
+:is(a, button):focus-visible > .m-arrow .m-arrow__head { transform: translateX(0.1875rem); transition-duration: var(--m-in); }
 @media (hover: hover) and (pointer: fine) {
-  html:not([data-motion="off"]) :is(.btn--arrow, .link):hover::after { transform: translateX(3px); transition-duration: var(--m-in); }
+  html:not([data-motion="off"]) :is(.btn--arrow, .link):hover::after { transform: translateX(0.1875rem); transition-duration: var(--m-in); }
   :is(a, button):hover > .m-arrow .m-arrow__stem { opacity: 1; transform: none; transition-duration: var(--m-in); }
-  :is(a, button):hover > .m-arrow .m-arrow__head { transform: translateX(3px); transition-duration: var(--m-in); }
+  :is(a, button):hover > .m-arrow .m-arrow__head { transform: translateX(0.1875rem); transition-duration: var(--m-in); }
 }
 
 /* a pill that is a link (the line above a hero headline) */
@@ -101,17 +101,17 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
 html:not([data-motion="off"]) .link { background-size: 0% 1px, calc(100% - 1em - var(--s-2)) 1px; }
 html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { background-size: calc(100% - 1em - var(--s-2)) 1px, calc(100% - 1em - var(--s-2)) 1px; }
 html:not([data-motion="off"]) .link, html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { background-position: 0 100%, 0 100%; }
-html:not([data-motion="off"]) .footer ul a:hover { color: var(--ink); }
+@media (hover: hover) { html:not([data-motion="off"]) .footer ul a:hover { color: var(--ink); } }
 
 /* ---------------------------------------------------------------- navigation */
 /* the nav words take no pill (ST-08, ST-11): system.css draws the underline under a word from the left on hover and focus, and
    takes it away to the right; the page you are on keeps its still bar (system.css draws it, at the same inset) */
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   /* the full-width panel: fades and settles 6px in 200ms with its columns together (one surface, read
      as one); it closes in 120ms. While one menu is open, the next word swaps the panel at once
      (motion.js .m-menu-open) */
   html:not([data-motion="off"]) .nav__menu {
-    transform: translateY(-6px);
+    transform: translateY(-0.375rem);
     transition: opacity var(--m-close) var(--m-ease), transform var(--m-close) var(--m-ease), visibility 0s linear var(--m-close);
   }
   html:not([data-motion="off"]) .nav__item:is(:hover, :focus-within) > .nav__menu {
@@ -127,9 +127,9 @@ html:not([data-motion="off"]) .footer ul a:hover { color: var(--ink); }
   html:not([data-motion="off"]) .menu-card .panel { transition: border-color var(--m-out) var(--m-ease); }
 }
 /* the phone sheet slides in 8px and fades (system.js opens it) */
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   html:not([data-motion="off"]) .nav.is-open .nav__links { transition: opacity var(--m-panel) var(--m-ease), transform var(--m-panel) var(--m-ease); }
-  @starting-style { html:not([data-motion="off"]) .nav.is-open .nav__links { opacity: 0; transform: translateY(-8px); } }
+  @starting-style { html:not([data-motion="off"]) .nav.is-open .nav__links { opacity: 0; transform: translateY(-0.5rem); } }
 }
 
 /* ---------------------------------------------------------------- tabs: the indicator slides */
@@ -201,29 +201,29 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
    keeps its right edge where it rests). The off track is ink at 48% (3.3:1 or more against the knob
    and the ground, the 3:1 a control needs) */
 .m-switch {
-  position: relative; flex: none; width: 40px; height: 24px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  position: relative; flex: none; width: 2.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
   background: color-mix(in oklab, var(--ink) 48%, var(--bg));
   transition: background-color 180ms var(--m-ease);
 }
 .m-switch::before {
-  content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 999px;
+  content: ""; position: absolute; left: 0.1875rem; top: 0.1875rem; width: 1.125rem; height: 1.125rem; border-radius: 999px;
   background: var(--bg); box-shadow: 0 1px 3px rgb(0 0 0 / .25);
   transform-origin: 0 50%; transition: transform 180ms var(--m-ease);
 }
 .m-switch[aria-checked="true"] { background: var(--action); }
-.m-switch[aria-checked="true"]::before { transform: translateX(16px); background: var(--action-ink); }
+.m-switch[aria-checked="true"]::before { transform: translateX(1rem); background: var(--action-ink); }
 .m-switch:active::before { transform: scaleX(1.22); transition-duration: var(--m-press); }
-.m-switch[aria-checked="true"]:active::before { transform: translateX(12px) scaleX(1.22); }
+.m-switch[aria-checked="true"]:active::before { transform: translateX(0.75rem) scaleX(1.22); }
 .m-switch:hover:not([aria-checked="true"]) { background: color-mix(in oklab, var(--ink) 58%, var(--bg)); }
 /* a check box: <input type="checkbox" class="m-check">, the tick fades in as it grows from 70% to full size, 160ms */
 .m-check {
-  appearance: none; -webkit-appearance: none; flex: none; margin: 0; width: 20px; height: 20px; border-radius: 6px; cursor: pointer;
+  appearance: none; -webkit-appearance: none; flex: none; margin: 0; width: 1.25rem; height: 1.25rem; border-radius: 0.375rem; cursor: pointer;
   border: 1px solid color-mix(in oklab, var(--ink) 48%, var(--bg)); background: var(--bg) no-repeat center / 14px 14px;
   display: inline-grid; place-items: center;
   transition: background-color var(--m-in) var(--m-ease), border-color var(--m-in) var(--m-ease);
 }
 .m-check::before {
-  content: ""; width: 10px; height: 6px; margin-top: -2px; border: solid var(--action-ink); border-width: 0 0 2px 2px;
+  content: ""; width: 0.625rem; height: 0.375rem; margin-top: -2px; border: solid var(--action-ink); border-width: 0 0 2px 2px;
   opacity: 0; transform: rotate(-45deg) scale(.7); transform-origin: 50% 50%;
   transition: transform 160ms var(--m-ease), opacity 100ms var(--m-ease);
 }
@@ -240,7 +240,7 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
 /* ---------------------------------------------------------------- loops inside a card's panel */
 /* a CSS loop the page writes inside [data-m-loop] runs one cycle in --m-cycle (2.5-4 s) and repeats
    while on screen; motion.js pauses it off screen and restarts it on hover (motion.md) */
-[data-m-loop] { --m-cycle: 3.2s; --m-still: 0.6; --m-safe: 48px; }
+[data-m-loop] { --m-cycle: 3.2s; --m-still: 0.6; --m-safe: 3rem; }
 /* the pause button (a 32px disc 12px in from the bottom-right corner) gets a clear band: content in
    the flow ends --m-safe (48px) above the bottom edge, and a fading stage dissolves above that band,
    never under the button. Size the panel so the loop's subject sits above the fade */
@@ -248,7 +248,7 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
 [data-m-loop] > .stage:is(.stage--fade-b, .stage--fade-br) { bottom: var(--m-safe); }
 /* on a phone (as ui.js does) and under reduced motion a loop holds its finished picture: the frame at
    --m-still (0-1) of the cycle, set on the loop where the picture is complete */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   [data-m-loop] * { animation-duration: var(--m-cycle) !important; animation-delay: calc(-1 * var(--m-still) * var(--m-cycle)) !important;
                     animation-play-state: paused !important; }
 }
@@ -310,7 +310,7 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
   .m-tab-ind { transition: none; }
   .m-switch::before { transition-property: background-color; }
   .m-switch:active::before { transform: none; }
-  .m-switch[aria-checked="true"]::before, .m-switch[aria-checked="true"]:active::before { transform: translateX(16px); }
+  .m-switch[aria-checked="true"]::before, .m-switch[aria-checked="true"]:active::before { transform: translateX(1rem); }
   .m-check::before { transform: rotate(-45deg) scale(1); transition-property: opacity; }
   html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a, .footer .link) { transition-property: color, opacity, background-color, border-color; }
   /* a press still shows, as a deeper tone instead of a move */

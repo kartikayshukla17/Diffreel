@@ -29,7 +29,7 @@
 import ui from '../ui/ui.js';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phone = () => innerWidth < 640;
+const phone = () => matchMedia('(max-width: 39.9375em)').matches;
 // kind other (a cafe, a shop, a studio) and a place: nothing moves by itself (MO-07); the first word,
 // the first set and the finished steps show, still
 const other = () => { const m = document.querySelector('meta[name="site-kind"]'); return document.documentElement.dataset.type === 'place' || (!!m && m.content.trim().toLowerCase() === 'other'); };

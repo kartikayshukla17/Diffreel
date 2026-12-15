@@ -40,59 +40,59 @@
      --nav tall; every section is padded --padt above and --padb (plus the phone action bar, --bar)
      below, and is exactly one or two screens tall (--h: 1 or 2; --hm on a phone). The hero's words
      start --hgap under the header and its content ends --hpadb above the fold. */
-  --nav: 72px;
-  --padt: 120px;
-  --padb: 72px;
-  --hgap: 48px;
-  --hpadb: 64px;
+  --nav: 4.5rem;
+  --padt: 7.5rem;
+  --padb: 4.5rem;
+  --hgap: 3rem;
+  --hpadb: 4rem;
   --bar: 0px;
   /* grid: one .wrap (alias .container) for the header, every section and the footer, the same
      --gut on both sides: 1280 wide at x 80-1360 at 1440, 342 at x 24-366 at 390 */
-  --container: 1280px;
-  --gut: 80px;
+  --container: 80rem;
+  --gut: 5rem;
   --pad: var(--gut);
-  --gutter: 24px;
+  --gutter: 1.5rem;
 
   /* spacing: 4/8 scale */
-  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
-  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
-  --section: 40px;      /* only a .section outside main (the kit's demo pages); every main > section and
+  --s-1: 0.25rem;  --s-2: 0.5rem;  --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 8rem;
+  --section: 2.5rem;      /* only a .section outside main (the kit's demo pages); every main > section and
                            footer.closing take --padt and --padb */
-  --section-band: 56px; /* the same for an older footer outside footer.closing */
-  --head-gap: 48px;     /* the one heading-to-content gap, 32 on a phone (layout.css reads it as --ly-head-gap) */
-  --card-pad: 16px;     /* card padding (cards.css sets its own for cards with a panel) */
-  --card-gap: 16px;     /* gap between cards */
+  --section-band: 3.5rem; /* the same for an older footer outside footer.closing */
+  --head-gap: 3rem;     /* the one heading-to-content gap, 32 on a phone (layout.css reads it as --ly-head-gap) */
+  --card-pad: 1rem;     /* card padding (cards.css sets its own for cards with a panel) */
+  --card-gap: 1rem;     /* gap between cards */
 
   /* type scale (the only sizes on the page) */
-  --t-label: 13px;
-  --t-small: 14px;
-  --t-body: 16px;
-  --t-lead: 18px;
-  --t-card: 18px;
-  --t-h3: 24px;
+  --t-label: 0.8125rem;
+  --t-small: 0.875rem;
+  --t-body: 1rem;
+  --t-lead: 1.125rem;
+  --t-card: 1.125rem;
+  --t-h3: 1.5rem;
   /* straight lines from the phone size at 390 to the desktop size at 1440 (system.md's table) */
-  --t-h2: clamp(30px, 1.72vw + 23.3px, 48px);
-  --t-h1: clamp(38px, 3.24vw + 25.4px, 72px);
+  --t-h2: clamp(1.875rem, 1.72vw + 1.4563rem, 3rem);
+  --t-h1: clamp(2.375rem, 3.24vw + 1.5875rem, 4.5rem);
   /* a big number stays a step under the h2 (VI-11): 38 at 1440, 28 at 390, so it never reads as a
      section heading; a stats row and a price set their own, smaller still */
-  --t-stat: clamp(28px, .952vw + 24.29px, 38px);
+  --t-stat: clamp(1.75rem, .952vw + 1.5181rem, 2.375rem);
 
   /* radius: one scale (soft by default; data-radius on <html> switches it) */
-  --r-sm: 8px;  --r-md: 12px; --r-lg: 20px; --r-btn: 8px;
+  --r-sm: 0.5rem;  --r-md: 0.75rem; --r-lg: 1.25rem; --r-btn: 0.5rem;
 
   /* controls (fixed here; a page never adds its own) */
-  --btn-h: 44px;
-  --btn-h-sm: 36px;
+  --btn-h: 2.75rem;
+  --btn-h-sm: 2.25rem;
   --nav-h: var(--nav);  /* the older name, kept for the kit's files */
-  --icon: 16px;         /* small icons: socials, menu chevrons, mono brand marks */
+  --icon: 1rem;         /* small icons: socials, menu chevrons, mono brand marks */
 
   /* motion: the one UI ease-out (motion.css --m-ease and ui/base.css --u-ease read it; references/motion.md) */
   --ease: cubic-bezier(.2, .8, .2, 1);
   --dur: 180ms;
 }
-html[data-radius="sharp"] { --r-sm: 4px; --r-md: 6px;  --r-lg: 8px;  --r-btn: 4px; }
-html[data-radius="soft"]  { --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-btn: 8px; }
-html[data-radius="round"] { --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-btn: 999px; }
+html[data-radius="sharp"] { --r-sm: 0.25rem; --r-md: 0.375rem;  --r-lg: 0.5rem;  --r-btn: 0.25rem; }
+html[data-radius="soft"]  { --r-sm: 0.5rem; --r-md: 0.75rem; --r-lg: 1.25rem; --r-btn: 0.5rem; }
+html[data-radius="round"] { --r-sm: 0.625rem; --r-md: 1rem; --r-lg: 1.5rem; --r-btn: 999px; }
 /* the four lit grounds (references/cards.md); sand is the default above. painting goes with
    painterly-landscape (x.ai's daylight sky over olive hills) */
 html[data-ground="sky"]      { --ground-bg: #c6d3df; --ground-surface: #d6e0e9; --ground-ink: #25303a; --ground-muted: #4d5964; --ground-accent: #3f6a92; }
@@ -104,32 +104,32 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 
 /* a phone: the header 56, the sections padded 96 / 48, the hero's words 40 under the header and its
    content ending 24 above the fold, 24 at both sides, 12 between columns */
-@media (max-width: 639px) {
-  :root { --nav: 56px; --padt: 96px; --padb: 48px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 12px; --head-gap: 32px; }
+@media (max-width: 39.9375em) {
+  :root { --nav: 3.5rem; --padt: 6rem; --padb: 3rem; --hgap: 2.5rem; --hpadb: 1.5rem; --gut: 1.5rem; --gutter: 0.75rem; --card-gap: 0.75rem; --head-gap: 2rem; }
 }
-@media (min-width: 640px) {
-  :root { --gut: 48px; --section: 48px; --section-band: 72px; --card-pad: 24px; }
+@media (min-width: 40em) {
+  :root { --gut: 3rem; --section: 3rem; --section-band: 4.5rem; --card-pad: 1.5rem; }
 }
-@media (min-width: 1024px) {
-  :root { --gut: 80px; --section: 56px; --section-band: 96px; --card-gap: 24px;
-          --t-lead: 20px; --t-card: 20px; --t-h3: 28px; }
+@media (min-width: 64em) {
+  :root { --gut: 5rem; --section: 3.5rem; --section-band: 6rem; --card-gap: 1.5rem;
+          --t-lead: 1.25rem; --t-card: 1.25rem; --t-h3: 1.75rem; }
   /* a place (and a local service): the 1200 column at x 120-1320 */
-  html[data-type="place"] { --gut: 120px; --container: 1200px; }
+  html[data-type="place"] { --gut: 7.5rem; --container: 75rem; }
 }
 /* a place (VI-06, ST-96, PH-23): its own smaller type (h1 48/53 and 32/37, h2 32/40 and 24/30, titles
    and the sub-line 20 and 18), the Recipe 3 hero's gap under its photograph (40, 24 on a phone),
    square photographs and cards and 2px buttons, whatever data-radius and data-buttons say */
 :root[data-type="place"] {
-  --hgap: 40px;
-  --t-h1: clamp(32px, 1.524vw + 26.06px, 48px);
-  --t-h2: clamp(24px, .762vw + 21px, 32px);
-  --t-h3: clamp(20px, .381vw + 18.51px, 24px);
+  --hgap: 2.5rem;
+  --t-h1: clamp(2rem, 1.524vw + 1.6287rem, 3rem);
+  --t-h2: clamp(1.5rem, .762vw + 1.3125rem, 2rem);
+  --t-h3: clamp(1.25rem, .381vw + 1.1569rem, 1.5rem);
   --r-sm: 2px; --r-md: 0px; --r-lg: 0px; --r-btn: 2px;
 }
 :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.104; }
 :root[data-type="place"] :is(h2, .t-h2) { line-height: 1.25; }
-@media (max-width: 639px) {
-  :root[data-type="place"] { --hgap: 24px; }
+@media (max-width: 39.9375em) {
+  :root[data-type="place"] { --hgap: 1.5rem; }
   :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.156; }
 }
 
@@ -239,12 +239,12 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
 .group { display: flex; flex-direction: column; min-height: 0; }
 /* each screen's card row runs down to that screen's foot (the cards stretch, their panels grow), so
    the second screen of a .g2 is never a short row over an empty ground; both rows end on the same line */
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   main > :is(section, .section).g2 > .wrap > .grid:last-child,
   main > :is(section, .section).g2 > .wrap > .group > .grid:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
 }
 .group > .fill { flex: 1 1 0; min-height: 0; }
-@media (min-width: 640px) and (max-width: 1279px) {
+@media (min-width: 40em) and (max-width: 79.9375em) {
   main > :is(section, .section):not(.hero, .section--hero), footer.closing {
     height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
   }
@@ -256,7 +256,7 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
 }
 /* a phone: lvh (the screen with its bars hidden) for every section but the hero; --hm when stacking
    makes the content taller than the desktop count */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   /* at least its screens, never less: content a screen cannot hold makes the section taller (the rhythm
      check then asks for --hm: 2 or less content); a fixed height would lay its last rows over the next
      section, the fault the phone shots showed most (a list under the closing heading and its button) */
@@ -300,23 +300,23 @@ main > :is(.hero, .section--hero) {
 :is(.hero, .section--hero) > .wrap > .hero-text { min-height: 0; }
 /* a phone: the hero is at least the first screen and grows when a short phone (320x640) cannot hold its
    words, buttons and picture, so nothing of it lies over the next section or under the header */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   main > :is(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; }
   main > :is(.hero, .section--hero):has(> :is(.wrap, .container)) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
   main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
 }
-:is(.hero, .section--hero) > .wrap > .hero-strip { grid-row: 2; max-height: 96px; }
-@media (max-width: 639px) { :is(.hero, .section--hero) > .wrap > .hero-strip { display: none; } }
-.section--hero .section-head { max-width: 860px; }
+:is(.hero, .section--hero) > .wrap > .hero-strip { grid-row: 2; max-height: 6rem; }
+@media (max-width: 39.9375em) { :is(.hero, .section--hero) > .wrap > .hero-strip { display: none; } }
+.section--hero .section-head { max-width: 53.75rem; }
 /* the starter's own hero (hero-split): the words on span-5 top-aligned, the picture on span-6 start-7
    as tall as the hero's content box (at most 716 at 1440x900); a phone stacks words, then the picture
    in what is left */
 .hero-text.hero-split { height: 100%; align-items: stretch; }
 .hero-split > .hero-copy { align-self: start; }
 .hero-split > .hero-visual { position: relative; min-height: 0; height: 100%; }
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .hero-text.hero-split { display: flex; flex-direction: column; gap: var(--s-6); }
-  .hero-split > .hero-visual { flex: 1 1 0; min-height: 200px; height: auto; }
+  .hero-split > .hero-visual { flex: 1 1 0; min-height: 12.5rem; height: auto; }
 }
 .hero-copy > * + * { margin-top: var(--s-5); }
 /* the h1 first in the words' column: its capitals start on the picture's top line, not the line box's
@@ -325,7 +325,7 @@ main > :is(.hero, .section--hero) {
 .hero-copy > .btn-row { margin-top: var(--s-6); }
 /* three short facts at the foot of the words' column, on the picture's bottom line (no dead space
    under the buttons): <dl class="hero-facts"><div><dt>..</dt><dd>..</dd></div> x3</dl> */
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .hero-split > .hero-copy { height: 100%; display: flex; flex-direction: column; }
   .hero-split > .hero-copy > .hero-facts { margin-top: auto; }
 }
@@ -333,7 +333,7 @@ main > :is(.hero, .section--hero) {
 .hero-facts > div { display: grid; gap: var(--s-1); align-content: start; }
 .hero-facts dt { font-size: var(--t-small); color: var(--muted); }
 .hero-facts dd { margin: 0; font-weight: 500; }
-@media (max-width: 1023px) { .hero-facts { display: none; } }
+@media (max-width: 63.9375em) { .hero-facts { display: none; } }
 /* a notice line above the h1 (changed hours, a delivery cut-off): one line with a number, static,
    starting on the left line like the h1 under it */
 .hero-notice { font-size: var(--t-small); font-weight: 500; color: var(--ink); }
@@ -342,29 +342,29 @@ main > :is(.hero, .section--hero) {
 
 /* a phone: open tiles from a row of three or four (rooms, goods, beans) go two-up, an odd last one
    across the row, so a row of three fits one 844px screen (stacked one under another they need two) */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   .grid > .tile:is(.span-3, .span-4) { grid-column: auto / span 6; }
   .grid > .tile:is(.span-3, .span-4):nth-child(odd of .tile):nth-last-child(1 of .tile) { grid-column: 1 / -1; }
   .grid > .tile:is(.span-3, .span-4) .tile__head { flex-wrap: wrap; gap: 0 var(--s-2); }
 }
 /* a phone: open cards (words on the ground, the panel under them) stacked one under another keep 32px
    between a panel's foot and the next card's title, so a title never reads as the panel's caption */
-@media (max-width: 639px) { .grid:has(> .card--open) { row-gap: var(--s-6); } }
+@media (max-width: 39.9375em) { .grid:has(> .card--open) { row-gap: var(--s-6); } }
 /* a phone stacks a two-screen section's four open tiles into its two screens: their panels take 180px (a wide
    crop), so the h2 and the first two tiles of two lines each end on the first screen and the four inside both,
    not a third of a screen past. A page that sets its group's own --p-h (#features .panel) sets its phone value
    too, as the starter does */
-@media (max-width: 639px) { main > :is(section, .section).g2 .card--open > .panel { --p-h: 180px; } }
+@media (max-width: 39.9375em) { main > :is(section, .section).g2 .card--open > .panel { --p-h: 11.25rem; } }
 /* spans: desktop >= 1024. Tablet 640-1023: text cards on span-3 and span-6 go two-up; cards with a
    panel (a visual needs the width; the one exception is a span-6 pair, below)
    and everything else (split text and visuals, span-4 cards, span-5/7/8 blocks) take the full row, so a split stacks and no row is left half empty. Phone < 640: one column. */
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 40em) and (max-width: 63.9375em) {
   .grid > .card.span-3:not(:has(> .panel)), .grid > .card.span-6:not(:has(> .panel)) { grid-column: auto / span 6; }
   /* the one exception with a panel: a 2x2 (or a pair) of span-6 cards stays two-up from 720px (a panel
      of about 310px and more, wide enough for a kit fragment), so four cards take one or two screens
      at 768-820 instead of a card per row (four stacked panels run past two screens). Split cards and
      every other span keep the full row. Under 720 a card per row. */
-  @media (min-width: 720px) {
+  @media (min-width: 45em) {
     .grid > .card.span-6:has(> .panel):not(.card--split) { grid-column: auto / span 6; }
     .grid > .card.span-6:has(> .panel):not(.card--split):nth-child(odd of .card.span-6):nth-last-child(1 of .card.span-6) { grid-column: 1 / -1; }
   }
@@ -372,7 +372,7 @@ main > :is(.hero, .section--hero) {
   .grid > .tile:is(.span-3, .span-4, .span-6) { grid-column: auto / span 6; }
   .grid > .tile:is(.span-3, .span-4, .span-6):nth-child(odd of .tile):nth-last-child(1 of .tile) { grid-column: 1 / -1; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .span-2  { grid-column: auto / span 2; }
   .span-3  { grid-column: auto / span 3; }
   .span-4  { grid-column: auto / span 4; }
@@ -396,23 +396,23 @@ main > :is(.hero, .section--hero) {
 /* 1024-1279: a span-4 card's panel would be about 220px wide, too narrow for real UI. Cards with a
    panel on span-4 go two-up, a span-8 one takes the row, and an odd last one takes the row too
    (steps, proof row: two, then one wide; bento: the wide card, then the four small ones two by two) */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 64em) and (max-width: 79.9375em) {
   .grid > .card.span-4:has(> .panel) { grid-column: auto / span 6; }
   .grid > .card.span-8:has(> .panel),
   .grid > .card.span-4:has(> .panel):nth-child(odd of .card.span-4):nth-last-child(1 of .card.span-4) { grid-column: 1 / -1; }
 }
 
 /* ---------------------------------------------------------------- section heading */
-.section-head { max-width: 760px; margin-bottom: var(--head-gap); display: grid; gap: var(--s-4); }
+.section-head { max-width: 47.5rem; margin-bottom: var(--head-gap); display: grid; gap: var(--s-4); }
 /* every heading starts on the left line (a centred head among left ones reads as a mistake): the
    old centred head is left-aligned too */
 .section-head--center { text-align: left; justify-items: start; }
 /* a head row: the h2 (and its line) left, one link or the section's button at the right line */
 .section-head--split { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
-.section-head--split > div { display: grid; gap: var(--s-4); max-width: 760px; }
+.section-head--split > div { display: grid; gap: var(--s-4); max-width: 47.5rem; }
 .section-head p { color: var(--ink); font-size: var(--t-lead); line-height: 1.5; max-width: 60ch; }
 .section-head--row { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
-.section-head--row > div { display: grid; gap: var(--s-4); max-width: 760px; }
+.section-head--row > div { display: grid; gap: var(--s-4); max-width: 47.5rem; }
 /* the hero row (hero-product, hero-cycle): the h1 and its line left, the buttons right, across 1280 */
 .section--hero .section-head--row { max-width: none; }
 
@@ -431,61 +431,61 @@ main > :is(.hero, .section--hero) {
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
 }
 .btn--primary { background: var(--action); color: var(--action-ink); }
-.btn--primary:hover { background: color-mix(in oklab, var(--action) 86%, var(--ink)); }
+@media (hover: hover) { .btn--primary:hover { background: color-mix(in oklab, var(--action) 86%, var(--ink)); } }
 /* an inverted primary (the action is the ground's ink: a brand band, a lit ground): its hover steps toward the ground, as the filled one steps toward the ink */
 .ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, var(--bg)); }
 /* the ground's own colour with a clear border: never grey on grey, readable on an effect too */
 .btn--secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
-.btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+@media (hover: hover) { .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); } }
 .btn--sm { height: var(--btn-h-sm); padding: 0 var(--s-4); font-size: var(--t-small); }
 html[data-buttons="pill"] { --r-btn: 999px; }
-html[data-buttons="block"] { --r-btn: 2px; --btn-h: 48px; }
+html[data-buttons="block"] { --r-btn: 2px; --btn-h: 3rem; }
 html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border-color: transparent; }
 html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 14%, var(--bg)); border-color: transparent; }
 /* arrow and block: the secondary is a text link at the button's height (no box: one button look) */
 html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary {
   background: none; border-color: transparent; padding-inline: var(--s-2);
-  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong);   /* the .link look */
+  text-decoration: underline; text-underline-offset: 0.25rem; text-decoration-color: var(--line-strong);   /* the .link look */
 }
 html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary:hover { background: none; border-color: transparent; text-decoration-color: currentColor; }
 /* the glyph after a label: a chevron (pill) or an arrow (arrow), drawn so every font shows the same */
 html[data-buttons="pill"] .btn--primary::after,
 html[data-buttons="arrow"] :is(.btn--primary, .btn--secondary)::after {
-  content: ""; flex: none; width: 12px; height: 12px; margin-right: -2px; background: currentColor;
+  content: ""; flex: none; width: 0.75rem; height: 0.75rem; margin-right: -2px; background: currentColor;
   -webkit-mask: var(--btn-glyph) center / contain no-repeat; mask: var(--btn-glyph) center / contain no-repeat;
   transition: transform var(--dur) var(--ease);
 }
 html[data-buttons="pill"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-@media (hover: hover) and (pointer: fine) { html:is([data-buttons="pill"], [data-buttons="arrow"]) .btn:hover::after { transform: translateX(3px); } }
+@media (hover: hover) and (pointer: fine) { html:is([data-buttons="pill"], [data-buttons="arrow"]) .btn:hover::after { transform: translateX(0.1875rem); } }
 .btn:active { transform: translateY(1px) scale(.985); }
 .btn--arrow::after { content: "\2192"; transition: transform var(--dur) var(--ease); }
-@media (hover: hover) and (pointer: fine) { .btn--arrow:hover::after { transform: translateX(3px); } }
+@media (hover: hover) and (pointer: fine) { .btn--arrow:hover::after { transform: translateX(0.1875rem); } }
 /* the drawn arrow (assets/motion: its stem grows and its head moves 3px on hover), the last child of
    a primary button, a pill or a link: <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
    <path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>.
    It replaces the dealt glyph, so a button never shows two */
-.m-arrow { flex: none; width: 12px; height: 12px; margin-right: -2px; overflow: visible;
+.m-arrow { flex: none; width: 0.75rem; height: 0.75rem; margin-right: -2px; overflow: visible;
            fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .btn--xl .m-arrow { width: 0.62em; height: 0.62em; stroke-width: 1.4; }
 :is(.btn, .link, .pill):has(> .m-arrow)::after { content: none; display: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
 .section-head--center .btn-row { justify-content: center; }
 /* on the phone every button row stacks full width */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   .btn-row { flex-direction: column; align-items: stretch; width: 100%; justify-self: stretch; }
   /* full width, the second action is a text link at the button's height under the filled one (an
      outline across the whole screen reads as a rule, a pale fill as a switched-off button) */
-  .btn-row > .btn--secondary { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+  .btn-row > .btn--secondary { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 0.25rem; text-decoration-color: var(--line-strong); }
   .section-head--split > .btn { width: 100%; }
 }
 .link { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; color: var(--ink);
-        text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
+        text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.25rem;
         transition: text-decoration-color var(--dur) var(--ease); }
 .link:hover { text-decoration-color: currentColor; }
 .link::after { content: "\2192"; display: inline-block; text-decoration: none; transition: transform var(--dur) var(--ease); }
-@media (hover: hover) and (pointer: fine) { .link:hover::after { transform: translateX(3px); } }
-.pill { display: inline-flex; align-items: center; gap: var(--s-2); height: 32px; padding: 0 var(--s-3);
+@media (hover: hover) and (pointer: fine) { .link:hover::after { transform: translateX(0.1875rem); } }
+.pill { display: inline-flex; align-items: center; gap: var(--s-2); height: 2rem; padding: 0 var(--s-3);
         border-radius: 999px; border: 1px solid var(--line); background: var(--card);
         font-size: var(--t-label); color: var(--ink); }
 .pill .muted { color: var(--muted); }
@@ -516,7 +516,7 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
    This file adds the frames (hero, split, square, closing band) and lets a .stage work inside them.
    The grounds' colours: system.js lights every ground that holds UI (see there). */
 :not(.card) > .panel { border-radius: var(--p-r, var(--r-md)); }   /* a panel on its own: four round corners */
-.menu-card .panel { --p-h: 160px; }
+.menu-card .panel { --p-h: 10rem; }
 .frame {
   position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; justify-content: center;
   background: var(--surface); border-radius: var(--r-lg); border: 1px solid var(--line);
@@ -531,25 +531,25 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 /* .frame--fill: as tall as its row (a split's picture beside the words, down to the section's foot);
    stacked on a tablet or a phone it takes what the screen leaves, at least 200px */
 .frame--fill { height: 100%; }
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .grid.fill:has(> .frame--fill) { display: flex; flex-direction: column; gap: var(--s-6); }
-  .grid.fill > .frame--fill { flex: 1 1 0; height: auto; min-height: 200px; }
+  .grid.fill > .frame--fill { flex: 1 1 0; height: auto; min-height: 12.5rem; }
 }
 /* a split's words as a column: the last block (stats, a link) on the picture's bottom line */
 .split-col { display: flex; flex-direction: column; gap: var(--s-5); }
-@media (min-width: 1024px) { .split-col { height: 100%; } .split-col > .split-col__end { margin-top: auto; } }
+@media (min-width: 64em) { .split-col { height: 100%; } .split-col > .split-col__end { margin-top: auto; } }
 :is(.frame, .panel) > .frame__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .frame--portrait { --ratio: 125%; }
 /* the product stage (hero-product): wide, the product whole on it; a phone gets a tall stage */
 .frame--stage { --ratio: 50%; }
-@media (max-width: 639px) { .frame--stage, .frame--portrait { --ratio: 120%; } }
-.frame--hero { padding: clamp(24px, 5vw, 64px); }
+@media (max-width: 39.9375em) { .frame--stage, .frame--portrait { --ratio: 120%; } }
+.frame--hero { padding: clamp(1.5rem, 5vw, 4rem); }
 .frame--split { --ratio: 80%; }
 .frame--square { --ratio: 100%; }
 /* the closing band: the hero's echo, lit with the page's ground (sand, sky, sage or painting) on light
    and dark pages alike, so its text and buttons take that ground's ink. Its effect sits on a layer of
    its own, <div class="frame__fx" data-fx="..">, held still and calm where the text sits (system.js) */
-.frame--cta { min-height: 420px; }
+.frame--cta { min-height: 26.25rem; }
 /* .frame--lit: the same for an object's frame that holds a few words in its clear half (the
    product statement's facts in a .frame__text, lower left; the object stands right of centre) */
 .frame--cta, .frame--lit {
@@ -564,42 +564,42 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) { --action: var(--p-action); --action-ink: var(--p-action-ink); }
 /* a card on a photograph (a booking form over the room): the card holds the page's colours */
 .frame--photo:has(> .card) { padding: clamp(var(--s-5), 5vw, var(--s-8)) clamp(var(--s-4), 4vw, var(--s-7)); }
-.frame--photo > .card { position: relative; z-index: 1; width: min(100%, 480px); }   /* flat: no shadow at rest (ST-97) */
+.frame--photo > .card { position: relative; z-index: 1; width: min(100%, 30rem); }   /* flat: no shadow at rest (ST-97) */
 .frame--cta > .frame__fx { opacity: .85; }
-.frame--lit > .frame__text { z-index: 2; align-self: flex-end; margin-right: auto; width: min(100%, 360px); display: grid; gap: var(--s-5); }
+.frame--lit > .frame__text { z-index: 2; align-self: flex-end; margin-right: auto; width: min(100%, 22.5rem); display: grid; gap: var(--s-5); }
 /* 2:1 on a desktop; a phone gets 2:3, the words at the top and the object smaller and low under
    them (its hero preset), so the facts never touch the object */
 .frame--lit { --ratio: 50%; }
-@media (max-width: 639px) { .frame--lit { --ratio: 150%; } .frame--lit > .frame__text { align-self: flex-start; } }
-@media (max-width: 639px) { .frame--split { --ratio: 100%; } }
+@media (max-width: 39.9375em) { .frame--lit { --ratio: 150%; } .frame--lit > .frame__text { align-self: flex-start; } }
+@media (max-width: 39.9375em) { .frame--split { --ratio: 100%; } }
 /* A hero, wide or split frame (x.ai's hero window): --w on the rising fragment's slot (its true width)
    centres it while it fits; anchored 24px in and cut by the right edge once the frame is narrower.
    --pair on the .stage (the main fragment's width plus the part of the second that sticks out)
    centres the pair; below 1024 the main one alone. In a card's panel cards.css places it (.at-corner,
    .at-rise, .at-right; a centred .at-rise.fit narrows with the panel), as its recipe says. */
-.frame > .stage > .at-rise { --ax: max(24px, calc(50% - var(--w, 64%) / 2)); }
-.frame--hero > .stage > .at-rise { --ax: max(24px, calc(50% - var(--pair, var(--w, 64%)) / 2)); }
-.frame--hero > .stage > .at-over { --bx: max(24px, calc(50% - var(--pair, 800px) / 2)); }
-@media (max-width: 1023px) { .frame--hero > .stage > .at-rise { --ax: max(24px, calc(50% - var(--w, 64%) / 2)); } }
+.frame > .stage > .at-rise { --ax: max(1.5rem, calc(50% - var(--w, 64%) / 2)); }
+.frame--hero > .stage > .at-rise { --ax: max(1.5rem, calc(50% - var(--pair, var(--w, 64%)) / 2)); }
+.frame--hero > .stage > .at-over { --bx: max(1.5rem, calc(50% - var(--pair, 50rem) / 2)); }
+@media (max-width: 63.9375em) { .frame--hero > .stage > .at-rise { --ax: max(1.5rem, calc(50% - var(--w, 64%) / 2)); } }
 /* a frame holding a cards.css .stage: the stage fills it and places the fragments (references/cards.md);
    the hero and wide frames are 16:7 and square on a phone; below 1024 only the main fragment shows */
 .frame:has(> .stage) { padding: 0; }
 .frame--hero:has(> .stage) { aspect-ratio: 16 / 7; }
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .frame--hero:has(> .stage) { aspect-ratio: 3 / 2; }   /* a tablet: room for the main fragment's rows */
 }
 /* a tablet held upright (820x1180): a taller frame, so the hero fills the screen without a gap */
-@media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
+@media (min-width: 40em) and (max-width: 63.9375em) and (orientation: portrait) {
   .frame--hero:has(> .stage) { aspect-ratio: 4 / 3; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .frame--hero > .stage > :is(.at-over, .at-over-l) { display: none; }
 }
 /* a split frame is about 440-560px wide from 1024 to 1279: the main piece alone there */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 64em) and (max-width: 79.9375em) {
   .frame--split > .stage > :is(.at-over, .at-over-l) { display: none; }
 }
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   .frame--hero:has(> .stage) { aspect-ratio: 1; }
   .frame > .stage > :is(.at-over, .at-over-l) { display: none; }
   /* phone: cards.css sets a fragment 16px in on both sides, and system.js holds every loop on its
@@ -607,7 +607,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 }
 /* a small object on a focal tile (.at-center): its true width (--w, 288px for the slider), narrowed
    on a small panel so 24px of ground always shows on both sides (a span-4 panel is 304px at 1280) */
-.stage > .at-center { width: calc(100% - 48px); max-width: var(--w, 288px); }
+.stage > .at-center { width: calc(100% - 3rem); max-width: var(--w, 18rem); }
 .stage > .at-center > :is([data-ui], .ui) { width: 100%; max-width: none; }
 /* .to-edge stretches a fragment's surface past the bottom (cards.css); doc's surface is its page */
 .stage > .to-edge > .ui-doc > .ui-doc__page { min-height: 100%; }
@@ -616,20 +616,20 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .hero-stage { container: hero-stage / inline-size; width: 100%; }
 .hero-stage__row { display: flex; align-items: center; justify-content: center; gap: var(--s-5); }
 .hero-stage__row > * { flex: none; max-width: 100%; }
-@container hero-stage (max-width: 1060px) { .hero-stage__row > :nth-child(n + 3) { display: none; } }
-@container hero-stage (max-width: 740px)  { .hero-stage__row > :nth-child(n + 2) { display: none; } }
+@container hero-stage (max-width: 66.25rem) { .hero-stage__row > :nth-child(n + 3) { display: none; } }
+@container hero-stage (max-width: 46.25rem)  { .hero-stage__row > :nth-child(n + 2) { display: none; } }
 /* the pause button on every visual that moves by itself for more than 5 s (WCAG 2.2.2): ui.js adds it
    to a loop when it starts to move, system.js to the hero's ground. Write a button.loop-pause into
    the frame only for a loop of your own (hero-cycle). The same solid 32px disc in the page colours as
    assets/ui/base.css's, 12px in from the bottom-right corner, with a 44px hit area. */
 .loop-pause {
-  position: absolute; right: 12px; bottom: 12px; z-index: 6; display: grid; place-items: center;
-  width: 32px; height: 32px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer;
+  position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 6; display: grid; place-items: center;
+  width: 2rem; height: 2rem; margin: 0; padding: 0; border-radius: 50%; cursor: pointer;
   border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent); background: var(--bg); color: var(--ink);
   box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 4px 12px -4px rgb(0 0 0 / .28);
 }
-.loop-pause::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
-.loop-pause svg { width: 14px; height: 14px; fill: currentColor; }
+.loop-pause::before { content: ""; position: absolute; inset: -0.375rem; border-radius: 50%; }
+.loop-pause svg { width: 0.875rem; height: 0.875rem; fill: currentColor; }
 @media (prefers-reduced-motion: reduce) { .loop-pause { display: none; } }
 
 /* ---------------------------------------------------------------- navigation */
@@ -642,12 +642,12 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 }
 .nav__bar { height: 100%; display: flex; align-items: center; gap: var(--s-8); }
 /* a text logo: the display face at 500, 22px (the client's SVG logo replaces it when there is one) */
-.nav__logo { display: inline-flex; align-items: center; gap: var(--s-2); font: 500 22px/1 var(--font-display); letter-spacing: -0.02em; flex: none; }
-@media (max-width: 639px) { .nav__logo { font-size: 20px; } }
-.nav__logo svg, .nav__logo img { height: 24px; width: auto; }
+.nav__logo { display: inline-flex; align-items: center; gap: var(--s-2); font: 500 1.375rem/1 var(--font-display); letter-spacing: -0.02em; flex: none; }
+@media (max-width: 39.9375em) { .nav__logo { font-size: 1.25rem; } }
+.nav__logo svg, .nav__logo img { height: 1.5rem; width: auto; }
 /* the brand's mark beside its name, in the accent (the client's logo replaces both). Dealt shapes:
    <span class="mark" data-mark="dots|arc|ring|petal|leaf|stack" aria-hidden="true"></span> */
-.mark { display: inline-block; flex: none; width: 22px; height: 22px; background: var(--accent);
+.mark { display: inline-block; flex: none; width: 1.375rem; height: 1.375rem; background: var(--accent);
         -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
 .mark[data-mark="dots"]  { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='4.5'/%3E%3Ccircle cx='6.5' cy='17.5' r='4.5'/%3E%3Crect x='13' y='13' width='9' height='9' rx='1.5'/%3E%3C/svg%3E"); }
 .mark[data-mark="arc"]   { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 21.5V12a9.5 9.5 0 0 1 19 0v9.5h-6V12a3.5 3.5 0 0 0-7 0v9.5z'/%3E%3C/svg%3E"); }
@@ -658,18 +658,18 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 /* initial: the name's first letter on a small accent tile (<span class="mark mark--initial" aria-hidden="true">K</span>);
    wordmark: no mark, the name alone */
 .mark.mark--initial { -webkit-mask: none; mask: none; display: inline-grid; place-items: center; border-radius: calc(var(--r-sm) * 0.75);
-  color: var(--accent-ink); font: var(--display-weight, 400) 13px/1 var(--font-display); letter-spacing: 0; }
+  color: var(--accent-ink); font: var(--display-weight, 400) 0.8125rem/1 var(--font-display); letter-spacing: 0; }
 .footer__mark .mark, .footer .nav__logo .mark { width: 0.8em; height: 0.8em; margin-right: 0.18em; vertical-align: -0.04em; }
 .footer__mark .mark--initial, .footer .nav__logo .mark--initial { width: 1em; height: 1em; font-size: 0.6em; }
-.nav--split .nav__logo .mark--initial { width: 26px; height: 26px; font-size: 15px; }
+.nav--split .nav__logo .mark--initial { width: 1.625rem; height: 1.625rem; font-size: 0.9375rem; }
 .nav__links { display: flex; align-self: stretch; gap: var(--s-1); flex: 1; min-width: 0; }
 .nav__item { display: flex; align-items: center; height: 100%; }
 .nav__link {
-  position: relative; display: inline-flex; align-items: center; gap: var(--s-1); height: 36px; padding: 0 var(--s-3); border-radius: var(--r-sm);
-  font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  position: relative; display: inline-flex; align-items: center; gap: var(--s-1); height: 2.25rem; padding: 0 var(--s-3); border-radius: var(--r-sm);
+  font-size: 0.9375rem; font-weight: 500; color: var(--ink); white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 /* a small laptop (1024-1279): the words sit closer, so a bar of four words never wraps or reaches the logo */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 64em) and (max-width: 79.9375em) {
   .nav__bar { gap: var(--s-6); }
   .nav__link { padding: 0 var(--s-2); }
   .nav__link::before, .nav__link[aria-current="page"]::after { left: var(--s-2); right: var(--s-2); }
@@ -680,23 +680,23 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   transform: scaleX(0); transform-origin: right; transition: transform var(--dur) var(--ease); pointer-events: none; }
 .nav__link:hover::before, .nav__link:focus-visible::before, .nav__item:hover > .nav__link::before, .nav__item:focus-within > .nav__link::before { transform: scaleX(1); transform-origin: left; }
 .nav__actions > .nav__link::before { left: var(--s-2); right: var(--s-2); }
-.nav__link .chev { width: 12px; height: 12px; opacity: .6; transition: transform var(--dur) var(--ease); }
+.nav__link .chev { width: 0.75rem; height: 0.75rem; opacity: .6; transition: transform var(--dur) var(--ease); }
 /* the page you are on: a 2px bar under its word (still, the same inset as the hover line) */
 .nav__link[aria-current="page"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
 .nav__expand { display: none; }
 .nav__actions { display: flex; align-items: center; gap: var(--s-4); flex: none; }
 /* the bar's button: the page's primary at the one button height (44, 48 with data-buttons="block"; ST-09) */
-.nav__actions .btn { height: var(--btn-h); padding-inline: var(--s-5); font-size: 15px; }
+.nav__actions .btn { height: var(--btn-h); padding-inline: var(--s-5); font-size: 0.9375rem; }
 .nav__actions > .nav__link { padding-inline: var(--s-2); }
 .nav__toggle { display: none; }
 
 .nav__menu {
   position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); color: var(--ink);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  padding: var(--s-7) 0 var(--s-8); opacity: 0; visibility: hidden; transform: translateY(-6px);
+  padding: var(--s-7) 0 var(--s-8); opacity: 0; visibility: hidden; transform: translateY(-0.375rem);
   transition: opacity 120ms var(--ease), transform 120ms var(--ease), visibility 0s linear 120ms;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   /* hover opens the full-width panel after 150ms of intent; a click on the word goes to its page */
   .nav__item:hover > .nav__menu, .nav__item:focus-within > .nav__menu {
     opacity: 1; visibility: visible; transform: none; transition-duration: 200ms, 200ms, 0s; transition-delay: 150ms, 150ms, 150ms;
@@ -707,30 +707,30 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .menu-col > .t-label { color: var(--muted); margin-bottom: var(--s-2); }
 .menu-col a { display: grid; gap: var(--s-1); padding: var(--s-2) 0; font-weight: 500; }
 .menu-col a span { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
-.menu-col a:hover { color: var(--action); }
+@media (hover: hover) { .menu-col a:hover { color: var(--action); } }
 .menu-card { display: grid; gap: var(--s-3); }
 .menu-card .panel { --ratio: 56.25%; }
 
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .nav__links, .nav__actions { display: none; }
   /* the menu button takes the secondary button's look on a 44px tap area */
   .nav__toggle {
-    display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: var(--r-btn);
+    display: inline-grid; place-items: center; margin-left: auto; width: 2.75rem; height: 2.75rem; border-radius: var(--r-btn);
     border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; flex: none;
   }
   .nav.is-open .nav__links {
     display: flex; flex-direction: column; position: fixed; top: var(--nav); left: 0; right: 0; bottom: 0;
-    padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 56px); background: var(--bg); overflow-y: auto; gap: 0;
+    padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 3.5rem); background: var(--bg); overflow-y: auto; overscroll-behavior: contain; gap: 0;
   }
   .nav.is-open .nav__item { display: grid; grid-template-columns: 1fr auto; height: auto; border-bottom: 1px solid var(--line); }
-  .nav.is-open .nav__link { height: 56px; padding: 0; font-size: 20px; background: none; }
-  .nav.is-open .nav__link[aria-current="page"]::after { left: 0; right: auto; width: 24px; bottom: 10px; }
+  .nav.is-open .nav__link { height: 3.5rem; padding: 0; font-size: 1.25rem; background: none; }
+  .nav.is-open .nav__link[aria-current="page"]::after { left: 0; right: auto; width: 1.5rem; bottom: 0.625rem; }
   .nav.is-open .nav__link::before { display: none; }
   .nav.is-open .nav__link .chev { display: none; }
   .nav.is-open .nav__expand {
-    display: inline-grid; place-items: center; width: 44px; height: 56px; border: 0; background: none; color: var(--ink); cursor: pointer;
+    display: inline-grid; place-items: center; width: 2.75rem; height: 3.5rem; border: 0; background: none; color: var(--ink); cursor: pointer;
   }
-  .nav__expand svg { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
+  .nav__expand svg { width: 1rem; height: 1rem; transition: transform var(--dur) var(--ease); }
   .nav__item.is-expanded .nav__expand svg { transform: rotate(180deg); }
   .nav.is-open .nav__menu {
     position: static; grid-column: 1 / -1; display: none; opacity: 1; visibility: visible; transform: none;
@@ -746,27 +746,27 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
     display: grid; gap: var(--s-2); position: fixed; left: 0; right: 0; bottom: 0; z-index: 51;
     padding: var(--s-4) var(--gut) calc(var(--s-4) + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line);
   }
-  .nav.is-open .nav__actions .btn { width: 100%; height: 48px; font-size: var(--t-body); }
+  .nav.is-open .nav__actions .btn { width: 100%; height: 3rem; font-size: var(--t-body); }
   /* a text action (Sign in, a phone line) under the buttons, centred at their height */
   .nav.is-open .nav__actions .nav__link { display: inline-flex; order: 2; justify-content: center; height: var(--btn-h); font-size: var(--t-body); }
   body.nav-locked { overflow: hidden; }
 }
 /* a tablet and a phone (1023 and below, ST-15): the main button stays in the bar, at the right line
    with the menu button 12px after it; the plain words go to the sheet */
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .nav__bar { gap: var(--s-3); }
   .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
   .nav:not(.is-open) .nav__actions > :not(.btn--primary) { display: none; }
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
 }
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   /* a long name (15 characters, "Verdigris Works"), the main button and the menu button fit 342px (390 wide) on
      one line each, with no page CSS: the name steps down with the screen (18px at 390), the button is the small
      size, and the three sit 8px apart. A name of 17 characters or more is the client's to shorten to its mark. */
   .nav__bar { gap: var(--s-2); }
-  .nav__logo { font-size: clamp(16px, 4.6vw, 20px); gap: 6px; white-space: nowrap; }
-  .nav__logo .mark:not(.mark--initial) { width: 20px; height: 20px; }
-  .nav:not(.is-open) .nav__actions .btn { height: 44px; padding-inline: var(--s-3); font-size: var(--t-small); }
+  .nav__logo { font-size: clamp(1rem, 4.6vw, 1.25rem); gap: 0.375rem; white-space: nowrap; }
+  .nav__logo .mark:not(.mark--initial) { width: 1.25rem; height: 1.25rem; }
+  .nav:not(.is-open) .nav__actions .btn { height: 2.75rem; padding-inline: var(--s-3); font-size: var(--t-small); }
   /* with the phone action bar the bar's button is the action's copy at the foot: the nav's goes into the sheet, so
      the first screen shows it once, the hero's (the bar waits until that has scrolled away; without script, twice
      at most, the hero's and the bar's; copy.md rule 5, action-repeat) */
@@ -774,13 +774,13 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: auto; }
 }
 /* no script: the sheet cannot open, so the words stay in the bar (it scrolls sideways) and the dead menu button goes */
-@media (scripting: none) and (max-width: 1023px) {
+@media (scripting: none) and (max-width: 63.9375em) {
   .nav__links { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: var(--s-3); padding-right: var(--s-2); border-right: 1px solid var(--line); }   /* stops short of the button, and a hairline marks where the row is cut (it scrolls) */
   .nav__toggle { display: none; }
 }
 /* a phone leaves the words under 80px of bar ("Bre" at 320): they stay in the footer's columns, the bar keeps the name
    and the main button */
-@media (scripting: none) and (max-width: 639px) { .nav__links { display: none; } }
+@media (scripting: none) and (max-width: 39.9375em) { .nav__links { display: none; } }
 
 /* nav types (dealt, sections.md). Every one is the same fixed bar on the page's .wrap; the full-width
    hover panel on a desktop and the full-screen sheet on a phone are shared, so only the bar's order
@@ -792,9 +792,9 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
    .nav--split: the words left, the name in the middle, the actions right (shops, hotels, restaurants)
    .nav--tone: the bar on the page's inverse ground, a band of colour over a light page (x.ai's black
               bar); the panel under it stays on the page ground */
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .nav--split .nav__bar, .nav--centre .nav__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  .nav--split .nav__logo { grid-column: 2; grid-row: 1; font-size: 26px; }
+  .nav--split .nav__logo { grid-column: 2; grid-row: 1; font-size: 1.625rem; }
   .nav--split .nav__links { grid-column: 1; grid-row: 1; }
   /* the first word starts on the left line (its box, its letters and its underline) */
   .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link { padding-left: 0; }
@@ -812,19 +812,19 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 
 /* ---------------------------------------------------------------- logo row */
 .logos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-5) var(--s-6); }
-.logos > * { height: 28px; width: auto; max-width: 100%; color: var(--ink); }
+.logos > * { height: 1.75rem; width: auto; max-width: 100%; color: var(--ink); }
 .logos .wordmark { height: auto; font: 500 var(--t-card)/1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
 /* --mono marks in a logo row: 28px tall, each in the same box (the mask keeps its shape) */
-.logos .icon-mono { width: 120px; height: 28px; }
+.logos .icon-mono { width: 7.5rem; height: 1.75rem; }
 /* tablet and phone: a grid, so a wrapped row never leaves one logo on its own */
-@media (max-width: 1023px) { .logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; } }
-@media (max-width: 639px)  { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 63.9375em) { .logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; } }
+@media (max-width: 39.9375em)  { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------------------------------------------------------------- lists, quote, steps */
 .checks { display: grid; gap: var(--s-3); }
-.checks li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; }
+.checks li { display: grid; grid-template-columns: 1.25rem 1fr; gap: var(--s-3); align-items: start; }
 .checks li::before {
-  content: ""; width: 20px; height: 20px; margin-top: 2px; background: var(--action);
+  content: ""; width: 1.25rem; height: 1.25rem; margin-top: 2px; background: var(--action);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cmask id='m'%3E%3Crect width='20' height='20' fill='white'/%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='10' cy='10' r='10' mask='url(%23m)'/%3E%3C/svg%3E") center / 20px no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cmask id='m'%3E%3Crect width='20' height='20' fill='white'/%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='10' cy='10' r='10' mask='url(%23m)'/%3E%3C/svg%3E") center / 20px no-repeat;
 }
@@ -833,17 +833,17 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 /* cards.css styles .quote as quote text; who said it stays in the text face */
 .quote figcaption, .quote .person { font: 400 var(--t-small)/1.45 var(--font-text); letter-spacing: 0; color: var(--ink); }
 .person { display: flex; align-items: center; gap: var(--s-3); }
-.person img, .person .avatar { width: 40px; height: 40px; border-radius: 999px; object-fit: cover; background: var(--surface); flex: none; }
+.person img, .person .avatar { width: 2.5rem; height: 2.5rem; border-radius: 999px; object-fit: cover; background: var(--surface); flex: none; }
 .person .avatar { display: grid; place-items: center; font: 500 var(--t-small)/1 var(--font-text); color: var(--muted); }
 /* the number beside a quote (quote-stat): below 1024 it sits under the quote, by space alone (ST-43) */
-@media (max-width: 1023px) { .stat-aside { margin-top: var(--s-7); } }
+@media (max-width: 63.9375em) { .stat-aside { margin-top: var(--s-7); } }
 /* a stats row: two to four short facts, the number above its label (data-m-count on a count) */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s-5) var(--gutter); margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr)); gap: var(--s-5) var(--gutter); margin: 0; }
 .stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-2); }
 .stats dd { margin: 0; }
-.stats .t-stat { font-size: clamp(26px, 1vw + 22px, 36px); }
-@media (max-width: 639px) { .stats .t-stat { font-size: 26px; } }
-.step-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
+.stats .t-stat { font-size: clamp(1.625rem, 1vw + 1.375rem, 2.25rem); }
+@media (max-width: 39.9375em) { .stats .t-stat { font-size: 1.625rem; } }
+.step-num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px;
             border: 1px solid var(--line-strong); font: 500 var(--t-small)/1 var(--font-text); font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------- tabs */
@@ -864,7 +864,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .card--plan { gap: var(--s-4); }
 .card--plan .btn { width: 100%; }
 .card--plan .checks { margin-top: var(--s-2); }
-.badge { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-3); border-radius: 999px; vertical-align: middle;
+.badge { display: inline-flex; align-items: center; height: 1.5rem; padding: 0 var(--s-3); border-radius: 999px; vertical-align: middle;
          background: var(--action); color: var(--action-ink); font: 500 var(--t-label)/1 var(--font-text); letter-spacing: 0; }
 .card--plan h3 .badge { margin-left: var(--s-2); }
 
@@ -879,32 +879,32 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .faq summary::-webkit-details-marker { display: none; }
 .faq details::details-content { content-visibility: visible; }
 .faq :is(.faq__item, details) p { color: var(--ink); max-width: 64ch; }
-@media (max-width: 639px) { .faq > :is(.faq__item, details) { padding: var(--s-4) 0; } }
+@media (max-width: 39.9375em) { .faq > :is(.faq__item, details) { padding: var(--s-4) 0; } }
 
 /* ---------------------------------------------------------------- footer */
 .footer { padding-block: var(--section) var(--s-6); border-top: 1px solid var(--line); }   /* an older footer after the last section; footer.closing (below) replaces it */
 .footer .grid { row-gap: var(--s-7); }
 .footer :is(h3, h4):not(.closing__cta *) { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-4); }
 .footer ul { display: grid; gap: var(--s-3); font-size: var(--t-small); }
-.footer ul a:hover { color: var(--action); }
+@media (hover: hover) { .footer ul a:hover { color: var(--action); } }
 .footer__legal { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); justify-content: space-between;
                  margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line);
                  font-size: var(--t-label); color: var(--muted); }
 .socials { display: flex; gap: var(--s-2); }
-.socials a { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+.socials a { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
 .socials a:hover { border-color: var(--line-strong); }
 .socials svg, .socials img, .socials .icon-mono { width: var(--icon); height: var(--icon); }
 /* a brand mark in the text colour (icons.mjs --mono prints these): the SVG is a mask, so it
    follows currentColor on every ground. The mask image is set in the tag's style attribute. */
 .icon-mono { display: inline-block; flex: none; width: var(--icon); height: var(--icon); background: currentColor;
              -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
-@media (max-width: 1023px) { .footer .footer__col { grid-column: auto / span 6; } .footer .grid > .span-4 { grid-column: 1 / -1; } }
-@media (min-width: 640px) and (max-width: 1023px) { .footer .footer__col { grid-column: auto / span 3; } }
+@media (max-width: 63.9375em) { .footer .footer__col { grid-column: auto / span 6; } .footer .grid > .span-4 { grid-column: 1 / -1; } }
+@media (min-width: 40em) and (max-width: 63.9375em) { .footer .footer__col { grid-column: auto / span 3; } }
 
 /* the company block's one line, set in the display face (footer-columns) */
 .footer__lede { font: var(--display-weight) var(--t-h3)/1.25 var(--font-display); letter-spacing: var(--display-tracking); max-width: 22ch; }
 /* the legal row's end: the socials sit right of the copyright line */
-.footer__legal .socials a { width: 32px; height: 32px; }
+.footer__legal .socials a { width: 2rem; height: 2rem; }
 
 /* footer types (dealt, sections.md).
    .footer--dark (Figma, x.ai): a dark ground (with .ground-inverse), the name set large top left, the
@@ -921,7 +921,7 @@ html[data-tone="dark"] .footer--dark {
    one row of the nav's words; no third ask for the main action */
 .footer__address { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); font-style: normal; }
 .footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); font-weight: 500; }
-.footer__nav a:hover { color: var(--action); }
+@media (hover: hover) { .footer__nav a:hover { color: var(--action); } }
 .footer__nav .socials { margin-left: auto; }
 .footer--visit .footer__legal { margin-top: var(--s-5); border-top: 0; padding-top: 0; }
 /* .footer--statement: the close and the footer in one inset slab on the page's lit ground (sand,
@@ -934,14 +934,14 @@ html[data-tone="dark"] .footer--dark {
   --line: color-mix(in oklab, var(--ground-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--ground-ink) 28%, transparent);
 }
 .footer--statement .cta-type { padding-bottom: var(--s-9); margin-bottom: var(--s-8); border-bottom: 1px solid var(--line); }
-@media (max-width: 639px) { .footer--statement:not(.closing) { padding-top: var(--s-9); } }
+@media (max-width: 39.9375em) { .footer--statement:not(.closing) { padding-top: var(--s-9); } }
 /* opening hours: <dl class="hours" data-tz="Europe/Berlin">, one dt (its days: "Mon to Fri", "Sat and
    Sun", or data-days="mon-fri") and one dd a row. system.js marks today's row .is-today in the venue's
    time zone (never the visitor's clock); the labels are read, so they stay in ink */
 .hours { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-5); font-variant-numeric: tabular-nums; }
 .hours dt { color: var(--ink); } .hours dd { margin: 0; }
 .hours .is-today { font-weight: 500; }
-.hours dt.is-today::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: var(--s-2); border-radius: 999px; background: var(--accent); vertical-align: 0.2em; }
+.hours dt.is-today::after { content: ""; display: inline-block; width: 0.375rem; height: 0.375rem; margin-left: var(--s-2); border-radius: 999px; background: var(--accent); vertical-align: 0.2em; }
 /* the visit block (a place, sections.md), on the container's lines. Open by default: the words on the page ground,
    no box (a box as wide as the section on a ground of its own reads as a band to the rhythm check, and a phone's
    padding moves its words off the left line). .visit--card is the panel on --g-alt for the full page, where it
@@ -966,18 +966,18 @@ html[data-tone="dark"] .footer--dark {
 .visit--cols .visit__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .visit__col { min-width: 0; }
 .visit__col > .t-label { margin-bottom: var(--s-3); color: var(--muted); }
-.visit__address { font: 400 20px/30px var(--font-text); font-style: normal; }
+.visit__address { font: 400 1.25rem/1.875rem var(--font-text); font-style: normal; }
 .visit__rows { display: grid; margin: 0; padding: 0; list-style: none; }
-.visit__rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 44px; border-top: 1px solid var(--line); }
+.visit__rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 2.75rem; border-top: 1px solid var(--line); }
 .visit__rows > li > :first-child { color: var(--muted); }
 .visit__rows > li > :last-child { text-align: right; }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .visit--card { --bg: var(--p-surface); --surface: var(--p-bg); --card: var(--p-bg); background: var(--bg); border-radius: var(--r-lg); padding: var(--s-7); }
 }
-@media (max-width: 1023px) { .visit--cols .visit__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 639px) {
+@media (max-width: 63.9375em) { .visit--cols .visit__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 39.9375em) {
   .visit__cols, .visit--cols .visit__cols { grid-template-columns: minmax(0, 1fr); }
-  .visit__address { font-size: 18px; line-height: 28px; }
+  .visit__address { font-size: 1.125rem; line-height: 1.75rem; }
   .visit__rows > li { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0; padding-block: var(--s-2); }
   .visit__rows > li > :last-child { text-align: left; }
 }
@@ -987,10 +987,10 @@ html[data-tone="dark"] .footer--dark {
 .credits { flex-basis: 100%; font-size: var(--t-label); color: var(--muted); }
 .credits > summary { display: inline; cursor: pointer; list-style: none; }
 .credits > summary::-webkit-details-marker { display: none; }
-.credits > summary::after { content: "Credits"; margin-left: var(--s-2); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.credits > summary::after { content: "Credits"; margin-left: var(--s-2); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.1875rem; }
 .credits[open] > summary::after { content: "Hide"; }
 .credits > :not(summary) { margin-top: var(--s-2); max-width: 110ch; }
-.credits a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.credits a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.1875rem; }
 
 /* ---------------------------------------------------------------- footer.closing: the close and the footer, one screen
    The page ends on one more section: <footer class="footer closing [footer--dark | footer--statement |
@@ -1009,47 +1009,47 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .closing__cta { min-height: 0; display: flex; flex-direction: column; gap: var(--s-6); }
 .closing__cta > .section-head--split, .closing__cta > .section-head { margin-bottom: 0; }
 .closing__cta h2 { max-width: 20ch; }
-.closing__cta > .close__media { flex: 1 1 0; min-height: clamp(120px, 18svh, 160px); position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
+.closing__cta > .close__media { flex: 1 1 0; min-height: clamp(7.5rem, 18svh, 10rem); position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
 .close__media > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
 .closing__cta.close--type > .btn--xl { align-self: stretch; }
 /* the 640px button (product, service, place) stays within half the .wrap, so it never stands over half of it off its
    right line: on a place's 1200px column it is 600 (SR-6) */
-@media (min-width: 640px) { .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: min(50%, 640px); } }
+@media (min-width: 40em) { .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: min(50%, 40rem); } }
 /* the name across the .wrap: sized in layout.js-free CSS from the container (8 letters fill 1280) */
-.close__word { margin-top: auto; font: var(--display-weight) clamp(64px, 14.5vw, 216px)/.86 var(--font-display); letter-spacing: -0.045em;
+.close__word { margin-top: auto; font: var(--display-weight) clamp(4rem, 14.5vw, 13.5rem)/.86 var(--font-display); letter-spacing: -0.045em;
                white-space: nowrap; overflow: clip; color: var(--ink); }
 .closing__links { display: grid; gap: var(--s-7); }
 .closing__links > .footer__legal { margin-top: 0; }
 .closing__links .footer__lede { font-size: var(--t-lead); max-width: 30ch; }
 /* a phone: a close with a photograph takes a screen of its own (the photograph fills what the words
    leave) and the links the next; a close in type stays one screen with its links */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   footer.closing:has(> .wrap > .closing__cta > .close__media) { --hm: 2; }
   footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
   footer.closing:has(> .wrap > .closing__cta > .close__media) .closing__links { align-self: start; }
 }
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   footer.closing > .wrap { row-gap: var(--s-7); }
   .closing__links { gap: var(--s-5); }
   .closing__links > .grid { row-gap: var(--s-5); }
   .closing__links .footer__col { grid-column: auto / span 6; }
-  .closing__cta > .close__media { min-height: 140px; }
-  .close__word { font-size: clamp(56px, 19vw, 96px); }
+  .closing__cta > .close__media { min-height: 8.75rem; }
+  .close__word { font-size: clamp(3.5rem, 19vw, 6rem); }
 }
 /* a phone: every link and control outside a line of running text is a 44px target (the bar's name, the
    footer's links, its legal row and credits line, a text link, the pill, a small button, the socials);
    a footer list of links loses its gap, since each row is now its own 44px (a plain row in it, "Two days'
    notice", is 44px too, so the rows keep one rhythm); a pill that is only a label keeps its 32px */
-@media (max-width: 639px) {
-  :root { --btn-h-sm: 44px; }
-  .nav__logo, .footer__mark, .link, :is(a, button).pill { min-height: 44px; }
+@media (max-width: 39.9375em) {
+  :root { --btn-h-sm: 2.75rem; }
+  .nav__logo, .footer__mark, .link, :is(a, button).pill { min-height: 2.75rem; }
   :is(a, button).pill { height: auto; }
   .footer ul:has(> li > a) { gap: 0; }
-  .footer ul:has(> li > a) > li:not(:has(> a)) { display: flex; align-items: center; min-height: 44px; }
-  :is(.footer ul, .footer__legal, .footer__nav) a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .footer ul:has(> li > a) > li:not(:has(> a)) { display: flex; align-items: center; min-height: 2.75rem; }
+  :is(.footer ul, .footer__legal, .footer__nav) a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
   /* a block, not a flex row: "Credits" stays on the line after the sources instead of wrapping alone */
-  .credits > summary { display: block; min-height: 44px; padding-block: 12px; line-height: 20px; }
-  .socials a, .footer__legal .socials a { width: 44px; height: 44px; }
+  .credits > summary { display: block; min-height: 2.75rem; padding-block: 0.75rem; line-height: 1.25rem; }
+  .socials a, .footer__legal .socials a { width: 2.75rem; height: 2.75rem; }
 }
 
 /* ---------------------------------------------------------------- the big close (closing-type) */
@@ -1058,11 +1058,11 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .cta-type h2 { max-width: 22ch; }
 /* the primary button at its one large size, once a page: 640px wide and centred; .btn--wide runs it
    across the container (Figma's close), on a software page only (system.md) */
-.btn--xl { width: min(100%, 640px); height: clamp(64px, 1.4vw + 48px, 72px); font: var(--display-weight) clamp(20px, 0.6vw + 16px, 26px)/1 var(--font-display); letter-spacing: var(--display-tracking); }
-.btn--xl.btn--wide { width: 100%; height: clamp(64px, 3vw + 40px, 88px); font-size: clamp(22px, 0.95vw + 18px, 32px); justify-content: space-between; padding-inline: var(--s-7); }
+.btn--xl { width: min(100%, 40rem); height: clamp(4rem, 1.4vw + 3rem, 4.5rem); font: var(--display-weight) clamp(1.25rem, 0.6vw + 1rem, 1.625rem)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.btn--xl.btn--wide { width: 100%; height: clamp(4rem, 3vw + 2.5rem, 5.5rem); font-size: clamp(1.375rem, 0.95vw + 1.125rem, 2rem); justify-content: space-between; padding-inline: var(--s-7); }
 html[data-buttons] .btn--xl::after { width: 0.6em; height: 0.6em; }
 /* on a phone it is the page's own button at full width, one step taller, so the pair stays one look */
-@media (max-width: 639px) { .btn--xl, .btn--xl.btn--wide { width: 100%; height: 48px; font: 500 18px/1 var(--font-text); letter-spacing: 0; } }
+@media (max-width: 39.9375em) { .btn--xl, .btn--xl.btn--wide { width: 100%; height: 3rem; font: 500 1.125rem/1 var(--font-text); letter-spacing: 0; } }
 
 /* ---------------------------------------------------------------- photographs
    .photo-band: one photograph (or film) and a few words. Three uses: the older photo hero
@@ -1073,7 +1073,7 @@ html[data-buttons] .btn--xl::after { width: 0.6em; height: 0.6em; }
    same box, kept for old markup). On a phone, and on a place at every width (a place photograph
    carries no words), the photograph stands alone and the words go under it on the ground. */
 .photo-band { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: end;
-              min-height: clamp(440px, 46vw, 720px); border-radius: var(--r-lg); background: var(--surface); }
+              min-height: clamp(27.5rem, 46vw, 45rem); border-radius: var(--r-lg); background: var(--surface); }
 .photo-band--bleed { border-radius: 0; }
 .photo-band--hero { min-height: calc(100svh - var(--nav-h)); }
 /* the older photo hero first in main (layout/hero-photo.html replaces it): the first screen, under the fixed header */
@@ -1086,16 +1086,16 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .photo-band__text > p { max-width: 44ch; font-size: var(--t-lead); }
 /* from 640: a solid box in the section's colours, 32px in from the photograph's lower-left corner;
    on a full-bleed band it starts on the page's left line */
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   :root:not([data-type="place"]) .photo-band__text {
-    width: fit-content; max-width: min(560px, calc(100% - 2 * var(--s-6))); margin: var(--s-6);
+    width: fit-content; max-width: min(35rem, calc(100% - 2 * var(--s-6))); margin: var(--s-6);
     padding: var(--s-6); background: var(--bg); border-radius: var(--r-md);
   }
   :root:not([data-type="place"]) .photo-band--bleed > .photo-band__text { margin: var(--s-8) max(var(--gut), (100% - var(--container)) / 2); }
   :root:not([data-type="place"]) main > .photo-band--hero:first-child > .photo-band__text { margin-top: calc(var(--nav) + var(--hgap)); padding-top: var(--s-6); }
   .photo-band--left { align-items: center; }
 }
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   .photo-band { display: block; min-height: 0; overflow: visible; background: none; border-radius: 0; }
   .photo-band > :is(img, video, picture) { position: relative; inset: auto; height: auto; aspect-ratio: 4 / 5; border-radius: var(--r-lg); }
   .photo-band--bleed > :is(img, video, picture) { border-radius: 0; }
@@ -1124,11 +1124,11 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: var(--r-lg);
 }
 .pl-photo--end > img, .pl-photo--end > picture > img { margin-left: auto; }
-@media (max-width: 1023px) { .pl-photo > img, .pl-photo > picture > img { width: 100%; height: auto; } }
+@media (max-width: 63.9375em) { .pl-photo > img, .pl-photo > picture > img { width: 100%; height: auto; } }
 /* the visit screen on a phone ends in its photograph: the .pl-photo after the words (the last in its row of the
    split) takes what they leave of the screen, from its own ratio to 4:5 at most, so the screen never ends in an
    empty band (the row becomes a column, its gaps kept) */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   [data-place="visit"] > .wrap:not(.grid) > .grid:has(> .pl-photo:last-child) { flex: 1 0 auto; }
   [data-place="visit"] > .wrap.grid:has(> .pl-photo:last-child),
   [data-place="visit"] > .wrap > .grid:has(> .pl-photo:last-child) { display: flex; flex-direction: column; }
@@ -1191,8 +1191,8 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 }
 .drawing__dim { position: absolute; transform: translate(-50%, -50%); padding: 2px var(--s-2); border-radius: 999px;
   background: var(--bg); color: var(--ink); font: 500 var(--t-label)/1.3 var(--font-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (max-width: 639px) {
-  .drawing__dim { font-size: var(--t-label); padding: 1px 6px; }
+@media (max-width: 39.9375em) {
+  .drawing__dim { font-size: var(--t-label); padding: 1px 0.375rem; }
   /* room for a figure at the drawing's edge, which keeps its 13px while the drawing shrinks */
   .frame > .drawing:not(.drawing--crop) { width: min(84%, calc(var(--ratio, 50%) * var(--ar, 1.5) * 0.8)); }
   /* a whole drawing (wider than tall) in a phone frame: the frame shortens to it, so a desk or a bike is
@@ -1214,12 +1214,12 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 [data-peek] > .rows { align-self: stretch; }
 [data-peek-to] { cursor: default; transition: border-color var(--dur) var(--ease); }
 [data-peek-to].is-on { border-bottom-color: var(--ink); }
-[data-peek-to] .rows__name::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: var(--s-2); vertical-align: .1em;
+[data-peek-to] .rows__name::after { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-left: var(--s-2); vertical-align: .1em;
   border-radius: 999px; background: var(--accent); opacity: 0; }
 [data-peek-to].is-on .rows__name::after { opacity: 1; }
-@media (max-width: 1023px) { [data-peek-to] .rows__name::after { display: none; } }
+@media (max-width: 63.9375em) { [data-peek-to] .rows__name::after { display: none; } }
 /* a tablet shows the photograph under the list, full width: 5:4, not a portrait taller than the screen */
-@media (min-width: 640px) and (max-width: 1023px) { [data-peek] .frame--portrait { --ratio: 80%; } }
+@media (min-width: 40em) and (max-width: 63.9375em) { [data-peek] .frame--portrait { --ratio: 80%; } }
 
 /* .rows: a list read across, a name (and a line) left, a value right, hairlines between: a menu, a
    price list, services with prices, specs, hours. Never cards for these. */
@@ -1230,7 +1230,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .rows__name { font-weight: 500; }
 .rows__value { grid-column: 2; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* a narrow phone: a long value ("14 to 22 months") wraps in its own column instead of squeezing the name to a word a line */
-@media (max-width: 479px) { .rows__value { white-space: normal; max-width: 11ch; text-wrap: balance; } }
+@media (max-width: 29.9375em) { .rows__value { white-space: normal; max-width: 11ch; text-wrap: balance; } }
 .rows > li > p { grid-column: 1; color: var(--ink); max-width: 56ch; }
 .rows--spec .rows__name { font-weight: 400; color: var(--muted); }
 
@@ -1242,16 +1242,16 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   width: 100%; height: var(--btn-h); padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
   background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.4 var(--font-text);
 }
-.field textarea { height: auto; min-height: 120px; padding-block: var(--s-3); resize: vertical; }
-@media (max-width: 639px) { .form { grid-template-columns: minmax(0, 1fr); } }
+.field textarea { height: auto; min-height: 7.5rem; padding-block: var(--s-3); resize: vertical; }
+@media (max-width: 39.9375em) { .form { grid-template-columns: minmax(0, 1fr); } }
 /* a field that fails on submit (system.js, references/system.md Forms): a 2px border and the reason under it in words,
    so colour is never the only sign; the error colour is a red pulled towards the ink, 4.5:1 on a light or a dark ground */
 .form { --error: color-mix(in oklab, #d92d20 72%, var(--ink)); }
 .field :is(input, select, textarea)[aria-invalid="true"] { border: 2px solid var(--error); }
 .field__error { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--error); }
 .field__error[hidden] { display: none; }
-.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: var(--s-2);
-  border-radius: 50%; background: var(--error); color: var(--bg); font-size: 12px; line-height: 1; vertical-align: -2px; }
+.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 1rem; height: 1rem; margin-right: var(--s-2);
+  border-radius: 50%; background: var(--error); color: var(--bg); font-size: 0.75rem; line-height: 1; vertical-align: -2px; }
 /* the status line under the button (role="status"): sending, sent or not sent, in words */
 .form__status { grid-column: 1 / -1; min-height: 1.5em; font-size: var(--t-small); color: var(--ink); }
 .form__status:empty { min-height: 0; }
@@ -1266,26 +1266,26 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
    is not on the first screen). Without script it is simply always there at the foot, under every section's
    padding, covering nothing. */
 .actionbar { display: none; }
-@media (max-width: 639px) {
-  :root:has(> body > nav.actionbar) { --bar: calc(64px + env(safe-area-inset-bottom)); }
+@media (max-width: 39.9375em) {
+  :root:has(> body > nav.actionbar) { --bar: calc(4rem + env(safe-area-inset-bottom)); }
   .actionbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
-    gap: var(--s-3); align-items: center; height: calc(64px + env(safe-area-inset-bottom));
+    gap: var(--s-3); align-items: center; height: calc(4rem + env(safe-area-inset-bottom));
     padding: var(--s-2) var(--gut) env(safe-area-inset-bottom); background: var(--bg); border-top: 1px solid var(--line);
     transition: transform 240ms var(--ease), visibility 0s;
   }
-  .actionbar .btn { width: 100%; height: 48px; }
+  .actionbar .btn { width: 100%; height: 3rem; }
   /* hidden: below the screen's edge and out of the focus order (visibility; system.js adds inert) */
   .actionbar[data-bar="hidden"] { transform: translateY(100%); visibility: hidden; transition: transform 240ms var(--ease), visibility 0s 240ms; }
   :root:has(> body > nav.actionbar:is([data-bar="shown"], [data-bar="hidden"])) main > :is(.hero, .section--hero) { --bar: 0px; }
 }
 /* with script on, hidden from the first frame until system.js has read the screen, so it never shows over the hero
    (data-bar="always": system.js could not wire it, so it stays, as without script, and the hero pads for it) */
-@media (max-width: 639px) and (scripting: enabled) {
+@media (max-width: 39.9375em) and (scripting: enabled) {
   .actionbar:not([data-bar="shown"], [data-bar="always"]) { transform: translateY(100%); visibility: hidden; }
   :root:not(:has(> body > nav.actionbar[data-bar="always"])) main > :is(.hero, .section--hero) { --bar: 0px; }
 }
-@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 39.9375em) and (prefers-reduced-motion: reduce) {
   .actionbar, .actionbar[data-bar="hidden"] { transition: none; }
 }
 

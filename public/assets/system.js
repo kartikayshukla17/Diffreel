@@ -76,9 +76,12 @@ function nav() {
   // Pikaicons (MIT): burger-menu-three, multiple-cross-cancel, chevron-down
   const bars = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M4 18h16M4 6h16"/></svg>';
   const cross = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 18 6-6m0 0 6-6m-6 6L6 6m6 6 6 6"/></svg>';
+  // the open sheet covers the page, so the page under it takes no focus and no screen reader
+  const page = document.querySelectorAll('main, footer');
   const setOpen = open => {
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('nav-locked', open);
+    page.forEach(part => { part.inert = open; });
     if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.innerHTML = open ? cross : bars; }
   };
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
@@ -101,6 +104,15 @@ function nav() {
       btn.setAttribute('aria-expanded', String(open));
     });
   });
+  // Tab goes round the open sheet: after the menu button comes the first thing in the bar again
+  nav.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !nav.classList.contains('is-open')) return;
+    const stops = [...nav.querySelectorAll('a[href], button')].filter(el => !el.matches('.skip-link') && el.checkVisibility({ visibilityProperty: true }));
+    const last = stops.length - 1, at = stops.indexOf(document.activeElement);
+    const to = e.shiftKey ? (at <= 0 ? last : at - 1) : (at === last ? 0 : at + 1);
+    e.preventDefault();
+    stops[to]?.focus();
+  });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (nav.classList.contains('is-open')) { setOpen(false); toggle?.focus(); return; }
@@ -111,7 +123,7 @@ function nav() {
   nav.addEventListener('click', e => {
     if (nav.classList.contains('is-open') && e.target.closest?.('a[href]')) setOpen(false);
   });
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  window.matchMedia('(min-width: 64em)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 }
 
 function tabs() {
@@ -321,7 +333,7 @@ function peek() {
       if (!pic || row === cur) return;
       cur = row;
       // the row on show is marked beside its photograph only (from 1024); stacked, the list stays plain
-      const wide = matchMedia('(min-width: 1024px)').matches;
+      const wide = matchMedia('(min-width: 64em)').matches;
       rows.forEach(r => r.classList.toggle('is-on', wide && r === row));
       pics.forEach(p => { p.hidden = p !== pic; });
     };
@@ -478,7 +490,7 @@ async function visuals() {
   // (under 640px), on kind other and on a place nothing loops: the hero's ground is drawn once like the
   // rest and every fragment holds its finished picture (as most good sites cut motion there), so no
   // pause button covers the UI. A held fragment still plays while the pointer is on its card.
-  const phone = window.matchMedia('(max-width: 639px)').matches || kindOther();
+  const phone = window.matchMedia('(max-width: 39.9375em)').matches || kindOther();
   const box = el => el.closest('.frame, .panel__screen, .panel') || el;
   const moving = phone ? [] : grounds.filter(el => el.closest('.hero, .section--hero') && !box(el).querySelector('[data-print], [data-scene]'));
   const live = el => moving.includes(el);

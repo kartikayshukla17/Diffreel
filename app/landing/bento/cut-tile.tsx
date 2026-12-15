@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { PlayCircleSolidIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
+import { Liquid } from "liquid-gooey";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { ThinkingOrb } from "thinking-orbs";
 import type { Act } from "../../stageshow/act";
 import { Roll, Swap } from "../../stageshow/motion";
@@ -6,23 +9,34 @@ import { PAGE_LOOK } from "../look";
 import { useTheme } from "../theme";
 import { PauseButton, Picture, Tile } from "./tile";
 
-/** The session as a strip: [share of the width, what it is]. No kind means waiting, which gets cut. */
-const SESSION: [number, string?][] = [
-  [4, "chat"],
-  [9],
-  [5, "code"],
-  [13],
-  [3, "term"],
-  [11],
-  [4, "code"],
-  [8],
-  [6, "code"],
-  [14],
-  [4, "term"],
-  [10],
-  [5, "web"],
-  [4],
+/** The five moments that are kept: where each starts in the strip and how wide it is, as shares of it */
+const KEPT = [
+  [0, 0.06],
+  [0.2, 0.1],
+  [0.46, 0.07],
+  [0.67, 0.08],
+  [0.86, 0.09],
 ];
+const LAP = 12; // px: how far the pieces run into each other, so no notch is left where they join
+
+const GAP = 0.016; // the clear space beside a piece, as a share of the strip: no bar is drawn in it
+
+/** The waiting, as thin bars: nearly flat, and livelier beside a moment. The same hand as the session strip */
+const WAITS = (() => {
+  let seed = 11;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  return Array.from({ length: 60 }, (_, i) => {
+    const x = (i + 0.5) / 60;
+    const off = Math.min(...KEPT.map(([at, wide]) => Math.max(at - x, x - at - wide, 0)));
+    const tall = Math.round(
+      5 + random() * 3 + Math.exp(-((off / 0.035) ** 2)) * (4 + random() * 12),
+    );
+    return { tall, near: off < GAP };
+  });
+})();
 
 type S = { step: "read" | "cut" | "ready" };
 const from: S = { step: "read" };
@@ -43,8 +57,61 @@ const play = async (a: Act<S>) => {
   await a.wait(900);
 };
 
+/**
+ * The session as a strip. When it is cut the waits shrink to dots, and the kept moments flow together
+ * into one video (liquid-gooey, from Libraries.dev). When the next session arrives they part again.
+ */
+function Strip({ cut }: { cut: boolean }) {
+  const strip = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState(324);
+  useEffect(() => {
+    const node = strip.current;
+    if (!node) return;
+    const resize = new ResizeObserver(() => setRoom(node.clientWidth));
+    resize.observe(node);
+    return () => resize.disconnect();
+  }, []);
+
+  const widths = KEPT.map(([, wide]) => Math.round(wide * room));
+  const joined = (n: number) => widths.slice(0, n).reduce((sum, wide) => sum + wide - LAP, 0);
+
+  return (
+    <div
+      ref={strip}
+      className="bt-cut__strip"
+      style={{ "--video": `${joined(KEPT.length) + LAP}px` } as CSSProperties}
+    >
+      <div className="bt-cut__waits">
+        {WAITS.map(({ tall, near }, i) => (
+          <i
+            // biome-ignore lint/suspicious/noArrayIndexKey: a fixed drawing
+            key={i}
+            data-near={near || undefined}
+            style={{ "--tall": tall, "--i": i } as CSSProperties}
+          />
+        ))}
+      </div>
+      <Liquid className="bt-cut__kept" blur={3.5} contrast={22} fill="var(--p-tint)">
+        {KEPT.map(([at], i) => (
+          <Liquid.Item
+            key={at}
+            x={cut ? joined(i) : Math.round(at * room)}
+            transition={{ stiffness: 130, damping: 20, mass: 1 }}
+            delay={cut ? 120 + i * 45 : 0}
+          >
+            <div className="bt-cut__moment" style={{ width: widths[i] }} />
+          </Liquid.Item>
+        ))}
+      </Liquid>
+      <span className="bt-cut__play">
+        <PikaIcon icon={PlayCircleSolidIcon} size={22} />
+      </span>
+    </div>
+  );
+}
+
 export function CutTile() {
-  const { shown } = useTheme();
+  const theme = useTheme();
   const [paused, setPaused] = useState(false);
   return (
     <Tile
@@ -57,23 +124,14 @@ export function CutTile() {
         {({ step }) => (
           <div className="bt-cut" data-cut={step !== "read" || undefined}>
             <div className="bt-cut__status">
-              <ThinkingOrb state={ORB[step]} size={64} theme={shown} paused={paused} />
+              <ThinkingOrb state={ORB[step]} size={64} theme={theme} paused={paused} />
               <Swap id={step}>{STATUS[step]}</Swap>
             </div>
             <div className="bt-cut__time">
               <Roll>{step === "read" ? "2\u00a0h 14\u00a0min" : "1:32"}</Roll>
               <small>{"from 2\u00a0h 14\u00a0min"}</small>
             </div>
-            <div className="bt-cut__strip">
-              {SESSION.map(([share, kind], i) => (
-                <i
-                  // biome-ignore lint/suspicious/noArrayIndexKey: a fixed drawing
-                  key={i}
-                  data-kind={kind}
-                  style={{ "--w": `${share}%`, "--c": kind && `var(--l-${kind})` }}
-                />
-              ))}
-            </div>
+            <Strip cut={step !== "read"} />
           </div>
         )}
       </Picture>

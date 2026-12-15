@@ -9,29 +9,29 @@
 .hero--editor > .wrap { position: relative; z-index: 1; }
 
 /* Never narrower than 960px, so a phone sees part of the slopes, not all of them squeezed into peaks */
-.hero-ridges { position: absolute; inset: var(--nav) auto 0 0; width: 100%; min-width: 960px; max-width: none; height: calc(100% - var(--nav)); pointer-events: none; }
+.hero-ridges { position: absolute; inset: var(--nav) auto 0 0; width: 100%; min-width: 60rem; max-width: none; height: calc(100% - var(--nav)); pointer-events: none; }
 .hero-ridges svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .hero-pixels { position: absolute; inset: 0 auto auto 0; }
 .ridge-plain { stop-color: var(--wash-from); }
 .ridge-sky { stop-color: var(--wash-cool); }
 .ridge-haze { stop-color: color-mix(in oklab, var(--wash-cool) 60%, var(--wash-from)); }
-.hero--editor .hero-text { display: grid; grid-template-columns: minmax(0, 408px) minmax(0, 1fr); column-gap: 40px; height: 100%; }
+.hero--editor .hero-text { display: grid; grid-template-columns: minmax(0, 25.5rem) minmax(0, 1fr); column-gap: 2.5rem; height: 100%; }
 
 .hero--editor .hero__text { align-self: center; padding-block: var(--s-6); }
-.hero--editor h1 { font-size: clamp(44px, 1.9vw + 33.4px, 62px); line-height: 1.04; text-wrap: balance; }
+.hero--editor h1 { font-size: clamp(2.75rem, 1.9vw + 2.0875rem, 3.875rem); line-height: 1.04; text-wrap: balance; }
 .hero--editor .hero__lead { max-width: 60ch; line-height: 1.5; color: var(--ink-soft, var(--ink)); text-wrap: pretty; }
 .hero--editor .hero__proof { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
 
 /* "Works with" stays, the agent changes: the old name leaves upwards, quickly, as the next one rises in */
-.works { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: var(--s-6); font-size: var(--t-body); line-height: 24px; }
+.works { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-block-start: var(--s-6); font-size: var(--t-body); line-height: 1.5rem; }
 .works__label { color: var(--muted); }
 .works__names { display: grid; }
-.works__name { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 500; opacity: 0; transform: translateY(8px); }
-.works__name svg { width: 20px; height: 20px; flex: none; }
+.works__name { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; font-weight: 500; opacity: 0; transform: translateY(0.5rem); }
+.works__name svg { width: 1.25rem; height: 1.25rem; flex: none; }
 .works__name[data-state="on"] { opacity: 1; transform: none; transition: opacity .24s cubic-bezier(.23, 1, .32, 1) .08s, transform .24s cubic-bezier(.23, 1, .32, 1) .08s; }
-.works__name[data-state="out"] { transform: translateY(-8px); transition: opacity .14s ease-out, transform .14s ease-out; }
+.works__name[data-state="out"] { transform: translateY(-0.5rem); transition: opacity .14s ease-out, transform .14s ease-out; }
 @media (prefers-reduced-motion: reduce) {
-  .works__names { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .works__names { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
   .works__name, .works__name[data-state] { opacity: 1; transform: none; transition: none; }
 }
 
@@ -39,31 +39,58 @@
    makes it narrower and it never reaches the header. Under 620px it would turn into its phone design */
 .hero--editor .hero__art {
   align-self: end; justify-self: end; overflow: visible; height: auto; min-height: 0; border-radius: 0; background: none;
-  width: min(100%, max(620px, (100svh - var(--nav) - 110px) * 800 / 664 + 56px));
+  width: min(100%, max(38.75rem, (100svh - var(--nav) - 6.875rem) * 800 / 664 + 3.5rem));
 }
 
 /* The desktop starts 32px under the header at every window size: where the window cannot grow any wider,
    the photo shows more sky and water above it */
-@media (min-width: 1024px) {
-  .hero--editor .hd { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(100svh - var(--nav) - 32px, 1040px); }
+@media (min-width: 64em) {
+  .hero--editor .hd { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(100svh - var(--nav) - 2rem, 65rem); }
 }
 
 /* A small laptop: narrower words, and the demo's small design drawn large */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .hero--editor .hero-text { grid-template-columns: minmax(0, 344px) minmax(0, 1fr); column-gap: 40px; }
-  .hero--editor h1 { font-size: 52px; }
-  .hero--editor .hero__art { width: min(100%, (100svh - var(--nav) - 110px) * 358 / 456 + 56px); }
+@media (min-width: 64em) and (max-width: 79.9375em) {
+  .hero--editor .hero-text { grid-template-columns: minmax(0, 21.5rem) minmax(0, 1fr); column-gap: 2.5rem; }
+  .hero--editor h1 { font-size: 3.25rem; }
+  .hero--editor .hero__art { width: min(100%, (100svh - var(--nav) - 6.875rem) * 358 / 456 + 3.5rem); }
 }
 
 /* Stacked: the words, then the editor. The hero grows on a low screen, so nothing overlaps */
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   main > .hero.hero--editor { height: auto; min-height: 100svh; display: grid; }
   .hero--editor > .wrap { display: grid; height: auto; }
   .hero--editor .hero-text { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; row-gap: var(--s-7); }
   .hero--editor .hero__text { padding-block: var(--hgap) 0; }
-  .hero--editor .hero__art { width: 100%; }
+  .hero--editor .hero__art { width: 100%; margin: 0; }
 }
-@media (max-width: 639px) {
-  .hero--editor h1 { font-size: clamp(38px, 11vw, 46px); }
-  .hero--editor .btn-row { display: grid; grid-template-columns: 1fr; gap: var(--s-3); }
+@media (max-width: 39.9375em) {
+  .hero--editor h1 { font-size: clamp(2.375rem, 11vw, 2.875rem); }
+  .hero--editor .btn-row { flex-flow: row wrap; gap: var(--s-2); margin-block-start: 1.25rem; }
+  .hero--editor .btn-row > .btn { flex: 1 1 auto; padding-inline: var(--s-3); }
+}
+/* A phone, and an opened foldable. The whole hero is one screen: the words take what they need and the
+   editor fills the rest */
+@media (max-width: 47.9375em) {
+  .hero--editor .hero-text { grid-template-rows: auto 1fr; row-gap: 1.25rem; }
+  .hero--editor .hero__text { align-self: start; padding-block: var(--s-5) 0; }
+  .hero--editor .hero__lead { margin-block-start: 0.875rem; }
+  .hero--editor .works { margin-block-start: 0.875rem; }
+  .hero--editor .hero__proof { margin-block-start: var(--s-1); }
+  .hero--editor .hero__art { display: grid; align-self: stretch; }
+}
+/* A short phone, or one whose browser bars are showing */
+@media (max-width: 47.9375em) and (max-height: 45em) {
+  .hero--editor .hero-text { row-gap: var(--s-4); }
+  .hero--editor .hero__text { padding-block-start: var(--s-4); }
+  .hero--editor .hero__lead { font-size: 1rem; }
+}
+/* A tablet: the window narrows before its timeline goes under the fold */
+@media (min-width: 48em) and (max-width: 63.9375em) {
+  .hero--editor .hero-text { row-gap: var(--s-6); }
+  .hero--editor .hd { --drop: 1.5rem; }
+  .hero--editor .hd-shot { width: min(100%, max(38rem, (100svh - 33rem) * 800 / 664)); margin-inline: auto; }
+}
+@media (min-width: 48em) and (max-width: 63.9375em) and (max-height: 64em) {
+  .hero--editor .hero__text { padding-block-start: var(--s-5); }
+  .hero--editor .hd { --drop: 1rem; }
 }

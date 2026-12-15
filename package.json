@@ -11,6 +11,7 @@
     "border-beam": "^1.4.1",
     "drizzle-orm": "^0.45.4",
     "isbot": "^5.1.36",
+    "liquid-gooey": "^0.2.2",
     "lucide-react": "^1.91.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

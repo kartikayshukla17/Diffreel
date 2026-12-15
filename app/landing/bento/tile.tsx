@@ -25,7 +25,8 @@ export function Tile({ id, title, text, control, children }: TileProps) {
         <p>{text}</p>
       </div>
       {control}
-      <div className="bt__picture" aria-hidden="true">
+      {/* Inert, not only hidden: an effect inside may hold something the keyboard would stop at */}
+      <div className="bt__picture" inert>
         {children}
       </div>
     </article>

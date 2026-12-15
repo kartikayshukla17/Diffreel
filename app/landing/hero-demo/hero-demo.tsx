@@ -5,6 +5,7 @@ import {
   PlayCircleSolidIcon,
 } from "@pikaicons/core-free";
 import { PikaIcon } from "@pikaicons/react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Act } from "../../stageshow/act";
 import { Button, Field } from "../../stageshow/controls";
@@ -91,7 +92,40 @@ const clock = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2,
 
 type Props = { paused: boolean; onToggle: () => void };
 
+const PHONE = "(max-width: 47.9375em)"; // and an opened foldable
+const SMALL = { width: 358, height: 456 }; // the small design, in the stage's own px
+
+/**
+ * On a phone the shot is as tall as the words leave room for (hero.css), so the small design is drawn at
+ * that height and the whole window is seen. Anywhere else it keeps its own.
+ */
+function useRoom() {
+  const shot = useRef<HTMLDivElement>(null);
+  const [small, setSmall] = useState({ below: 560, ...SMALL });
+  useEffect(() => {
+    const node = shot.current;
+    if (!node) return;
+    const phone = window.matchMedia(PHONE);
+    const measure = () => {
+      const scale = node.clientWidth / SMALL.width;
+      const height = Math.floor(node.clientHeight / scale);
+      setSmall(
+        phone.matches && scale ? { ...SMALL, below: 600, height } : { ...SMALL, below: 560 },
+      );
+    };
+    const size = new ResizeObserver(measure);
+    size.observe(node);
+    phone.addEventListener("change", measure);
+    return () => {
+      size.disconnect();
+      phone.removeEventListener("change", measure);
+    };
+  }, []);
+  return { shot, small };
+}
+
 export function HeroDemo({ paused, onToggle }: Props) {
+  const { shot, small } = useRoom();
   return (
     <div className="hd ed">
       {/* A Mac desktop behind the window. Photo: Emerald Bay, Lake Tahoe, by John D., CC BY 2.0 (credit in the footer) */}
@@ -99,7 +133,8 @@ export function HeroDemo({ paused, onToggle }: Props) {
         className="hd-wall"
         src="/assets/img/desktop-1720.webp"
         srcSet="/assets/img/desktop-900.webp 900w, /assets/img/desktop-1720.webp 1720w"
-        sizes="(max-width: 1023px) 100vw, 60vw"
+        // A phone shows little of it behind the window, so the small file is enough at any density
+        sizes="(max-width: 39.9375em) 300px, (max-width: 63.9375em) 100vw, 60vw"
         width={1720}
         height={1396}
         alt=""
@@ -118,6 +153,7 @@ export function HeroDemo({ paused, onToggle }: Props) {
         </button>
       </div>
       <div
+        ref={shot}
         className="hd-shot"
         role="img"
         aria-label="The Diffreel editor. Someone asks the agent to shorten the test run, and the test clip on the timeline gets 12 seconds shorter."
@@ -127,7 +163,7 @@ export function HeroDemo({ paused, onToggle }: Props) {
             key={paused ? "still" : "live"}
             width={800}
             height={664}
-            compact={{ below: 560, width: 358, height: 456 }}
+            compact={small}
             fill
             theme="dark"
             fidelity="realistic"

@@ -3,6 +3,7 @@ import { useButtonLight } from "../landing/button-light";
 import { EditorDemo } from "../landing/editor-demo";
 import { Features } from "../landing/features";
 import { Hero } from "../landing/hero";
+import { PageTimeline } from "../landing/page-timeline";
 import { SiteFooter } from "../landing/site-footer";
 import { SiteHeader } from "../landing/site-header";
 import { Statement } from "../landing/statement";
@@ -14,17 +15,15 @@ const TITLE = "Diffreel: video editor for AI coding sessions";
 const DESCRIPTION =
   "Diffreel turns an AI coding session into an edited video, with code, terminal, browser, voice and captions on one timeline.";
 
-// The order matters: the palette sits between the kit's sheets, and landing.css comes last.
+// The order matters: theme.css sits between the kit's sheets, and landing.css comes last.
 const STYLES = [
   "/assets/system.css",
   "/assets/ui/cards.css",
   "/assets/motion/motion.css",
   "/assets/backgrounds/backgrounds.css",
   "/assets/layout/layout.css",
-  "/assets/icons/icon.css",
   "/assets/product/theme.css",
   "/assets/ui/base.css",
-  "/assets/ui/terminal-run/fragment.css",
   "/assets/product/product.css",
   "/assets/product/buttons.css",
   "/assets/product/landing.css",
@@ -40,6 +39,10 @@ const SCRIPTS = [
 // Runs before first paint so the hero entrance starts hidden. The timeouts show everything even if a script fails.
 const ENTER = `(c=>{c.add('m-enter','mo-js');setTimeout(()=>c.add('m-enter-done'),700);setTimeout(()=>c.add('mo-safe'),2500)})(document.documentElement.classList)`;
 
+// A refresh always opens on the hero. Without this the browser, and then React Router, go back to where the
+// page was, or down to the section still named in the address. A link to a section still goes there.
+const OPEN = `(()=>{if(performance.getEntriesByType('navigation')[0]?.type!=='reload')return;history.scrollRestoration='manual';try{sessionStorage.removeItem('react-router-scroll-positions')}catch{}if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)})()`;
+
 export const links: Route.LinksFunction = () => STYLES.map((href) => ({ rel: "stylesheet", href }));
 
 export function meta(_args: Route.MetaArgs) {
@@ -54,7 +57,7 @@ export function meta(_args: Route.MetaArgs) {
     },
     { property: "og:image", content: "/share.jpg" },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "theme-color", content: "#0c0c0c" },
+    { name: "theme-color", content: "#0b0c0e" },
     { name: "site-kind", content: "software" },
     { name: "page-type", content: "software" },
   ];
@@ -84,9 +87,10 @@ export default function Home() {
   return (
     <>
       {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant from this file */}
-      <script dangerouslySetInnerHTML={{ __html: ENTER }} />
+      <script dangerouslySetInnerHTML={{ __html: `${OPEN};${ENTER}` }} />
       <script src="/assets/backgrounds/backgrounds.js" />
       <SiteHeader />
+      <PageTimeline />
       <main id="top">
         <Hero />
         <Features />

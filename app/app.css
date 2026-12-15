@@ -9,8 +9,8 @@
   three in public/assets/product/theme.css: change both together.
 */
 :root {
-  --ground: #0c0c0c;
-  --ink: #f3f3f1;
+  --ground: #0b0c0e;
+  --ink: #f1f2f4;
   --tint: #5a97ff;
 }
 
@@ -64,34 +64,34 @@
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --text-time: 11px;
-  --text-time--line-height: 16px;
-  --text-label: 12px;
-  --text-label--line-height: 16px;
-  --text-ui: 13px;
-  --text-ui--line-height: 18px;
-  --text-body: 16px;
-  --text-body--line-height: 24px;
-  --text-title: 20px;
-  --text-title--line-height: 28px;
+  --text-time: 0.6875rem;
+  --text-time--line-height: 1rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.125rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.75rem;
 
-  --radius-clip: 4px;
-  --radius-control: 8px;
-  --radius-field: 8px;
-  --radius-panel: 12px;
+  --radius-clip: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-panel: 0.75rem;
 
   --shadow-float: 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.45);
 
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* The editor's frame, as h-topbar, w-library and so on */
-  --spacing-topbar: 48px;
-  --spacing-controls: 48px;
-  --spacing-library: 264px;
-  --spacing-agent: 344px;
-  --spacing-timeline: 260px;
-  --spacing-ruler: 24px;
-  --spacing-lane-video: 96px;
-  --spacing-lane-voice: 48px;
-  --spacing-lane-captions: 32px;
+  --spacing-topbar: 3rem;
+  --spacing-controls: 3rem;
+  --spacing-library: 16.5rem;
+  --spacing-agent: 21.5rem;
+  --spacing-timeline: 16.25rem;
+  --spacing-ruler: 1.5rem;
+  --spacing-lane-video: 6rem;
+  --spacing-lane-voice: 3rem;
+  --spacing-lane-captions: 2rem;
 }

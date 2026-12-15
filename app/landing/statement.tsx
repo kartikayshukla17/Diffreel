@@ -4,6 +4,7 @@ import { useReducedMotion } from "../stageshow/reduced-motion";
 import { AGENTS } from "./agent-logos";
 import { PauseButton } from "./bento/tile";
 import { ButtonBeam } from "./button-beam";
+import { FrameBeam } from "./frame-beam";
 import { createStory, OUT, type Stop } from "./story";
 import "./statement.css";
 
@@ -130,8 +131,11 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60)
 const lane = (s: Scene) => ({ "--c": `var(--l-${s.lane})` }) as CSSProperties;
 const round = (n: number) => Math.round(n * 100) / 100;
 
-/** The session as a row of thin bars: low while it waits, busier around the moments that are kept. */
-function wave(bars: number, down: boolean) {
+/**
+ * The session as a row of thin bars: nearly flat while it waits, busy around the moments that are kept.
+ * Once the cut has read it, the bars step aside for each moment, so its line is never drawn across one.
+ */
+function wave(bars: number, down: boolean, read: boolean) {
   let seed = 7;
   const random = () => {
     seed = (seed * 16807) % 2147483647;
@@ -141,26 +145,58 @@ function wave(bars: number, down: boolean) {
   for (let i = 0; i < bars; i++) {
     const x = (i + 0.5) / bars;
     const near = Math.max(...SCENES.map((s) => Math.exp(-(((x - s.at) / 0.028) ** 2))));
-    const half = round(4 + random() * 7 + near * (8 + random() * 24));
+    const half = round(2 + random() * 3 + near * (10 + random() * 26));
+    if (
+      read &&
+      SCENES.some((s) => Math.abs(x - s.at) < 0.72 / bars + (s.end - s.start) / SESSION / 2)
+    )
+      continue;
     const p = round(x * 1000);
     d += down ? `M${50 - half} ${p}H${50 + half}` : `M${p} ${50 - half}V${50 + half}`;
   }
   return d;
 }
 
-/** From a moment's true width in the session to the width of its frame in the video */
+/**
+ * From a moment's true width in the session to the width of its frame in the video: a fan of fine
+ * strands, evenly spread at both ends, over the faint light between its two edges.
+ */
 function beam(s: Scene, [from, to]: number[], down: boolean) {
   const half = (s.end - s.start) / SESSION / 2;
-  const [a, b, c, d] = [s.at - half, s.at + half, to, from].map((n) => round(n * 1000));
-  return down
-    ? `M0 ${a}C50 ${a} 50 ${d} 100 ${d}V${c}C50 ${c} 50 ${b} 0 ${b}Z`
-    : `M${a} 0C${a} 50 ${d} 50 ${d} 100H${c}C${c} 50 ${b} 50 ${b} 0Z`;
+  const strand = (u: number) => {
+    const a = round((s.at - half + 2 * half * u) * 1000);
+    const b = round((from + (to - from) * u) * 1000);
+    return { a, b };
+  };
+  const there = ({ a, b }: { a: number; b: number }) =>
+    down ? `M0 ${a}C44 ${a} 56 ${b} 100 ${b}` : `M${a} 0C${a} 44 ${b} 56 ${b} 100`;
+  const back = ({ a, b }: { a: number; b: number }) =>
+    down ? `V${b}C56 ${b} 44 ${a} 0 ${a}Z` : `H${b}C${b} 56 ${a} 44 ${a} 0Z`;
+  const count = Math.round(((to - from) * 1000) / (down ? 16 : 10));
+  return {
+    light: there(strand(0)) + back(strand(1)),
+    strands: Array.from({ length: count + 1 }, (_, i) => there(strand(i / count))).join(""),
+  };
 }
 
 /** The drawing runs across on a wide screen and down on a narrow one. CSS shows one of the two. */
 const DRAWINGS = [
-  { way: "across", down: false, box: "0 0 1000 100", bars: wave(210, false), frames: WIDE },
-  { way: "down", down: true, box: "0 0 100 1000", bars: wave(110, true), frames: TALL },
+  {
+    way: "across",
+    down: false,
+    box: "0 0 1000 100",
+    unread: wave(240, false, false),
+    bars: wave(240, false, true),
+    frames: WIDE,
+  },
+  {
+    way: "down",
+    down: true,
+    box: "0 0 100 1000",
+    unread: wave(110, true, false),
+    bars: wave(110, true, true),
+    frames: TALL,
+  },
 ];
 
 type Phase = "raw" | "near" | "press" | "cut" | "done" | "play";
@@ -318,14 +354,16 @@ function direct(root: HTMLElement) {
           ...gone,
         ]);
 
-      // The beam pours out of its moment, again a window and its picture sliding apart
+      // The beam pours out of its moment, again a window and its picture sliding apart. Until then it is
+      // clear as well as out of the way: edges fall between pixels, and a thin slice would show
       const pour = (name: string, direction: 1 | -1) => {
         for (const part of pick(root, `${name}-${way}-${i}`))
           story.move(part, [
-            [0, { transform: away(-100 * direction) }],
-            [found, { transform: away(-100 * direction) }, OUT],
+            [0, { transform: away(-100 * direction), opacity: 0 }],
+            [found, { transform: away(-100 * direction), opacity: 0 }, OUT],
+            [found + 30, { opacity: 1 }],
             [found + 360, { transform: away(0) }],
-            [LOOP, { transform: away(0) }],
+            [LOOP, { transform: away(0), opacity: 1 }],
           ]);
       };
       pour("beam", 1);
@@ -406,6 +444,7 @@ function useStory(stopped: boolean, reduced: boolean) {
   const story = useRef<ReturnType<typeof direct> | null>(null);
   const halted = useRef(stopped);
   const sync = useRef<() => void>(() => {});
+  const [scene, setScene] = useState(-1); // the one that is playing
   // What the page shows before the story starts, without scripts, and under reduced motion
   const [phase, setPhase] = useState<Phase>("done");
 
@@ -428,6 +467,8 @@ function useStory(stopped: boolean, reduced: boolean) {
       const played = Math.min(1, Math.max(0, (t - PLAY) / (END - PLAY)));
       write(clockText.current, clock(Math.floor(played * VIDEO)));
       setPhase(phaseAt(t));
+      const playing = t >= PLAY && t < END;
+      setScene(playing ? SCENES.findIndex((s) => t < playsAt(s.end)) : -1);
     };
     const tick = () => {
       show();
@@ -460,6 +501,7 @@ function useStory(stopped: boolean, reduced: boolean) {
       sync.current = () => {};
       write(length.current, clock(VIDEO));
       setPhase("done");
+      setScene(-1);
     };
   }, [reduced]);
 
@@ -472,7 +514,7 @@ function useStory(stopped: boolean, reduced: boolean) {
     story.current?.seek(PRESS);
     sync.current();
   };
-  return { root, length, clockText, phase, press };
+  return { root, length, clockText, phase, scene, press };
 }
 
 const LABEL = {
@@ -487,7 +529,7 @@ const LABEL = {
 function Reel() {
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
-  const { root, length, clockText, phase, press } = useStory(paused, reduced);
+  const { root, length, clockText, phase, scene, press } = useStory(paused, reduced);
   const { name: agent, Logo } = AGENTS[0];
 
   return (
@@ -524,7 +566,7 @@ function Reel() {
         aria-label="One press turns a 2 h 14 min session into a 1:32 video. Five short moments are found, drawn to scale, and each becomes a scene: the prompt, two code changes, the tests passing and the result"
       >
         <div className="reel__session">
-          {DRAWINGS.map(({ way, down, box, bars }) => (
+          {DRAWINGS.map(({ way, down, box, bars, unread }) => (
             <div key={way} data-way={way}>
               <svg viewBox={box} preserveAspectRatio="none" aria-hidden="true">
                 <path className="reel__wait" d={bars} />
@@ -537,7 +579,7 @@ function Reel() {
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
-                  <path className="reel__wait" d={bars} />
+                  <path className="reel__wait" d={unread} />
                 </svg>
               </div>
               {SCENES.map((s, i) => {
@@ -565,7 +607,12 @@ function Reel() {
           {DRAWINGS.map(({ way, down, box, frames }) => (
             <div key={way} data-way={way}>
               {SCENES.map((s, i) => (
-                <div key={s.name} className="reel__beam" data-move={`beam-${way}-${i}`}>
+                <div
+                  key={s.name}
+                  className="reel__beam"
+                  style={lane(s)}
+                  data-move={`beam-${way}-${i}`}
+                >
                   <div data-move={`beam-picture-${way}-${i}`}>
                     <svg
                       data-move={`light-${way}-${i}`}
@@ -573,18 +620,31 @@ function Reel() {
                       preserveAspectRatio="none"
                       aria-hidden="true"
                     >
-                      <linearGradient
-                        id={`beam-${way}-${i}`}
-                        style={lane(s)}
-                        x1="0"
-                        y1="0"
-                        x2={down ? 1 : 0}
-                        y2={down ? 0 : 1}
-                      >
-                        <stop offset="0" stopOpacity="0.95" />
-                        <stop offset="1" stopOpacity="0.3" />
-                      </linearGradient>
-                      <path d={beam(s, frames[i], down)} fill={`url(#beam-${way}-${i})`} />
+                      {/* In the picture's own units: a straight strand has no box of its own to measure */}
+                      {[
+                        { part: "light", stops: [0.5, 0.16, 0.05] },
+                        { part: "strands", stops: [1, 0.62, 0.3] },
+                      ].map(({ part, stops }) => (
+                        <linearGradient
+                          key={part}
+                          id={`${part}-${way}-${i}`}
+                          gradientUnits="userSpaceOnUse"
+                          x1="0"
+                          y1="0"
+                          x2={down ? 100 : 0}
+                          y2={down ? 0 : 100}
+                        >
+                          {stops.map((opacity, n) => (
+                            <stop key={opacity} offset={n / 2} stopOpacity={opacity} />
+                          ))}
+                        </linearGradient>
+                      ))}
+                      <path d={beam(s, frames[i], down).light} fill={`url(#light-${way}-${i})`} />
+                      <path
+                        className="reel__strands"
+                        d={beam(s, frames[i], down).strands}
+                        stroke={`url(#strands-${way}-${i})`}
+                      />
                     </svg>
                   </div>
                 </div>
@@ -612,6 +672,11 @@ function Reel() {
               </div>
             </div>
           ))}
+          <FrameBeam
+            wide={paused || scene < 0 ? null : WIDE[scene]}
+            tall={paused || scene < 0 ? null : TALL[scene]}
+            style={scene < 0 ? undefined : lane(SCENES[scene])}
+          />
           <i className="reel__head" data-way="across" data-move="head-across" />
           <i className="reel__head" data-way="down" data-move="head-down" />
         </div>

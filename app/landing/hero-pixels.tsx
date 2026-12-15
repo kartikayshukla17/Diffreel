@@ -1,11 +1,12 @@
 import { type RefObject, useEffect, useRef } from "react";
 import { CELL, clamp, inkOf, shade } from "./pixels";
 import { useTheme } from "./theme";
+import { acrossHero, followFinger, wander } from "./touch";
 
 /*
   The crests of the hero's two ridges break up into pixels, and more rise from its foot. They go round
   every line of words, so no text ever sits on one. A slow light travels along them, and they
-  light up under the pointer. The canvas holds one real pixel per square and CSS enlarges it, so a whole
+  light up under the pointer or the finger. On touch a light also wanders over them by itself (touch.ts). The canvas holds one real pixel per square and CSS enlarges it, so a whole
   frame is a few thousand bytes. The colour is the canvas's own CSS `color`, so it follows the theme.
 */
 
@@ -28,7 +29,7 @@ export function HeroPixels({ crests, paused }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stopped = useRef(paused);
   const refresh = useRef<() => void>(() => {});
-  const { palette, shown } = useTheme();
+  const theme = useTheme();
 
   useEffect(() => {
     const el = canvas.current;
@@ -206,6 +207,17 @@ export function HeroPixels({ crests, paused }: Props) {
       else sleep();
     });
     seen.observe(hero);
+    const light = (at: typeof pointer) => {
+      pointer = reduced.matches ? null : at;
+      wake();
+    };
+    const unfollow = followFinger(hero, (finger) => {
+      const box = ground.getBoundingClientRect();
+      light(finger && { x: finger.x - box.left, y: finger.y - box.top });
+    });
+    const unwander = wander(hero, acrossHero, (at) =>
+      light(at && { x: at.x * cols * CELL, y: at.y * rows * CELL }),
+    );
     hero.addEventListener("pointermove", onMove, { passive: true });
     hero.addEventListener("pointerleave", onLeave);
     reduced.addEventListener("change", onMotion);
@@ -213,6 +225,8 @@ export function HeroPixels({ crests, paused }: Props) {
       sleep();
       size.disconnect();
       seen.disconnect();
+      unfollow();
+      unwander();
       hero.removeEventListener("pointermove", onMove);
       hero.removeEventListener("pointerleave", onLeave);
       reduced.removeEventListener("change", onMotion);
@@ -223,7 +237,7 @@ export function HeroPixels({ crests, paused }: Props) {
   useEffect(() => {
     stopped.current = paused;
     refresh.current();
-  }, [paused, palette, shown]);
+  }, [paused, theme]);
 
   return <canvas ref={canvas} className="pixels hero-pixels" />;
 }

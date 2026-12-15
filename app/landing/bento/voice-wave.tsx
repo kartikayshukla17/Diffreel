@@ -45,7 +45,7 @@ export function VoiceWave({ sound, level }: Props) {
       const scale = devicePixelRatio || 1;
       c.setTransform(scale, 0, 0, scale, 0, 0);
       c.clearRect(0, 0, width, height);
-      c.fillStyle = getComputedStyle(node).color; // follows the palette and the mode
+      c.fillStyle = getComputedStyle(node).color; // follows the theme
       const room = width / 2 - MIC;
       for (let i = 0; i < past.length; i++) {
         const out = (i + part) * PITCH;
@@ -87,7 +87,7 @@ export function VoiceWave({ sound, level }: Props) {
     size.observe(node);
     // A still drawing has no next frame to pick up a new theme, so it is told
     const theme = new MutationObserver(draw);
-    theme.observe(document.documentElement, { attributeFilter: ["data-mode", "data-palette"] });
+    theme.observe(document.documentElement, { attributeFilter: ["data-mode"] });
     const view = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
       last = 0;

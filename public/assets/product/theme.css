@@ -1,9 +1,9 @@
-/* The page's colours. Four palettes of three colours each: the ground (about 60% of a screen), the ink
-   (about 30%, with its surfaces and text) and one tint (about 10%), each for light and for dark. All
-   other colours are mixed from them below. The theme button sets data-mode and data-palette on <html>.
+/* The page's colours. Three of them: the ground (about 60% of a screen), the ink (about 30%, with its
+   surfaces and text) and one tint (about 10%), each for light and for dark. All other colours are mixed
+   from them below. The theme button sets data-mode on <html>.
    The selectors name the element because the kit's html[data-ground] colours would win over them otherwise. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --font-display: "Instrument Sans", system-ui, sans-serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -14,47 +14,24 @@
   --ly-scale: 1.04;
 }
 html[data-mode="light"] { color-scheme: light; }
-html[data-mode="dark"] { color-scheme: dark; }
-
-/* Black and white with a little blue. The blue is in the product pictures and the grounds behind them; buttons and links take the ink. This is the default */
-:root, :is(html, .theme-swatch)[data-palette="ink"] {
-  --core-ground-light: #ffffff; --core-ink-light: #111111; --core-tint-light: #0b57d0;
-  --core-ground-dark: #0c0c0c; --core-ink-dark: #f3f3f1; --core-tint-dark: #5a97ff;
-  --wash-hue: var(--p-tint); --wash-light: 8%; --wash-dark: 12%; --p-action: var(--p-ink); --p-accent: var(--p-ink);
-}
 
 /* Blue on a pale sky */
-:is(html, .theme-swatch)[data-palette="sky"] {
+:root {
   --core-ground-light: #ffffff; --core-ink-light: #111111; --core-tint-light: #0b57d0;
   --core-ground-dark: #0b0c0e; --core-ink-dark: #f1f2f4; --core-tint-dark: #5a97ff;
-  --wash-hue: var(--p-tint); --wash-light: 11%; --wash-dark: 17%; --p-action: var(--p-tint); --p-accent: var(--p-tint);
-}
-
-/* Deep teal on pale water */
-:is(html, .theme-swatch)[data-palette="lagoon"] {
-  --core-ground-light: #ffffff; --core-ink-light: #0e1718; --core-tint-light: #0a6b78;
-  --core-ground-dark: #090d0e; --core-ink-dark: #eef4f4; --core-tint-dark: #4cc4d2;
-  --wash-hue: var(--p-tint); --wash-light: 13%; --wash-dark: 17%; --p-action: var(--p-tint); --p-accent: var(--p-tint);
-}
-
-/* Amber on warm paper. Amber is too pale for links and focus rings on paper, so there they take a deeper shade of it */
-:is(html, .theme-swatch)[data-palette="honey"] {
-  --core-ground-light: #fffdf8; --core-ink-light: #1b160e; --core-tint-light: #f6b333;
-  --core-ground-dark: #0e0c09; --core-ink-dark: #f6f2ea; --core-tint-dark: #f6b333;
-  --wash-hue: var(--p-tint); --wash-light: 17%; --wash-dark: 15%; --p-action: var(--p-tint); --p-action-ink: var(--core-ink-light);
-  --p-accent: light-dark(color-mix(in oklab, var(--p-tint) 50%, var(--p-ink)), var(--p-tint));
 }
 
 /* Every other colour on the page, mixed from those three. A new job gets a new mix here, never a new hue.
    Ink over ground makes the surfaces, lines and quieter text. Tint over ground makes the washes */
-:root, :is(html, .theme-swatch)[data-palette] {
+:root, html[data-mode] {
   --p-bg: light-dark(var(--core-ground-light), var(--core-ground-dark));
   --p-ink: light-dark(var(--core-ink-light), var(--core-ink-dark));
   --p-tint: light-dark(var(--core-tint-light), var(--core-tint-dark));
 
   --p-surface: light-dark(color-mix(in oklab, var(--p-ink) 5%, var(--p-bg)), color-mix(in oklab, var(--p-ink) 6%, var(--p-bg)));
   --p-muted: light-dark(color-mix(in oklab, var(--p-ink) 63%, var(--p-bg)), color-mix(in oklab, var(--p-ink) 68%, var(--p-bg)));
-  --p-accent-ink: var(--p-bg);
+  /* The main button, links and focus rings take the tint */
+  --p-action: var(--p-tint); --p-action-ink: var(--p-bg); --p-accent: var(--p-tint); --p-accent-ink: var(--p-bg);
   --p-control: color-mix(in oklab, var(--p-ink) 50%, var(--p-bg));
 
   --p-inv-bg: light-dark(var(--p-ink), var(--p-surface));
@@ -63,16 +40,15 @@ html[data-mode="dark"] { color-scheme: dark; }
   --p-inv-muted: light-dark(color-mix(in oklab, var(--p-bg) 64%, var(--p-ink)), var(--p-muted));
 
   --wash-from: var(--p-bg);
-  --wash-cool: light-dark(color-mix(in oklab, var(--wash-hue) var(--wash-light), var(--p-bg)), color-mix(in oklab, var(--wash-hue) var(--wash-dark), var(--p-bg)));
+  --wash-cool: light-dark(color-mix(in oklab, var(--p-tint) 11%, var(--p-bg)), color-mix(in oklab, var(--p-tint) 17%, var(--p-bg)));
   --ground-surface: light-dark(color-mix(in oklab, var(--p-bg) 50%, var(--wash-cool)), color-mix(in oklab, var(--p-ink) 5%, var(--wash-cool)));
   --ground-ink: var(--p-ink);
   --ground-muted: color-mix(in oklab, var(--p-ink) 70%, var(--wash-cool));
-  --ground-accent: color-mix(in oklab, var(--wash-hue) 18%, var(--wash-cool));
+  --ground-accent: color-mix(in oklab, var(--p-tint) 18%, var(--wash-cool));
 }
-:root, :is(html, .theme-swatch):is([data-palette="ink"], [data-palette="sky"], [data-palette="lagoon"]) { --p-action-ink: var(--p-bg); }
 
 /* Product pictures are dark in both modes, so they always take the dark three */
-:is(.dr, .ed) {
+:is(.dr, .dkv, .ed) {
   --d-screen: var(--core-ground-dark); --d-ink: var(--core-ink-dark); --d-tint: var(--core-tint-dark);
   --d-bg: color-mix(in oklab, var(--d-ink) 6%, var(--d-screen));
   --d-raise: color-mix(in oklab, var(--d-ink) 11%, var(--d-screen));
@@ -89,7 +65,7 @@ html[data-mode="dark"] { color-scheme: dark; }
 /* Parts of a picture that lie straight on the page follow light and dark */
 :is(.bt-cut, .bt-edit, .reel__session, .reel__beams) { --lane-ground: var(--p-bg); --lane-ink: var(--p-ink); --lane-tint: var(--p-tint); }
 /* What was said is ink. What was made is the tint: code is the full one, the others step away from it */
-:is(.dr, .ed, .bt-cut, .bt-edit, .reel__session, .reel__beams) {
+:is(.dr, .dkv, .ed, .bt-cut, .bt-edit, .reel__session, .reel__beams) {
   --l-chat: color-mix(in oklab, var(--lane-ink) 74%, var(--lane-ground));
   --l-code: var(--lane-tint);
   --l-term: color-mix(in oklab, var(--lane-tint) 58%, var(--lane-ink));
@@ -102,6 +78,6 @@ html[data-mode="dark"] { color-scheme: dark; }
 /* The ground behind product pictures is the hero's wash, so the page has one tint */
 html[data-ground] { --ground-bg: var(--wash-cool); }
 
-/* Focus and link hover take the accent, which is readable on every ground. The button colour is not */
+/* Focus and link hover take the accent, which is readable on every ground */
 :focus-visible { outline-color: var(--accent, var(--p-accent)); }
-:is(.menu-col, .footer ul, .footer__nav) a:hover { color: var(--accent); }
+@media (hover: hover) { :is(.menu-col, .footer ul, .footer__nav) a:hover { color: var(--accent); } }

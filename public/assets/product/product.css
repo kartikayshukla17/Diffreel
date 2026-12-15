@@ -1,59 +1,65 @@
 /* Diffreel product UI: the editor window and the small pieces cut from it.
    One dark surface set everywhere. Its colours (--d-* and the lanes, --l-*) are in theme.css. */
-.dr, .ed {
+.dr, .dkv, .ed {
   --fx-bg: var(--d-bg); --fx-surface: var(--d-raise); --fx-ink: var(--d-ink); --fx-muted: var(--d-muted); --fx-accent: var(--d-tint); --fx-accent-ink: var(--d-screen);
 }
 /* A window's three buttons would bring red, yellow and green */
 .ed .ss-window__lights > .ss-window__dot { background: var(--d-line-2); box-shadow: none; }
-.dr { font: 400 13px/18px var(--font-text); color: var(--d-ink); background: var(--d-bg); border: 1px solid var(--d-line); border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: 40px minmax(0, 1fr) auto; text-align: left; letter-spacing: 0; }
+.dr { font: 400 0.8125rem/1.125rem var(--font-text); color: var(--d-ink); background: var(--d-bg); border: 1px solid var(--d-line); border-radius: 0.75rem; overflow: hidden; display: grid; grid-template-rows: 2.5rem minmax(0, 1fr) auto; text-align: left; letter-spacing: 0; }
 .dr * { box-sizing: border-box; }
 :where(.dr) :where(p, ul) { margin: 0; padding: 0; list-style: none; max-width: none; }
 .dr svg { flex: none; }
 
 /* top bar */
-.dr__top { display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid var(--d-line); white-space: nowrap; min-width: 0; }
-.dr__top b { font-weight: 500; overflow: hidden; text-overflow: clip; }
+.dr__top { display: flex; align-items: center; gap: 0.625rem; padding: 0 0.75rem; border-bottom: 1px solid var(--d-line); white-space: nowrap; min-width: 0; }
+.dr__top b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
 .dr__top span { color: var(--d-muted); }
 .dr__sp { flex: 1; }
-.dr__export { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 8px; background: var(--d-ink); color: var(--d-screen) !important; font-weight: 500; box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgb(0 0 0 / .2), 0 2px 8px -2px rgb(255 255 255 / .28); }
+.dr__export { display: inline-flex; align-items: center; height: 1.625rem; padding: 0 0.75rem; border-radius: 0.5rem; background: var(--d-ink); color: var(--d-screen) !important; font-weight: 500; box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgb(0 0 0 / .2), 0 2px 8px -2px rgb(255 255 255 / .28); }
 
 /* the three columns */
-.dr__body { display: grid; grid-template-columns: 208px minmax(0, 1fr) 288px; min-height: 0; }
-.dr__lib { border-right: 1px solid var(--d-line); padding: 12px 8px; display: grid; gap: 2px; align-content: start; overflow: hidden; }
-.dr__lib p { padding: 0 8px 6px; color: var(--d-muted); font-size: 12px; }
-.dr__lib p + ul + p { padding-top: 14px; }
-.dr__lib li { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border-radius: 6px; color: var(--d-ink-2); white-space: nowrap; }
-.dr__lib li em { margin-left: auto; font: 400 12px/1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--d-muted); }
+.dr__body { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 18rem; min-height: 0; }
+/* One inset in the whole window: words and boxes start 12px in, under the title and over the lane names */
+.dr__lib { border-right: 1px solid var(--d-line); padding: 0.75rem 0.25rem; display: grid; gap: 2px; align-content: start; overflow: hidden; }
+.dr__lib p { padding: 0 0.5rem 0.375rem; color: var(--d-muted); font-size: 0.75rem; }
+.dr__lib p + ul + p { padding-top: 0.875rem; }
+.dr__lib li { display: flex; align-items: center; gap: 0.5rem; height: 1.75rem; padding: 0 0.5rem; border-radius: 0.375rem; color: var(--d-ink-2); white-space: nowrap; }
+.dr__lib li em { margin-left: auto; font: 400 0.75rem/1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--d-muted); }
 .dr__lib li.is-on { background: var(--d-raise); color: var(--d-ink); }
 
-.dr__stage { display: grid; grid-template-rows: minmax(0, 1fr) 40px; min-width: 0; min-height: 0; container-type: size; }
-.dr__view { display: grid; place-items: center; min-height: 0; padding: 14px; }
-.dr__screen { position: relative; width: min(100%, calc((100cqh - 68px) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--d-screen); border-radius: 6px; overflow: hidden; container-type: inline-size; }
+.dr__stage { display: grid; grid-template-rows: minmax(0, 1fr) 2.5rem; min-width: 0; min-height: 0; container-type: size; }
+.dr__view { display: grid; place-items: center; min-height: 0; padding: 0.875rem; }
+.dr__screen { position: relative; width: min(100%, calc((100cqh - 4.25rem) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--d-screen); border-radius: 0.375rem; overflow: hidden; container-type: inline-size; }
 
-.dr__ctl { display: flex; align-items: center; gap: 12px; padding: 0 12px; border-top: 1px solid var(--d-line); font: 400 12px/1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--d-muted); white-space: nowrap; }
+.dr__ctl { display: flex; align-items: center; gap: 0.75rem; padding: 0 0.75rem; border-top: 1px solid var(--d-line); font: 400 0.75rem/1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--d-muted); white-space: nowrap; }
 .dr__ctl b { font-weight: 400; color: var(--d-ink); }
-.dr__play { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--d-ink); cursor: pointer; position: relative; transition: background-color 150ms ease; }
-button.dr__play::before { content: ""; position: absolute; inset: -8px; }
-button.dr__play:hover { background: var(--d-raise); }
+.dr__play { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 0.375rem; background: none; color: var(--d-ink); cursor: pointer; position: relative; transition: background-color 150ms ease; }
+button.dr__play::before { content: ""; position: absolute; inset: -0.5rem; }
+@media (hover: hover) { button.dr__play:hover { background: var(--d-raise); } }
+button.dr__play[data-lit] { background: var(--d-raise); }
 button.dr__play:active { background: var(--d-line); }
 button.dr__play:focus-visible { outline: 2px solid var(--d-now); outline-offset: 2px; }
-.dr__play svg { width: 22px; height: 22px; }
+.dr__play svg { width: 1.375rem; height: 1.375rem; }
 .dr__play .i-pause { display: none; }
 .dr.is-playing .dr__play .i-pause { display: block; }
 .dr.is-playing .dr__play .i-play { display: none; }
 
 /* the agent */
 .dr__chat { border-left: 1px solid var(--d-line); display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
-.dr__msgs { padding: 14px; display: grid; gap: 12px; align-content: start; overflow: hidden; }
-.dr__me { justify-self: end; max-width: 88%; padding: 8px 12px; border-radius: 10px; background: var(--d-raise); }
+.dr__msgs { padding: 0.75rem; display: grid; gap: 0.75rem; align-content: start; overflow: hidden; }
+.dr__me { justify-self: end; max-width: 88%; padding: 0.5rem 0.75rem; border-radius: 0.625rem; background: var(--d-raise); }
 .dr__ai { color: var(--d-ink-2); }
-.dr__did { margin-top: 8px !important; font: 400 12px/1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--d-muted); }
-.dr__ask { margin: 0 12px 12px; height: 36px; padding: 0 12px; display: flex; align-items: center; border: 1px solid var(--d-line-2); border-radius: 8px; color: var(--d-muted); }
+.dr__did { margin-top: 0.5rem !important; font: 400 0.75rem/1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--d-muted); }
+.dr__ask { margin: 0 0.75rem 0.75rem; height: 2.25rem; padding: 0 0.75rem; display: flex; align-items: center; border: 1px solid var(--d-line-2); border-radius: 0.5rem; color: var(--d-muted); }
 
 /* the timeline itself is app/landing/timeline.css. Here, the control over it */
 .dr__time { border-top: 1px solid var(--d-line); }
-.dr__scrub { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.dr__scrub { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+:has(> .dr__scrub) { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .dr__scrub:focus-visible ~ .tl__head { outline: 2px solid var(--d-ink); outline-offset: 2px; }
+
+/* The playhead can be caught at 0:00 and at the end too, where half a finger is outside */
+:has(> .dr__scrub)::after { content: ""; position: absolute; z-index: 3; inset: 0 -0.75rem; }
 
 /* what plays on the screen: type sized by the screen, so every size of player shows the same frame */
 .sc { position: absolute; inset: 0 0 13cqw; padding: 5cqw 6cqw 0; font: 400 2.5cqw/4.3cqw var(--font-mono); color: var(--d-ink-2); display: none; white-space: pre; text-align: left; }
@@ -70,9 +76,9 @@ button.dr__play:focus-visible { outline: 2px solid var(--d-now); outline-offset:
 
 /* one video in three shapes: wide over square on the left, tall on the right, sharing both edges */
 .sizes { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; }
-.sizes > div { width: min(100cqw - 48px, (100cqh - 40px) * 1.215); display: grid; grid-template-columns: 287fr 261fr; gap: 2.9%; }
-.sizes > div > div { display: grid; gap: 16px; align-content: space-between; }
-.sizes .z { position: relative; background: var(--d-screen); border-radius: 8px; overflow: hidden; container-type: inline-size; }
+.sizes > div { width: min(100cqw - 3rem, (100cqh - 2.5rem) * 1.215); display: grid; grid-template-columns: 287fr 261fr; gap: 2.9%; }
+.sizes > div > div { display: grid; gap: 1rem; align-content: space-between; }
+.sizes .z { position: relative; background: var(--d-screen); border-radius: 0.5rem; overflow: hidden; container-type: inline-size; }
 .sizes .z-w { aspect-ratio: 16 / 9; } .sizes .z-s { aspect-ratio: 1; } .sizes .z-t { height: 100%; }
 .sizes .sc { inset: 0; display: block; }
 .sizes .z-w .sc { font-size: 3.5cqw; line-height: 6cqw; padding: 6cqw 6cqw 0; }
@@ -81,6 +87,15 @@ button.dr__play:focus-visible { outline: 2px solid var(--d-now); outline-offset:
 .sizes .sc__l { margin: 0 -2cqw; padding: 0 2cqw; }
 .sizes .z-w .sc__cap { font-size: 4.4cqw; line-height: 5.6cqw; } .sizes .z-s .sc__cap { font-size: 5.6cqw; line-height: 7.4cqw; bottom: 8cqw; } .sizes .z-t .sc__cap { font-size: 6.6cqw; line-height: 8.6cqw; bottom: 22cqw; }
 
-@media (max-width: 1279px) { .dr__body { grid-template-columns: minmax(0, 1fr) 264px; } .dr__lib { display: none; } }
-@media (max-width: 1023px) { .dr__body { grid-template-columns: minmax(0, 1fr); } .dr__chat { display: none; } }
-@media (max-width: 639px) { .dr__view { padding: 10px; } .dr__screen { width: min(100%, calc((100cqh - 60px) * 16 / 9)); } .dr__top span.dr__len { display: none; } }
+@media (max-width: 79.9375em) { .dr__body { grid-template-columns: minmax(0, 1fr) 16.5rem; } .dr__lib { display: none; } }
+@media (max-width: 63.9375em) { .dr__body { grid-template-columns: minmax(0, 1fr); } .dr__chat { display: none; } }
+/* A phone: the video is as wide as the window and sets its height, and its type is a step larger */
+@media (max-width: 39.9375em) {
+  .dr__top span.dr__len { display: none; }
+  .dr__stage { grid-template-rows: auto 2.75rem; container-type: inline-size; }
+  .dr__view { padding: 0.625rem; } .dr__screen { width: 100%; }
+  .dr__screen .sc { inset-block-end: 11cqw; padding: 3cqw 4.5cqw 0; font-size: 3cqw; line-height: 4.7cqw; }
+  .dr__screen .sc__file { margin-bottom: 1cqw !important; font-size: 2.8cqw; }
+  .dr__screen .sc--say { padding-top: 9cqw; font-size: 5.4cqw; line-height: 7.2cqw; } .dr__screen .sc--say small { font-size: 3cqw; line-height: 4cqw; }
+  .dr__screen .sc__cap { bottom: 2.6cqw; font-size: 3.3cqw; line-height: 4.2cqw; }
+}

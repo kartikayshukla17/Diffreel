@@ -1,34 +1,81 @@
 
-#editor .dr--full { margin-top: var(--s-7); }
-@media (min-width: 1024px) and (max-width: 1279px) {
-  #questions { margin-top: var(--s-5) !important; } #questions .faq__item { padding: 10px 0; }
+/* Every section opens the same way: the heading on the left edge, its line of text under it. A second
+   sentence in a heading starts its own line */
+.section-head__more { display: block; }
+#editor .section-head p { color: var(--muted); text-wrap: balance; }
+
+/* The waitlist: heading, form, questions, in that order. With room for two columns the questions go under
+   the heading and are as tall as the form beside them, so both columns start and end together */
+#waitlist > .wrap.grid { row-gap: 0; }
+#waitlist-h { margin-block-end: var(--head-gap); }
+#questions { margin-block-start: var(--s-7); }
+@media (min-width: 40em) and (max-width: 63.9375em) {
+  #questions { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } #questions .faq__item { padding: var(--s-4) 0; align-content: start; }
 }
-@media (min-width: 640px) and (max-width: 1023px) {
-  #questions { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; } #questions .faq__item { padding: var(--s-4) 0; align-content: start; }
+@media (min-width: 64em) {
+  #waitlist > .wrap.grid { grid-template-rows: auto 1fr; }
+  #waitlist-h { grid-area: 1 / 1 / auto / span 5; margin: 0; }
+  #waitlist .join { grid-area: 1 / 7 / span 2 / span 6; }
+  #questions { grid-area: 2 / 1 / auto / span 5; display: grid; }
+  #questions .faq__item { align-content: start; padding-block: var(--s-4); }
+  #questions .faq__item:first-child { padding-top: 0; }
 }
-@media (max-width: 639px) {
-  #questions { margin-top: var(--s-5) !important; }
+@media (min-width: 64em) and (max-width: 79.9375em) {
+  #questions { margin-top: var(--s-5); } #questions .faq__item { padding-block-end: 0.625rem; } #questions .faq__item:not(:first-child) { padding-block-start: 0.625rem; }
 }
 
 /* The kit locks a section to the window's height. In a short window the form needs more, so it grows
    instead of running over the next section */
-@media (min-width: 1280px) {
+@media (min-width: 80em) {
   main > #waitlist { height: auto; min-height: 100svh; }
   main > #waitlist > .wrap { height: auto; }
 }
 
 /* In a short window the section grows, so the video is never squeezed out of its own editor */
-@media (max-width: 639px), (max-height: 780px) {
+@media (min-width: 40em) and (max-height: 48.75em) {
   main > #editor { height: auto; min-height: 100svh; }
   main > #editor > .wrap { flex: 1 0 auto; height: auto; }
-  #editor .dr--full { min-height: 440px; }
+  #editor .dr--full { min-height: 27.5rem; }
 }
-@media (max-width: 639px) { #editor .dr--full { min-height: 400px; } }
 
 /* The photo credit is a sentence, so its links sit in the line */
 .footer__legal .footer__credit { line-height: 1.5; }
 .footer__legal .footer__credit.footer__credit a { display: inline; line-height: inherit; min-height: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
 
 /* Pikaicons draw their chevron small inside its box, so the box is bigger than the kit's */
-.nav__link .chev { width: 18px; height: 18px; margin-inline: -2px -4px; }
-.nav__expand svg { width: 24px; height: 24px; }
+.nav__link .chev { width: 1.125rem; height: 1.125rem; margin-inline: -2px -0.25rem; }
+.nav__expand svg { width: 1.5rem; height: 1.5rem; }
+
+/* Touch. Every press already has a look of its own, so the browser's flash and its wait for a second tap
+   go, and holding a button does not select its words */
+html { -webkit-tap-highlight-color: transparent; }
+:is(a, button, label, input, textarea) { touch-action: manipulation; }
+:is(button, .btn) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* A finger gets the link's hover too: the accent, and the line that draws under it. The browser would leave
+   :hover on after a tap, so there the line waits for data-lit (button-light.ts) */
+:is(.menu-col, .footer ul, .footer__nav) a[data-lit] { color: var(--accent); }
+.nav__link[data-lit]::before { transform: scaleX(1); transform-origin: left; }
+html:not([data-motion="off"]) .footer ul a[data-lit] { background-size: 100% 1px, 100% 1px; background-position: left 0 bottom 0, 0 100%; }
+/* A tablet's links are 44px tall too, as they are on a phone (system.css) */
+@media (min-width: 40em) and (max-width: 63.9375em), (min-width: 64em) and (pointer: coarse) {
+  .nav__logo { min-height: 2.75rem; }
+  .footer ul:has(> li > a) { gap: 0; }
+  .footer ul a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+}
+@media (hover: none) {
+  .nav__link:hover:not([data-lit], :focus-visible)::before { transform: scaleX(0); transform-origin: right; }
+  html:not([data-motion="off"]) .footer ul a:hover:not([data-lit], :focus-visible) { background-size: 0% 1px, 0% 1px; }
+  .nav__logo:active { opacity: .6; }
+}
+
+/* A phone: a section is as tall as what it holds, not a whole screen, and the space between two of them is
+   about an eighth of one. A phone on its side keeps the words clear of the notch */
+@media (max-width: 39.9375em) {
+  :root { --padt: 4.5rem; --padb: 2.5rem; }
+  main > .section:not(.hero) { min-height: 0; }
+  /* .fill takes the height that is left over, and here nothing sets one */
+  #editor .dr--full { flex: none; }
+}
+@media (max-width: 63.9375em) and (orientation: landscape) { :root { --gut: max(3rem, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+/* A small phone with large text has no room for both, and the hero and the menu hold the same button */
+@media (max-width: 19.9375em) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }

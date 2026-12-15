@@ -5,193 +5,211 @@
 main > .section#features, main > .section#features > .wrap { height: auto; min-height: 0; }
 #features .section-head { margin-bottom: var(--s-7); }
 
-.bento { --inset: 28px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(368px, (200svh - 378px) / 3, 460px); gap: 16px; }
-.bt { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: var(--inset); border-radius: var(--r-lg); background: var(--p-surface); color: var(--p-ink); scroll-margin-top: calc(var(--nav) + 16px); }
+.bento { --inset: 1.75rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(23rem, (200svh - 23.625rem) / 3, 28.75rem); gap: 1rem; }
+.bt { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; padding: var(--inset); border-radius: var(--r-lg); background: var(--p-surface); color: var(--p-ink); scroll-margin-top: 1rem; }
 .bt--diffs, .bt--sizes { grid-column: span 4; }
 .bt--cuts, .bt--voice { grid-column: span 2; }
 .bt--runs, .bt--keys { grid-column: span 3; }
-.bt__copy h3 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
-.bt:has(.bt-toggle) h3 { padding-inline-end: 32px; }
-.bt__copy p { margin: 6px 0 0; max-width: 44ch; font-size: var(--t-body); line-height: 24px; color: var(--p-muted); text-wrap: pretty; }
+.bt__copy h3 { margin: 0; font-size: 1.25rem; line-height: 1.625rem; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+.bt:has(.bt-toggle) h3 { padding-inline-end: 2rem; }
+.bt__copy p { margin: 0.375rem 0 0; max-width: 44ch; font-size: var(--t-body); line-height: 1.5rem; color: var(--p-muted); text-wrap: pretty; }
 .bt--sizes .bt__copy p, .bt--keys .bt__copy p { max-width: 72ch; }
 .bt__picture { flex: 1 1 0; min-height: 0; }
-.bt__slot { position: relative; width: 100%; height: 100%; }
+/* Text in a picture follows the reader's text size, but stops where the picture gets too narrow for it */
+.bt__slot { container-type: inline-size; position: relative; width: 100%; height: 100%; }
 .bt .ss-stage, .bt .ss-fit { overflow: visible; }
 .bt-caret, .bt-code[data-typing="1"] .ss-code__line:nth-child(3) .ss-code__text::after, .bt-code[data-typing="2"] .ss-code__line:nth-child(4) .ss-code__text::after, .bt-code[data-typing="3"] .ss-code__line:nth-child(5) .ss-code__text::after { content: ""; display: inline-block; width: 2px; height: 1.15em; margin-inline-start: 1px; vertical-align: -.2em; background: var(--d-now); }
 
 /* Pause, for a tile that keeps moving */
-.bt-toggle { position: absolute; top: calc(var(--inset) - 11px); right: calc(var(--inset) - 14px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 6px solid transparent; border-radius: 50%; background: transparent padding-box; color: var(--p-muted); cursor: pointer; transition: color .15s ease, background-color .15s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
+.bt-toggle { position: absolute; top: calc(var(--inset) - 0.6875rem); right: calc(var(--inset) - 0.875rem); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 6px solid transparent; border-radius: 50%; background: transparent padding-box; color: var(--p-muted); cursor: pointer; transition: color .15s ease, background-color .15s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
 @media (hover: hover) { .bt-toggle:hover { color: var(--p-ink); background-color: color-mix(in oklab, var(--p-ink) 9%, transparent); } }
+.bt-toggle[data-lit] { color: var(--p-ink); background-color: color-mix(in oklab, var(--p-ink) 9%, transparent); }
 .bt-toggle:active { transform: scale(.94); }
 .bt-toggle:focus-visible { outline: 2px solid var(--p-accent); outline-offset: -6px; }
 @media (prefers-reduced-motion: reduce) { .bt-toggle { display: none; } }
 
 /* Code: the one window in the grid. It runs off the right and the foot of the tile */
-.bt--diffs { flex-direction: row; gap: 32px; padding-inline-end: 0; padding-block-end: 0; background: var(--wash-cool); }
-.bt--diffs .bt__copy { flex: 0 0 248px; }
-.bt--diffs h3 { font-size: 28px; line-height: 34px; }
-.bt--diffs .bt__copy p { margin-top: 12px; }
-.bt-window { --shot-shadow: 0 0 0 1px var(--d-line), 0 24px 48px -20px rgb(17 17 17 / .35); position: absolute; inset: 0 -24px -24px 0; }
-.bt-window .ss-window__bar { height: 44px; --ss-lights-y: 22px; }
-.bt-window .ss-window__title { font-size: 13px; font-weight: 500; color: var(--d-ink); }
-.bt-code { padding-block: 12px; }
-.bt-code .ss-code { --ss-success-soft: color-mix(in oklab, var(--d-add) 18%, var(--d-bg)); --ss-danger-soft: color-mix(in oklab, var(--d-del) 18%, var(--d-bg)); font: 400 14px/26px var(--font-mono); color: var(--d-ink-2); }
-.bt-code .ss-code__num { width: 44px; padding-right: 12px; }
-.bt-code .ss-code__mark { width: 18px; }
+.bt--diffs { flex-direction: row; gap: 2rem; padding-inline-end: 0; padding-block-end: 0; background: var(--wash-cool); }
+.bt--diffs .bt__copy { flex: 0 0 15.5rem; }
+.bt--diffs h3 { font-size: 1.75rem; line-height: 2.125rem; }
+.bt--diffs .bt__copy p { margin-top: 0.75rem; }
+.bt-window { --shot-shadow: 0 0 0 1px var(--d-line), 0 24px 48px -20px rgb(17 17 17 / .35); position: absolute; inset: 0 -1.5rem -1.5rem 0; }
+.bt-window .ss-window__bar { height: 2.75rem; --ss-lights-y: 1.375rem; }
+.bt-window .ss-window__title { font-size: 0.8125rem; font-weight: 500; color: var(--d-ink); }
+.bt-code { padding-block: 0.75rem; }
+.bt-code .ss-code { --ss-success-soft: color-mix(in oklab, var(--d-add) 18%, var(--d-bg)); --ss-danger-soft: color-mix(in oklab, var(--d-del) 18%, var(--d-bg)); font: 400 0.875rem/1.625rem var(--font-mono); color: var(--d-ink-2); }
+.bt-code .ss-code__num { width: 2.75rem; padding-right: 0.75rem; }
+.bt-code .ss-code__mark { width: 1.125rem; }
 .bt-code [data-kind] .ss-code__text { color: var(--d-ink); }
 
-/* The cut: the session as a strip. What is kept keeps its width, the waits close up */
+/* The cut: the session as a strip. The waits close up and what is kept becomes one video */
 .bt-cut { position: absolute; inset: 0; display: flex; flex-direction: column; font-family: var(--font-text); color: var(--p-ink); }
-.bt-cut__status { display: flex; align-items: center; gap: 14px; margin-inline-start: -4px; font-size: 16px; line-height: 24px; }
-.bt-cut__time { position: relative; margin-top: auto; font-size: 44px; line-height: 52px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bt-cut__time small { margin-inline-start: 10px; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--p-muted); opacity: 0; transition: opacity .3s ease .4s; }
+.bt-cut__status { display: flex; align-items: center; gap: 0.875rem; margin-inline-start: -0.25rem; font-size: 1rem; line-height: 1.5rem; }
+.bt-cut__time { position: relative; margin-top: auto; font-size: 2.75rem; line-height: 3.25rem; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+.bt-cut__time small { margin-inline-start: 0.625rem; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--p-muted); opacity: 0; transition: opacity .3s ease .6s; }
 .bt-cut:not([data-cut]) .bt-cut__time small { position: absolute; inset-inline-start: 0; transition: none; }
 .bt-cut[data-cut] .bt-cut__time small { opacity: 1; }
-/* The track stays at the session's full length, so the empty part is what was cut */
-.bt-cut__strip { display: flex; height: 40px; margin-top: 12px; border-radius: 4px; background: color-mix(in oklab, var(--p-ink) 5%, var(--p-surface)); }
-.bt-cut__strip i { flex: none; width: calc(var(--w) - 2px); margin-inline-end: 2px; border-radius: 4px; background: color-mix(in oklab, var(--p-ink) 12%, var(--p-surface)); transition: width .8s cubic-bezier(.77, 0, .175, 1), margin .8s cubic-bezier(.77, 0, .175, 1), opacity .3s ease; }
-.bt-cut__strip i[data-kind] { background: var(--c); }
-.bt-cut[data-cut] .bt-cut__strip i:not([data-kind]) { width: 0; margin: 0; opacity: 0; }
+/* The strip stays at the session's full length, so the dots after the video are what was cut */
+.bt-cut__strip { position: relative; height: 2.5rem; margin-top: 1rem; }
+.bt-cut__waits { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; }
+.bt-cut__waits i { flex: none; width: 2px; height: calc(var(--tall) * 1px); border-radius: 1px; background: color-mix(in oklab, var(--p-ink) 34%, var(--p-surface)); transition: transform .3s cubic-bezier(.23, 1, .32, 1) calc(var(--i) * 5ms), opacity .3s ease calc(var(--i) * 5ms); }
+/* Hidden while a piece is beside it; once the pieces have gone it is a dot like the rest */
+.bt-cut__waits i[data-near] { opacity: 0; }
+.bt-cut[data-cut] .bt-cut__waits i { transform: scaleY(calc(2 / var(--tall))); opacity: .6; }
+.bt-cut__kept { position: absolute !important; inset: 0; }
+.bt-cut__moment { height: 2.5rem; border-radius: 0.375rem; }
+.bt-cut__kept > :not(svg) { position: absolute; inset: 0 auto auto 0; }
+/* The pieces have settled: a solid shape with true corners takes over from the liquid, and it is a video
+   now, so it can be played. The ring keeps the first dot off its edge */
+.bt-cut__play { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--video); display: grid; place-items: center; border-radius: 0.5625rem; background: var(--p-tint); box-shadow: 0 0 0 4px var(--p-surface); color: var(--p-action-ink); opacity: 0; transition: opacity .12s ease-out; }
+.bt-cut__play svg { transform: scale(.9); transition: transform .12s ease-out; }
+.bt-cut[data-cut] .bt-cut__play { opacity: 1; transition: opacity .25s ease-out .85s; }
+.bt-cut[data-cut] .bt-cut__play svg { transform: none; transition: transform .25s cubic-bezier(.23, 1, .32, 1) .85s; }
+@media (prefers-reduced-motion: reduce) { .bt-cut :is(.bt-cut__waits i, .bt-cut__play, .bt-cut__play svg) { transition: none; } }
 
 /* The voice: one spoken line, and the microphone it came from */
-.bt-voice { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px 20px 12px; border-radius: 14px; background: var(--p-bg); font: 400 22px/32px var(--font-text); letter-spacing: -.005em; color: var(--p-ink); text-wrap: pretty; }
-.bt-voice__foot { position: relative; flex: none; display: grid; place-items: center; height: 92px; margin-inline: -20px; }
+.bt-voice { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; padding: 1.25rem 1.25rem 0.75rem; border-radius: 0.875rem; background: var(--p-bg); font: 400 1.375rem/2rem var(--font-text); letter-spacing: -.005em; color: var(--p-ink); text-wrap: pretty; }
+.bt-voice__foot { position: relative; flex: none; display: grid; place-items: center; height: 5.75rem; margin-inline: -1.25rem; }
 .bt-voice > .ss-stream, .bt-voice__foot { z-index: 1; }
 .bt-voice > .ss-stream { position: relative; }
 /* The glow rises behind the microphone with the voice, and fades right out when it is switched off */
 .bt-glow { position: absolute !important; inset: 0; isolation: isolate; opacity: 0; transition: opacity .6s cubic-bezier(.23, 1, .32, 1); }
 .bt-voice[data-mic="on"] .bt-glow { opacity: 1; }
-.bt-glow__card { height: 100%; border-radius: 14px; }
+.bt-glow__card { height: 100%; border-radius: 0.875rem; }
 /* The glow draws nothing in a stage that stands still, so the card gets a still light of its own */
 .ss-stage[data-still] .bt-voice[data-mic="on"] .bt-glow__card { background: radial-gradient(75% 46% at 50% 100%, color-mix(in oklab, var(--p-action) 34%, transparent), transparent); }
 .bt-wave { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--p-ink); }
 /* Off is an outline with a line through it, on is filled, so the state never rests on the movement alone */
-.bt-mic { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--p-surface); color: var(--p-muted); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-ink) 16%, transparent); transition: transform .16s cubic-bezier(.23, 1, .32, 1), background-color .2s ease, color .2s ease; }
-.bt-mic::before { content: ""; position: absolute; width: 2px; height: 26px; border-radius: 1px; background: currentColor; box-shadow: 2px 0 0 var(--p-surface); transform: rotate(-45deg); clip-path: inset(0 -4px 0 0); transition: clip-path .2s cubic-bezier(.23, 1, .32, 1); }
+.bt-mic { position: relative; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--p-surface); color: var(--p-muted); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-ink) 16%, transparent); transition: transform .16s cubic-bezier(.23, 1, .32, 1), background-color .2s ease, color .2s ease; }
+.bt-mic::before { content: ""; position: absolute; width: 2px; height: 1.625rem; border-radius: 1px; background: currentColor; box-shadow: 2px 0 0 var(--p-surface); transform: rotate(-45deg); clip-path: inset(0 -0.25rem 0 0); transition: clip-path .2s cubic-bezier(.23, 1, .32, 1); }
 .bt-mic[data-mic="pressed"] { transform: scale(.94); }
 .bt-mic[data-mic="on"] { background: var(--p-action); color: var(--p-action-ink); box-shadow: none; }
-.bt-mic[data-mic="on"]::before { clip-path: inset(0 -4px 100% 0); }
+.bt-mic[data-mic="on"]::before { clip-path: inset(0 -0.25rem 100% 0); }
 
 /* The sizes: one edit playing in three shapes of the same height, so they compare at a glance */
-.bt-sizes { --gap: 20px; position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column; justify-content: space-between; }
+.bt-sizes { --gap: 1.25rem; position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column; justify-content: space-between; }
 .bt-sizes__row { display: flex; gap: var(--gap); }
-.bt-size { --high: min(100cqh - 68px, (100cqw - 2 * var(--gap)) / 3.341); flex: none; }
-.bt-size__frame { position: relative; overflow: hidden; container-type: inline-size; height: var(--high); aspect-ratio: 16 / 9; border-radius: 10px; --side: 5cqw; --type: 4.3cqw;
+.bt-size { --high: min(100cqh - 4.25rem, (100cqw - 2 * var(--gap)) / 3.341); flex: none; }
+.bt-size__frame { position: relative; overflow: hidden; container-type: inline-size; height: var(--high); aspect-ratio: 16 / 9; border-radius: 0.625rem; --side: 5cqw; --type: 4.3cqw;
   background: linear-gradient(150deg, var(--ground-accent), var(--wash-cool) 85%); color: var(--d-ink-2); }
 .bt-size[data-shape="square"] .bt-size__frame { aspect-ratio: 1; --side: 6cqw; --type: 5.4cqw; }
 .bt-size[data-shape="tall"] .bt-size__frame { aspect-ratio: 9 / 16; --side: 4cqw; --type: 8cqw; }
-.bt-size__window { position: absolute; inset: var(--side) var(--side) auto; height: 67%; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; border-radius: 7px; background: var(--d-bg); box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 10px 24px -10px rgb(0 0 0 / .55); }
+.bt-size__window { position: absolute; inset: var(--side) var(--side) auto; height: 67%; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; border-radius: 0.4375rem; background: var(--d-bg); box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 10px 24px -10px rgb(0 0 0 / .55); }
 .bt-size[data-shape="wide"] .bt-size__code ~ .bt-size__code { --type: 3.3cqw; }
 .bt-size[data-shape="tall"] .bt-size__window { height: 69%; }
-.bt-size[data-shape="tall"] .bt-size__code { padding-block: 5px; line-height: 1.55; }
-.bt-size[data-shape="tall"] .bt-size__code > span { padding-inline: 6px; }
-.bt-size__bar { display: flex; align-items: center; gap: 4px; height: 22px; padding-inline: 8px; border-bottom: 1px solid var(--d-line); font: 500 11px/1 var(--font-text); color: var(--d-ink-2); }
-.bt-size__bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--d-line-2); }
-.bt-size__bar span { margin-inline-start: 4px; }
-.bt-size__code { grid-area: 2 / 1; display: grid; align-content: start; padding-block: 8px; font: 400 max(9.5px, var(--type)) / 1.65 var(--font-mono); letter-spacing: -.01em; white-space: pre; opacity: 0; }
+.bt-size[data-shape="tall"] .bt-size__code { padding-block: 0.3125rem; line-height: 1.55; }
+.bt-size[data-shape="tall"] .bt-size__code > span { padding-inline: 0.375rem; }
+.bt-size__bar { display: flex; align-items: center; gap: 0.25rem; height: 1.375rem; padding-inline: 0.5rem; border-bottom: 1px solid var(--d-line); font: 500 0.6875rem/1 var(--font-text); color: var(--d-ink-2); }
+.bt-size__bar i { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--d-line-2); }
+.bt-size__bar span { margin-inline-start: 0.25rem; }
+.bt-size__code { grid-area: 2 / 1; display: grid; align-content: start; padding-block: 0.5rem; font: 400 max(0.5938rem, var(--type)) / 1.65 var(--font-mono); letter-spacing: -.01em; white-space: pre; opacity: 0; }
 .bt-size__code[data-on] { opacity: 1; }
-.bt-size__code > span { padding-inline: 8px; }
+.bt-size__code > span { padding-inline: 0.5rem; }
 .bt-size__code em { font-style: normal; color: var(--d-add); }
 .bt-size [data-added] { background: color-mix(in oklab, var(--d-add) 20%, var(--d-bg)); color: var(--d-ink); clip-path: inset(0 100% 0 0); }
 .bt-size [data-added="on"] { clip-path: inset(0); transition: clip-path .45s cubic-bezier(.23, 1, .32, 1) calc(var(--i) * 110ms); }
 .bt-size [data-test] { opacity: 0; }
 .bt-size [data-test="on"] { opacity: 1; transition: opacity .15s ease; }
-.bt-size__frame b { position: absolute; inset-inline: var(--side); bottom: 6%; width: fit-content; margin-inline: auto; padding: .4em .8em; border-radius: 6px; background: var(--d-screen); color: var(--d-ink); font: 500 max(11px, 3.4cqw) / 1.35 var(--font-text); text-align: center; text-wrap: balance; }
+.bt-size__frame b { position: absolute; inset-inline: var(--side); bottom: 6%; width: fit-content; margin-inline: auto; padding: .4em .8em; border-radius: 0.375rem; background: var(--d-screen); color: var(--d-ink); font: 500 max(0.6875rem, 3.4cqw) / 1.35 var(--font-text); text-align: center; text-wrap: balance; }
 .bt-size[data-shape="tall"] b { bottom: 5%; padding: .4em .6em; }
-.bt-size small { display: flex; gap: 6px; margin-top: 8px; font: 500 13px/20px var(--font-text); color: var(--p-ink); }
+.bt-size small { display: flex; gap: 0.375rem; margin-top: 0.5rem; font: 500 0.8125rem/1.25rem var(--font-text); color: var(--p-ink); }
 .bt-size small span { font-weight: 400; color: var(--p-muted); font-variant-numeric: tabular-nums; }
 /* The edit all three come from */
-.bt-edit { position: relative; flex: none; display: flex; gap: 2px; height: 24px; }
-.bt-edit i { flex: var(--w) 1 0; border-radius: 4px; background: color-mix(in oklab, var(--c) 30%, var(--p-surface)); transition: background-color .2s ease; }
+.bt-edit { position: relative; flex: none; display: flex; gap: 2px; height: 1.5rem; }
+.bt-edit i { flex: var(--w) 1 0; border-radius: 0.25rem; background: color-mix(in oklab, var(--c) 30%, var(--p-surface)); transition: background-color .2s ease; }
 .bt-edit i[data-now] { background: var(--c); }
 .bt-edit span { position: absolute; inset: 0; transition: transform 0s linear; }
-.bt-edit span::before { content: ""; position: absolute; inset: -5px auto -5px -1px; width: 2px; border-radius: 1px; background: var(--p-ink); box-shadow: 0 0 0 1.5px var(--p-surface); }
+.bt-edit span::before { content: ""; position: absolute; inset: -0.3125rem auto -0.3125rem -1px; width: 2px; border-radius: 1px; background: var(--p-ink); box-shadow: 0 0 0 1.5px var(--p-surface); }
 
 /* The test run: terminal text straight on the one dark tile */
 .bt--runs { background: var(--p-inv-bg); color: var(--p-inv-ink); }
 .bt--runs .bt__copy p { color: var(--p-inv-muted); }
-.bt-run { position: absolute; inset: 0; display: flex; flex-direction: column; font: 400 14px/26px var(--font-mono); color: var(--d-ink-2); }
+.bt-run { position: absolute; inset: 0; display: flex; flex-direction: column; font: 400 0.875rem/1.625rem var(--font-mono); color: var(--d-ink-2); }
 .bt-run__command { color: var(--d-ink); }
 .bt-run__command i { font-style: normal; color: var(--d-muted); }
 .bt-run ul { margin: 0; padding: 0; list-style: none; }
-.bt-run li { display: grid; grid-template-columns: 14px minmax(0, 1fr) 9ch 8ch; gap: 10px; align-items: center; opacity: 0; transition: opacity .2s ease; }
+.bt-run li { display: grid; grid-template-columns: 0.875rem minmax(0, 1fr) 9ch 8ch; gap: 0.625rem; align-items: center; opacity: 0; transition: opacity .2s ease; }
 .bt-run li[data-on] { opacity: 1; }
 .bt-run li svg { color: var(--d-add); }
 .bt-run li span:nth-of-type(n + 2) { text-align: end; color: var(--d-muted); font-variant-numeric: tabular-nums; }
-.bt-run__total { margin-top: auto; font: 500 44px/52px var(--font-text); letter-spacing: -.02em; color: var(--d-ink); white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s cubic-bezier(.23, 1, .32, 1); }
+.bt-run__total { margin-top: auto; font: 500 2.75rem/3.25rem var(--font-text); letter-spacing: -.02em; color: var(--d-ink); white-space: nowrap; opacity: 0; transform: translateY(0.5rem); transition: opacity .3s ease, transform .3s cubic-bezier(.23, 1, .32, 1); }
 .bt-run__total[data-on] { opacity: 1; transform: none; }
-.bt-run__total small { font-size: 20px; font-weight: 400; letter-spacing: 0; color: var(--d-muted); }
+.bt-run__total small { font-size: 1.25rem; font-weight: 400; letter-spacing: 0; color: var(--d-muted); }
 
 /* The keys: a file on the page's own ground, with a cover over each secret */
-.bt-keys { position: absolute; inset: 0 0 -60px; overflow: hidden; border-radius: 14px; background: var(--p-bg); color: var(--p-ink); }
-.bt-keys__bar { display: flex; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 10%, var(--p-bg)); font: 400 13px/44px var(--font-text); color: var(--p-muted); }
+.bt-keys { position: absolute; inset: 0 0 -3.75rem; overflow: hidden; border-radius: 0.875rem; background: var(--p-bg); color: var(--p-ink); }
+.bt-keys__bar { display: flex; justify-content: space-between; padding: 0 1.25rem; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 10%, var(--p-bg)); font: 400 0.8125rem/2.75rem var(--font-text); color: var(--p-muted); }
 .bt-keys__bar span:first-child { color: var(--p-ink); font-weight: 500; }
-.bt-keys dl { margin: 0; padding: 14px 20px; font: 400 15px/38px var(--font-mono); }
+.bt-keys dl { margin: 0; padding: 0.875rem 1.25rem; font: 400 0.9375rem/2.375rem var(--font-mono); }
 .bt-keys dl > div { display: flex; align-items: center; }
 .bt-keys dd { flex: 1; min-width: 0; margin: 0; display: flex; }
-.bt-cover { display: inline-flex; align-items: center; width: var(--w); height: 24px; padding-inline: 8px; border-radius: 6px; background: var(--p-ink); color: var(--p-bg); clip-path: inset(0 100% 0 0 round 6px); transition: clip-path .35s cubic-bezier(.23, 1, .32, 1); }
-.bt-cover[data-on] { clip-path: inset(0 0 0 0 round 6px); }
+.bt-cover { display: inline-flex; align-items: center; width: var(--w); height: 1.5rem; padding-inline: 0.5rem; border-radius: 0.375rem; background: var(--p-ink); color: var(--p-bg); clip-path: inset(0 100% 0 0 round 0.375rem); transition: clip-path .35s cubic-bezier(.23, 1, .32, 1); }
+.bt-cover[data-on] { clip-path: inset(0 0 0 0 round 0.375rem); }
 
 /* Smaller laptops */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .bento { --inset: 24px; }
-  .bt--diffs .bt__copy { flex-basis: 204px; }
-  .bt--diffs h3 { font-size: 24px; line-height: 30px; }
-  .bt-sizes { --gap: 12px; }
-  .bt-voice { font-size: 19px; line-height: 28px; }
-  .bt-cut__time, .bt-run__total { font-size: 38px; line-height: 46px; }
+@media (min-width: 64em) and (max-width: 79.9375em) {
+  .bento { --inset: 1.5rem; }
+  .bt--diffs .bt__copy { flex-basis: 12.75rem; }
+  .bt--diffs h3 { font-size: 1.5rem; line-height: 1.875rem; }
+  .bt-sizes { --gap: 0.75rem; }
+  .bt-voice { font-size: 1.1875rem; line-height: 1.75rem; }
+  .bt-cut__time, .bt-run__total { font-size: 2.375rem; line-height: 2.875rem; }
 }
 
 /* Tablets and the smallest laptops: the two wide tiles take a row each, the small ones pair up. Any
    narrower in one row, and the code in the tall video would be too small to read */
-@media (max-width: 1179px) {
-  .bento { --inset: 24px; grid-auto-rows: minmax(380px, auto); }
+@media (max-width: 73.6875em) {
+  .bento { --inset: 1.5rem; grid-auto-rows: minmax(23.75rem, auto); }
   /* As tall as three full-width frames need, with room for their names and the timeline */
-  .bt--sizes .bt__picture { flex: none; aspect-ratio: 3.4; margin-bottom: 84px; }
-  .bt--sizes .bt__slot { height: calc(100% + 84px); }
+  .bt--sizes .bt__picture { flex: none; aspect-ratio: 3.4; margin-bottom: 5.25rem; }
+  .bt--sizes .bt__slot { height: calc(100% + 5.25rem); }
   .bt--diffs, .bt--sizes { grid-column: span 6; }
   .bt--cuts, .bt--voice, .bt--runs, .bt--keys { grid-column: span 3; }
 }
 
 /* A phone: one column, each picture at its own height */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   main > .section#features { min-height: 0; }
-  .bento { --inset: 20px; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 12px; }
+  .bento { --inset: 1.25rem; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 0.75rem; }
   .bt { grid-column: auto !important; }
-  .bt__picture { flex: none; height: 208px; }
-  .bt--diffs { flex-direction: column; gap: 24px; }
+  .bt__picture { flex: none; height: 13rem; }
+  .bt--diffs { flex-direction: column; gap: 1.5rem; }
   .bt--diffs .bt__copy { flex: none; padding-inline-end: var(--inset); }
-  .bt--diffs .bt__picture { height: 276px; }
-  .bt-code .ss-code { font-size: 12.5px; line-height: 24px; }
-  .bt-code .ss-code__num { width: 32px; }
-  .bt--runs .bt__picture { height: 224px; }
-  .bt-run { font-size: 13px; }
-  .bt-run__total { font-size: 36px; line-height: 44px; }
-  .bt-run__total small { font-size: 16px; }
-  .bt-run li { grid-template-columns: 14px minmax(0, 1fr) 8ch 7ch; gap: 8px; }
-  .bt-keys dl { font-size: 13.5px; }
-  .bt-voice { padding: 16px; font-size: 19px; line-height: 28px; }
-  .bt-voice__foot { height: 72px; margin-inline: -16px; }
-  .bt--voice .bt__picture { height: 228px; }
+  .bt--diffs .bt__picture { height: 17.25rem; }
+  .bt-code .ss-code { font-size: 0.7813rem; line-height: 1.5rem; }
+  .bt-code .ss-code__num { width: 2rem; }
+  .bt--runs .bt__picture { height: 14rem; }
+  .bt-run { font-size: min(0.8125rem, 5.6cqi); }
+  .bt-run__total { font-size: min(2.25rem, 15.5cqi); line-height: 2.75rem; }
+  .bt-cut__time { font-size: min(2.75rem, 19cqi); }
+  .bt-cut__time small { font-size: min(1rem, 6.9cqi); }
+  .bt-keys__bar { font-size: min(0.8125rem, 5.6cqi); white-space: nowrap; }
+  .bt-run__total small { font-size: min(1rem, 6.9cqi); }
+  .bt-run li { grid-template-columns: 0.875rem minmax(0, 1fr) 8ch 7ch; gap: 0.5rem; }
+  .bt-keys dl { font-size: min(0.8438rem, 5.82cqi); }
+  .bt-voice { padding: 1rem; font-size: min(1.1875rem, 8.19cqi); line-height: 1.474; }
+  .bt-voice__foot { height: 4.5rem; margin-inline: -1rem; }
+  .bt--voice .bt__picture { height: 14.25rem; }
 }
 
 /* Where three in a row would be too small to read: wide on its own row, square and tall under it */
-@media (max-width: 767px) {
-  .bt--sizes .bt__picture { flex: none; height: auto; aspect-ratio: 1 / 1.2; margin-bottom: 112px; }
-  .bt--sizes .bt__slot { height: calc(100% + 112px); }
-  .bt-sizes { --gap: 12px; }
+@media (max-width: 47.9375em) {
+  .bt--sizes .bt__picture { flex: none; height: auto; aspect-ratio: 1 / 1.2; margin-bottom: 7rem; }
+  .bt--sizes .bt__slot { height: calc(100% + 7rem); }
+  .bt-sizes { --gap: 0.75rem; }
   .bt-sizes__row { flex-wrap: wrap; }
   .bt-size[data-shape="wide"] { --high: calc(100cqw * 9 / 16); }
   .bt-size:not([data-shape="wide"]) { --high: calc((100cqw - var(--gap)) / 1.5625); }
 }
 
 /* The narrowest phones: the videos lose their captions, so the code in them still fits */
-@media (max-width: 375px) {
+@media (max-width: 23.4375em) {
   .bt-size__frame b { display: none; }
   .bt-size[data-shape] .bt-size__window { height: calc(100% - 2 * var(--side)); }
-  .bt-size__code { padding-block: 4px; font-size: 9px; }
-  .bt-size[data-shape="square"] .bt-size__code { font-size: 8.5px; letter-spacing: -.04em; }
-  .bt-size[data-shape="tall"] .bt-size__code { font-size: 8.5px; letter-spacing: -.06em; }
-  .bt-size[data-shape="tall"] .bt-size__code > span { padding-inline: 4px; }
+  .bt-size__code { padding-block: 0.25rem; font-size: min(0.5625rem, 3.9cqw); }
+  .bt-size__bar { font-size: min(0.6875rem, 14cqw); }
+  .bt-size[data-shape="square"] .bt-size__code { font-size: min(0.5313rem, 6.05cqw); letter-spacing: -.04em; }
+  .bt-size[data-shape="tall"] .bt-size__code { font-size: min(0.5313rem, 10.8cqw); letter-spacing: -.06em; }
+  .bt-size[data-shape="tall"] .bt-size__code > span { padding-inline: 0.25rem; }
   .bt-size[data-shape="tall"] .bt-size__bar i { display: none; }
 }

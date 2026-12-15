@@ -44,15 +44,17 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="footer__legal">
-          <span>© 2026 Diffreel</span>
-          <span>Product names are trademarks of their owners</span>
-          <span className="footer__credit">
+          <p>
+            <span>© 2026 Diffreel</span>
+            <span>Product names are trademarks of their owners</span>
+          </p>
+          <p className="footer__credit">
             Hero photo, cropped and recolored:{" "}
             <a href="https://commons.wikimedia.org/wiki/File:Emerald_Bay_sunrise_(53085988082).jpg">
               Emerald Bay sunrise
             </a>{" "}
             by John D., <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
-          </span>
+          </p>
         </div>
       </div>
       <FooterFloor />

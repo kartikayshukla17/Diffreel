@@ -1,4 +1,6 @@
 // The editor on the landing page: drag the timeline or press play, and the frame follows the playhead.
+// The range input is the control for the keyboard and for screen readers. A pointer drags the lanes themselves,
+// because a native thumb stops short of both ends and would leave the playhead up to 8px from the finger.
 // The scenes' start times and the captions come from the page, so they are written down once.
 const LENGTH = 92;
 const at = (list, t) => list.filter(([from]) => t >= from).at(-1)[1];
@@ -46,6 +48,41 @@ for (const root of document.querySelectorAll('[data-player]')) {
     last = performance.now();
     frame = requestAnimationFrame(step);
   });
+  const lanes = scrub.parentElement;
+  let drag = null;
+  const seek = x => {
+    const box = lanes.getBoundingClientRect();
+    if (frame) stop();
+    show((x - box.left) / box.width * LENGTH);
+  };
+  const grab = e => {
+    const box = lanes.getBoundingClientRect();
+    const off = box.left + time / LENGTH * box.width - drag.x;
+    // caught by the playhead it stays where it was held; anywhere else it comes to the pointer
+    drag.off = Math.abs(off) <= (e.pointerType === 'mouse' ? 6 : 22) ? off : 0;
+    drag.on = true;
+    seek(e.clientX + drag.off);
+  };
+  lanes.addEventListener('pointerdown', e => {
+    if (drag || !e.isPrimary || e.button) return;
+    drag = { id: e.pointerId, x: e.clientX, off: 0, on: false };
+    lanes.setPointerCapture(e.pointerId);
+    // a finger may be about to scroll the page, so it moves nothing until it goes sideways or lifts
+    if (e.pointerType === 'mouse') grab(e);
+  });
+  lanes.addEventListener('pointermove', e => {
+    if (e.pointerId !== drag?.id) return;
+    if (drag.on) seek(e.clientX + drag.off);
+    else if (Math.abs(e.clientX - drag.x) >= 4) grab(e);
+  });
+  const drop = e => {
+    if (e.pointerId !== drag?.id) return;
+    if (!drag.on && e.type === 'pointerup') seek(e.clientX);
+    if (e.type === 'pointerup') scrub.focus({ preventScroll: true });
+    drag = null;
+  };
+  lanes.addEventListener('pointerup', drop);
+  lanes.addEventListener('pointercancel', drop);
   scrub.addEventListener('input', () => { stop(); show(+scrub.value); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && frame) stop(); });
   show(time);

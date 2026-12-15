@@ -28,8 +28,8 @@ Every screen is made of three colours, close to 60-30-10:
 | Share | Colour | Where |
 | --- | --- | --- |
 | 60 | **Ground** | The page |
-| 30 | **Ink** | Text, surfaces, lines, and the main button in Ink |
-| 10 | **Tint** | One hue: the main button (not in Ink), the soft grounds behind product pictures, and what the product made |
+| 30 | **Ink** | Text, surfaces and lines |
+| 10 | **Tint** | One hue: the main button, links, the soft grounds behind product pictures, and what the product made |
 
 - **Never add a fourth hue.** A new colour is a new mix of the three, written with `color-mix()` next to the others. This goes for red, green and amber too.
 - More ink over ground makes a surface, a line or quieter text. More tint over ground makes a wash. Tint over ink makes a lighter or deeper step.
@@ -37,7 +37,7 @@ Every screen is made of three colours, close to 60-30-10:
 - Photos are grey with the tint laid over them. Window buttons are grey. Logos are one colour.
 - An effect from a library uses our tint. If it adds hues of its own, switch those layers off.
 - Keep a blue tint at an OKLCH hue of 260 or less. Above that its pale steps turn lavender.
-- Measured on the whole page at 1280 wide, ground / ink / tint: Ink 54 / 37 / 9, Sky 54 / 35 / 12, Lagoon 54 / 35 / 11. Light Honey is the warmest, at 52 / 26 / 22, because its greys are warm too.
+- Measured on the whole page at 1280 wide, ground / ink / tint: 54 / 35 / 12.
 
 Components use the names below, never a hex value and never `--ground`, `--ink` or `--tint` themselves. Tailwind's own colours, text sizes, radii and shadows are switched off, so `bg-blue-600` or `text-sm` does nothing. If a job has no token, add one named for the job, not for how it looks.
 
@@ -70,7 +70,7 @@ The three are Ink's dark ones: ground `#0c0c0c`, ink `#f3f3f1`, tint `#5a97ff`. 
 
 The timeline has no colour code. Every clip is `bg-clip`, or `bg-clip-playing` while it plays, and only the voice takes the tint (`wave`, `wave-playing`). See [The timeline](#the-timeline). The `--l-*` colours in `theme.css` are for pictures of the raw session, the strip and the cut, and never for clips.
 
-Measured contrast in the product pictures, the lowest of the eight themes (WCAG asks for 4.5:1 for text):
+Measured contrast in the product pictures, the lowest of light and dark (WCAG asks for 4.5:1 for text):
 
 | Pair | Ratio |
 | --- | --- |
@@ -85,20 +85,17 @@ Measured contrast in the product pictures, the lowest of the eight themes (WCAG 
 
 ### Site colour
 
-Defined in `public/assets/product/theme.css`: first the three colours of each palette, for light and for dark, then one shared block that mixes everything else. The theme button sets `data-mode` and `data-palette` on `<html>` (`app/landing/theme.ts`) and saves the choice. A new visitor gets Ink in dark mode (`DEFAULT_THEME`).
+There is one theme, Sky, in dark and light. It is defined in `public/assets/product/theme.css`: first the three colours, then one shared block that mixes everything else. Dark is the default (`DEFAULT_THEME` in `app/landing/theme.ts`), whatever the system says. The theme button in the header switches between the two, sets `data-mode` on `<html>` and saves the choice.
 
-| Palette | Ground, light / dark | Ink, light / dark | Tint, light / dark |
+| | Ground | Ink | Tint |
 | --- | --- | --- | --- |
-| Ink | `#ffffff` / `#0c0c0c` | `#111111` / `#f3f3f1` | `#0b57d0` / `#5a97ff` |
-| Sky | `#ffffff` / `#0b0c0e` | `#111111` / `#f1f2f4` | `#0b57d0` / `#5a97ff` |
-| Lagoon | `#ffffff` / `#090d0e` | `#0e1718` / `#eef4f4` | `#0a6b78` / `#4cc4d2` |
-| Honey | `#fffdf8` / `#0e0c09` | `#1b160e` / `#f6f2ea` | `#f6b333` / `#f6b333` |
+| Dark | `#0b0c0e` | `#f1f2f4` | `#5a97ff` |
+| Light | `#ffffff` | `#111111` | `#0b57d0` |
 
-Ink and Sky share a blue. In Ink the button and links are ink and the washes are fainter. In Sky they are blue.
-
-- A new palette is three colours for light and three for dark, how strong its wash is, and which of them the button takes. Nothing else.
+- The theme button is a switch, not a menu. It shows what a press gives: the sun in the dark, the moon in the light. Its name says the same: "Switch to light mode".
+- No second palette. Light and dark are the only choice.
 - Never write `@media (prefers-color-scheme)` for a colour. It ignores the theme button. Use a token, or `light-dark()`.
-- Links and focus rings use `--p-accent`, never `--p-action`: Honey's button colour is too pale for them on paper.
+- Links and focus rings use `--p-accent`, the button `--p-action`. Both are the tint today, but they are two jobs.
 - Product pictures are dark in both modes and use `--d-*`. Parts of one that lie on the page itself, such as the cut strip, use the page's three (see the lanes in `theme.css`).
 - Canvas effects cannot read tokens. Give them `useTheme()`, or set a token as the canvas's CSS `color` and read that, as `hero-pixels.tsx` does. The voice glow keeps a copy of the tints in `voice-tile.tsx`, so change both.
 
@@ -107,14 +104,14 @@ Ink and Sky share a blue. In Ink the button and links are ink and the washes are
 | `--p-bg`, `--p-surface` | Page, and the panels on it |
 | `--p-ink`, `--p-muted` | Text, supporting text |
 | `--p-action`, `--p-action-ink` | Main button, and the words on it |
-| `--p-tint` | The palette's one hue |
+| `--p-tint` | The one hue |
 | `--p-inv-bg` | The one contrasting section |
 | `--ground-bg`, `--ground-muted`, `--ground-accent` | The soft ground behind product pictures, muted text on it, and the pixels |
 | `--wash-from`, `--wash-cool` | The hero above the first ridge, and under both ridges |
 
-Lowest contrast measured across all eight themes: muted text 6.1:1 on the page, 5.5:1 on a surface and 5.0:1 on a wash. `--ground-muted` is 7.1:1 on its ground. Button words are 6.3:1.
+Lowest contrast measured in light and dark: muted text 6.1:1 on the page, 5.5:1 on a surface and 5.0:1 on a wash. `--ground-muted` is 7.1:1 on its ground. Button words are 6.3:1.
 
-**The gradient.** Only the hero and the footer have one, so the page ends where it began. Two ridges, from a hand sketch, split it into bands of one hue: plain page colour, then the wash, fading out, then the wash again. A ridge is a long rolling wave with no short bumps or flat ends. The shapes are in `app/landing/hero-ridges.tsx`. The ridges have no outline, because a line behind text reads as an underline. They lean towards the mouse and settle back. They never move on their own, on touch or under reduced motion. If you change a wash colour, keep `--p-muted` at 4.5:1 or more on it. The footer takes the same wash, plain behind its words and tinted at the foot.
+**The gradient.** Only the hero and the footer have one, so the page ends where it began. Two ridges, from a hand sketch, split it into bands of one hue: plain page colour, then the wash, fading out, then the wash again. A ridge is a long rolling wave with no short bumps or flat ends. The shapes are in `app/landing/hero-ridges.tsx`. The ridges have no outline, because a line behind text reads as an underline. They lean towards the mouse and settle back. On touch they follow the finger, and lean once by themselves as the hero opens. They never move under reduced motion. If you change a wash colour, keep `--p-muted` at 4.5:1 or more on it. The footer takes the same wash, plain behind its words and tinted at the foot.
 
 **The pixels.** One even grid: 6px squares with a 2px gap, all the same size (`app/landing/pixels.ts` and `pixels.css`, shared by every field). Strength is shown by opacity only, with a fine irregular grain, so a field fades out and never ends on a line. Never an ordered dither: it repeats and clots into checkerboards. Squares never touch. In the hero, both ridges break up along their crests, and more rise from the foot of the hero (`app/landing/hero-pixels.tsx`). One colour, `--ground-accent`. They go round every line of words, coming back gently over 64px, and never sit behind text. A slow light travels along them, the hero's pause button stops it, and they light up under the mouse. Under reduced motion they stand still. Only the hero, the footer and the waitlist's answer have them.
 
@@ -169,17 +166,17 @@ Look here before building an effect or a component from nothing:
 
 | Package | Use it for |
 | --- | --- |
-| `border-beam` (installed) | Light that travels round a card, button or input. On buttons use `ButtonBeam` (`app/landing/button-beam.tsx`). Its colour looks are all switched off: it draws one line in the palette's own colour. On a filled button use `<ButtonBeam outside />`. It ignores reduced motion, so `buttons.css` hides it there |
+| `border-beam` (installed) | Light that travels round a card, button or input. On buttons use `ButtonBeam` (`app/landing/button-beam.tsx`). Its colour looks are all switched off: it draws one line in the tint. On a filled button use `<ButtonBeam outside />`. It ignores reduced motion, so `buttons.css` hides it there |
 | `thinking-orbs` (installed) | An agent that is working |
 | `bot-avatars` | A face for an agent |
-| `liquid-gooey` | Shapes that merge and split |
+| `liquid-gooey` (installed) | Pieces that run together into one thing, or part again: the kept moments in "Cuts out the waiting". It moves them; a solid shape takes over once they settle, because the joined edge is never quite straight |
 | `voice-glow` (installed) | Voice input and voiceover. Goes behind a microphone and a wave, never on its own |
 | `metal-fx` | Metal on buttons, icons, text |
 | `img-fx` | A loader that turns into the image (needs `three`) |
 
   It has no card package. Its cards are page styles in `sites/home` (`how-to-use.html`, `public/assets/site.css`, also MIT): copy the design into our tokens, as `steps.css` does.
 
-  Install one with `npm install <package>`. They are MIT. The models and their kits (Magnetic UI, Voice position, Mood recognition) are not: they need a paid plan in a commercial product. Give an effect our tokens, use one per tile and two per section at most, and check it under reduced motion. Inside a stage, pass `theme={useTheme().shown}`, because `auto` reads the stage's theme and not the page's. Give `voice-glow` our own colours: its stock ones have a lilac rim.
+  Install one with `npm install <package>`. They are MIT. The models and their kits (Magnetic UI, Voice position, Mood recognition) are not: they need a paid plan in a commercial product. Give an effect our tokens, use one per tile and two per section at most (the cutting tile has two, the orb and the liquid, because one says what the agent is doing and the other shows it), and check it under reduced motion. Inside a stage, pass `theme={useTheme()}`, because `auto` reads the stage's theme and not the page's. Give `voice-glow` our own colours: its stock ones have a lilac rim.
 - **[Pikaicons](https://pikaicons.com/free-icons)**: every icon on the page. `<PikaIcon icon={SunIcon} size={20} />` from `@pikaicons/react`, icons from `@pikaicons/core-free` (MIT, 221 free). Outline by default, `Solid` for play, pause and locks inside product pictures. Never mix in a second set or draw one by hand. Real product logos are the exception.
 - **stageshow**, in `app/stageshow/`: product demos, windows and phones.
 
@@ -206,8 +203,10 @@ Site, at 1440x900, 1024x768, 820x1180 and 390x844:
 - The first screen shows what it is, who it is for, the product itself, one hard fact and the main button, with no scrolling.
 - The heading names the product type and the audience in eight words or fewer: "Video editor for AI coding sessions".
 - The lead is one sentence. It says what goes in and what comes out.
-- The hero fills the first screen exactly from 1024 wide. Below that it stacks and may run longer. No heading from the next section shows.
-- The words are centred in their own column, never left at the top with empty space under them. The product takes about two thirds of the width and runs off the foot of the screen. Nothing readable is cut.
+- The hero is exactly one screen, on every device. From 1024 wide the words sit beside the product; below that they stack. No heading from the next section shows. Only very small phones (320 wide), a phone on its side, and large text may run longer.
+- Under 768 wide the words take what they need and the product gets all the height that is left. Its window is drawn whole, with the photo all round it: the fold never cuts it. With less room it drops, in order: the voice lane, ruler, file name and caption; then the unchanged code; then its title bar. The video, the request and the clips always stay, and code is shown in whole lines only.
+- Measure a phone with its browser bars showing (`svh`): 390x664 and 412x785, not only 844 and 922.
+- The words are centred in their own column, never left at the top with empty space under them. From 768 wide the product runs off the foot of the screen, below its timeline. From 1024 it takes about two thirds of the width. Nothing readable is cut.
 - The product's desktop starts 32px under the header from 1024 wide (up to 1040px tall). When the window cannot get wider, the photo shows more sky and water above it. The upper ridge and its pixels reach up to the header, so the top of the hero is never a plain band.
 - No carousel, autoplaying sound, pop-up or cookie wall over the hero.
 - The heading and button are readable before any script or picture has loaded.
@@ -217,7 +216,7 @@ Editor, at 1440x900: the video, playback controls, all three lanes and the Expor
 ## CTA
 
 - One main action per view. Site: **Join the waitlist**. Editor: **Export**.
-- Only the main action is filled. On the site it is the palette's tint, or ink in Ink. In the editor it is light with dark text.
+- Only the main action is filled. On the site it is the tint. In the editor it is light with dark text.
 - The header may repeat the hero's main action with the same words and the same destination. Never two different filled buttons on one screen.
 - One secondary action at most beside it, unfilled, for people who are not ready: "Try the editor".
 - A label is a verb and an object, in sentence case, the same everywhere: "Join the waitlist", never also "Sign up" or "Get early access".
@@ -231,9 +230,9 @@ Editor, at 1440x900: the video, playback controls, all three lanes and the Expor
 - Never disable the main button to signal a missing field. Let people press it, then show what to fix beside the field.
 - Every button has hover, pressed, focus, loading and disabled states.
 - **Site buttons** have 14px corners and are raised off the page. All of it is in `public/assets/product/buttons.css`, so a new `.btn` gets it for free.
-  - Filled: flat token colour, a light top edge, a shaded foot, and a glow in its own colour. On hover it rises, the glow gathers under the pointer, and a faint beam lights a 1px line 3px outside its edge. The line is one colour from the palette at 55% strength. It must stay quieter than the words: if you notice it before the label, turn it down.
+  - Filled: flat token colour, a light top edge, a shaded foot, and a glow in its own colour. On hover it rises, the glow gathers under the pointer, and a faint beam lights a 1px line 3px outside its edge. The line is the tint at 55% strength. It must stay quieter than the words: if you notice it before the label, turn it down.
   - Unfilled, theme and menu buttons: a raised face with a soft shadow. On hover a light follows the pointer across the face, and a beam lights the edge of "Try the editor".
-  - The beam follows the pointer. It starts on the side the pointer came from, and drifts on slowly (8 s a round) when the pointer rests. A finger gets it while pressing. At rest no button has one, and keyboard focus on a filled button shows only the focus ring.
+  - The beam follows the pointer. It starts on the side the pointer came from, and drifts on slowly (8 s a round) when the pointer rests. With a mouse no button has one at rest. Where nothing can hover it drifts the whole time, and keyboard focus on a filled button shows only the focus ring.
   - Pressed: it sinks 1px, shrinks to 0.97, and its shadow goes inside.
   - The beam also means "working": it runs round "Make video" while the video is being cut.
   - Pause buttons stay flat: they are quiet controls, with a round grey ground on hover.
@@ -244,18 +243,48 @@ Editor, at 1440x900: the video, playback controls, all three lanes and the Expor
 
 - Check 320, 390, 768, 820, 1024, 1280 and 1440. Nothing scrolls sideways or overlaps at any of them, or at 200% zoom.
 - Change the layout where it stops fitting, not at a device's name. Inside components, use container queries.
-- **Site on a phone:** one column, words before picture, full-width buttons inside the margins, full-screen menu.
+- **Site on a phone:** one column, words before picture, full-width buttons inside the margins, full-screen menu. The hero's two actions share a row, to leave the height to the product.
 - Product pictures get simpler on a phone: fewer lines and lanes at a readable size, never a shrunken desktop screenshot.
 - **Editor, as space shrinks:** under 1280 the library folds to a button. Under 1024 the agent does too. Under 640 the timeline keeps the video and voice lanes, without names or captions. The video and play button are never hidden.
+- On a phone a section is as tall as what it holds, never stretched to fill the screen. A link to it stops the heading 24px below the bars.
+- The waitlist form comes before the questions in the page, so a phone shows it right under its heading. From 1024px the questions sit beside it.
+- A product picture on a phone gets its height from its width, and its text is sized from the picture (`cqw`).
 - Touch targets are 44px with at least 8px between them. Nothing depends on hover.
+- **Sizes are in `rem`** (1rem is 16px at the default setting), so the page follows the reader's own text size. `@media` widths are in `em`, `@container` widths in `rem`. This file gives sizes in px because they are easier to read: divide by 16.
+  - Only these stay in px: lines of 1 or 2px, focus rings, shadows, and the drawing inside the hero's stage, which is drawn at a fixed size and scaled like an image.
+  - On a phone, text inside a product picture is `min(rem, cqi)`: it follows the reader, and stops where the picture is too narrow for it.
+  - Check a change with the browser's text size at 20 and 24px as well as 16, at 320 and 412 wide.
+- Under 20em wide the header keeps only the name and the menu button.
+- **On touch, hover effects that move run by themselves, all the time.** The beam and the light on buttons, the hero's ridges and pixels, and the footer's letters. Use `byItself` or `wander` in `touch.ts`: they run only where nothing can hover, only on screen, and never under reduced motion or while the page is paused.
+  - The hero's pause button stops all of it on the whole page, through `data-paused` on `<html>`. A new effect must obey it.
+  - Anything that stays on screen for the whole visit, like the header's button, has a cost on every page. Measure it (4× slowed CPU, phone size): the header button's light and beam keep it about 18% busy, against 3% without them. Open: get that down.
+  - Effects that only say "you are on this" (a link's colour and underline, the grey ground of a quiet button) stay for the press. Always on, they would make everything look selected.
+- **A press has its own look too.** `button-light.ts` puts `data-lit` on whatever a finger presses and takes it off 450ms after, so give a `[data-lit]` rule to anything with a `:hover` rule. Text fields are the exception: focus does that job.
+  - Effects that follow the mouse follow the finger too, scrolling included (`followFinger` in `touch.ts`), and more gently: the ridges lean 0.24 and not 0.36.
+- **Dragging.** While the finger is down, the thing stays exactly under it, with no easing. A finger that starts on it but goes up or down scrolls the page and changes nothing. A second finger is ignored.
+  - A strip keeps the speed it is let go at, fades out, and stops at any touch, wheel or key. It gives a little past its ends and springs back with no bounce. Under reduced motion it just stops.
+  - A playhead has no momentum: it stops where it is put.
+  - Never let a native range thumb do the pointer's work. It stops short of both ends, so the playhead drifts up to 8px from the finger. Keep the range for the keyboard and screen readers.
+  - Where nothing can hover, the hero sweeps once as it opens, and a button's beam goes round once when it first comes into view. Once only, under 5 seconds, so neither needs a pause button. Not in the header.
+- A refresh always opens on the hero. A link to a section still goes to that section.
+- Every `:hover` style goes inside `@media (hover: hover)`, or it sticks after a tap. Anything that can be tapped has an `:active` style, because the browser's own tap flash is off. Never turn off zoom.
+- Decoration that needs a package (`border-beam`, `voice-glow`) loads after the page works: wrap it in `Later` (`app/landing/later.tsx`) and import it with `lazy`. For the beam, import `BorderBeam` from `app/landing/border-beam.tsx`.
 - Dragging always has another way: arrow keys on the playhead, and buttons or fields for trimming.
 - Full-height areas use `100dvh` or `svh`, never `100vh`. On the site a section is at least one screen (`min-height: 100svh`) and never locked to it, so a short window makes it longer instead of running it over the next one. Check 1440x700 as well as 1440x900. Boxes with text use a minimum height, never a fixed one.
+
+## Alignment
+
+- Every section opens the same way: the heading on the left edge, its line of text under it, then `--head-gap` (48px, 32 on a phone). Never put the text in a second column beside the heading.
+- A grey second sentence in a heading starts its own line (`section-head__more`).
+- Two columns start at the same height and end at the same height. The second one starts on column 7 of 12, in the waitlist and in the footer, small print included.
+- The editor window has one inset, 12px: the title, the list, the chat and the lane names all start on it.
+- Size things from their column (`cqi`), not the window (`100vw`), which counts a scrollbar the column does not have.
 
 ## Whitespace
 
 - Space groups things first. Use a background second and a line last.
 - The gap between groups is at least twice the gap inside a group.
-- **Site:** 120px above and 72px below each section on desktop, 96 and 48 on a phone. 48px from heading to content (32 on a phone). Side margins are 80, 48 and 24. One idea per screen.
+- **Site:** 120px above and 72px below each section on desktop, 72 and 40 on a phone. 48px from heading to content (32 on a phone). Side margins are 80, 48 and 24. One idea per screen.
 - **Editor:** dense on purpose. 4 or 8 inside a control, 12 around a panel's content, 16 or 24 between groups.
 - The video keeps at least 16px of empty space on every side, in every layout.
 - If a screen feels crowded, remove something before making it smaller.
@@ -302,6 +331,20 @@ The features section is the model: `app/landing/features.tsx`, with one file per
 - A clip's name is the file or view on the screen at that time. Check it by dragging through the whole video.
 - On a phone it is frames and voice only. Text that would be cut to three letters is left out.
 
+## The page timeline
+
+`app/landing/page-timeline.tsx`, fixed under the header. It is the page's scrollbar, drawn as the product: each section is a clip, and scrolling plays them.
+
+- The clips run left as the page goes down and right as it goes up. The playhead crosses the screen from edge to edge at the same time, so the bar is full at both ends of the page.
+- A clip is as wide as its section is tall. The sound in it is the page's own words: louder where there is more to read. What has been seen is in the tint.
+- It follows the scroll exactly, with no easing. Only its entrance and the light on the playing clip have a duration.
+- Press a clip to go there. Drag the clips and they stay under the finger. Drag the playhead and it does.
+- It comes in after 40px of scrolling, so the first screen stays the hero's. Header and timeline read as one bar: the line under the header moves to the foot of the timeline.
+- It is for the pointer only, like a scrollbar: hidden from the keyboard and screen readers, which have the page and the header's links. Never put anything in it that cannot be reached another way.
+- Under reduced motion the whole page fits in the bar and only the playhead moves.
+- Both bars together are `--nav` + `--strip` (60 + 34, on a phone 56 + 30). Anything fixed, linked to or sized against the header uses both.
+- A new section needs a line in `SECTIONS`.
+
 ## The session picture
 
 `app/landing/statement.tsx`, under "Turn AI coding sessions into videos, fast". It answers one question: how does a session become a video, and how much work is it?
@@ -311,11 +354,14 @@ The features section is the model: `app/landing/features.tsx`, with one file per
 - Say "fast" and show it, but give no time for a real cut until we have measured one.
 - "Make video" is a real button. It starts the story again and is not the filled button, which stays "Join the waitlist".
 - The strip is the whole session and is drawn to scale: 1:32 of 2 h 14 min is 1.1% of it, so the kept moments are thin lines. Never widen them to look better. The beams do that job.
-- Each kept moment opens through a beam into the frame it becomes. The frames use the same five scenes and times as the editor demo (0:00, 0:12, 0:36, 0:52, 1:10). Change one and change the other.
+- Each kept moment opens through a beam into the frame it becomes. A beam is a fan of 1px strands over a faint light, brightest at the moment, never a solid shape. Until its moment is found it is fully clear, not only moved away, because a thin slice can show between pixels.
+- The strip is nearly flat while the agent waits and tall round a kept moment. The unread half has no gaps, so it gives nothing away. Once read, the bars step aside for the moment's line. The frames use the same five scenes and times as the editor demo (0:00, 0:12, 0:36, 0:52, 1:10). Change one and change the other.
 - It runs across from 1100px of room, and down the page below that.
-- The heading is two balanced lines on a desktop, three on a phone. It enters once, word by word, on its own clock. Never tie text to the scrollbar: it jumps with every step of a mouse wheel.
+- The heading is one line, exactly as wide as the picture under it, down to 600px of room. Below that it is two or three balanced lines. Its size is the column width over the measured width of the words (`statement.css`), so new words need a new number. It enters once, word by word, on its own clock. Never tie text to the scrollbar: it jumps with every step of a mouse wheel.
 - The story runs on one clock (`createStory` in `app/landing/story.ts`) and moves only `transform` and `opacity`. React knows which part of the story is showing, never the frame.
 - While cutting, the playhead never runs ahead of what it finds. It hurries through the waiting and nearly stops on each kept moment until that beam has landed and its frame is open (within 2% of the strip). Its pace and the beams' start times come from one table (`READ` and `FOUND`), so change them there and never one alone.
+- The scene that plays has light going round it (`frame-beam.tsx`, `border-beam`). There is one light for the whole film: each extra one adds a stylesheet, and the page restyles and stutters.
+- The frames take their dark colours from the `dkv` class. So does the picture in the Features menu. Without it the tints, the code highlights and the playhead all vanish with no error.
 - One playhead at a time: it reads the strip while cutting, then crosses the frames while playing. No second marker following it.
 - At the end everything fades out together, then the story starts again.
 
@@ -340,6 +386,8 @@ The features section is the model: `app/landing/features.tsx`, with one file per
 - Hidden keys and tokens stay hidden until someone chooses to show each one. Say how many were found before export.
 - Every screen has designed empty, loading, error and narrow states. An error says what happened and what to do next.
 - Everything works from the keyboard. Space plays and pauses, arrows move the playhead, and focus is always visible.
+- The open menu covers the page, so `main` and `footer` are `inert` while it is open and Tab goes round the menu. Escape closes it and returns to the menu button.
+- Pictures of the product are `inert`, not only `aria-hidden`. An effect inside one can hold something the keyboard stops at.
 - No fake urgency, no invented numbers, customers or reviews, and no feature shown as ready before it is.
 
 ## Brand consistency
@@ -360,7 +408,7 @@ The features section is the model: `app/landing/features.tsx`, with one file per
 
 - The editor on the site and the real editor look the same. If one changes, change the other: the colours are in both `app/app.css` and `public/assets/product/theme.css`.
 - Icons come from one set, use `currentColor`, and match the text beside them: 1.5px lines next to regular text.
-- The agents are named in this order everywhere: Claude Code, Cursor, Codex, Devin, Kiro. Use their official one-colour logos from `app/landing/agent-logos.tsx`, in the colour of the text beside them, or just their names. No brand colours: they clash with the palettes. Never a drawn look-alike, and never a hint that they endorse us.
+- The agents are named in this order everywhere: Claude Code, Cursor, Codex, Devin, Kiro. Use their official one-colour logos from `app/landing/agent-logos.tsx`, in the colour of the text beside them, or just their names. No brand colours: they clash with the one tint. Never a drawn look-alike, and never a hint that they endorse us.
 - No purple, no glass effects, no gradients on text (the name in the footer, which fades into the ground, is the one exception). Buttons get depth from light and shadow, never a two-colour fill. The wash behind the hero and the footer is the only gradient ground we add.
 
 ## Information architecture
@@ -406,6 +454,18 @@ Editor
 
 ## Decisions
 
+- **2026-12-15** Hover effects run by themselves on touch screens. Shown once, or only under a finger, most people on a phone never saw them.
+- **2026-12-15** The phone hero became one screen. It was about 1,140px tall, so the fold cut the editor through its video and hid the timeline.
+- **2026-12-15** Dragging and the menu were reworked for phones. Scrolling past the editor used to move the video, and Tab went from the open menu into the page behind it.
+- **2026-12-15** Phones and tablets got the hover effects, quieter. Before, the ridges, the pixels, the beam and the lights were only there for a mouse.
+- **2026-12-15** A refresh opens on the hero. The browser used to go back down to the section still named in the address.
+- **2026-12-15** Sizes moved from px to rem and em. In px the page ignored a reader who had set larger text.
+- **2026-12-14** Reworked the page for phones. The waitlist form was a full screen below its own heading, sections were stretched to fill the screen with empty space, and taps flashed blue and left buttons looking hovered.
+- **2026-12-14** The page got its own timeline as a scroller. The header went from 72 to 60px to make room for it. It shows what the product is on every screen, and it is the only thing on the page tied to the scroll.
+- **2026-12-14** One theme: Sky, dark by default. Ink, Lagoon and Honey are gone, and so is "System". The theme panel became a single dark and light switch. Older lines here that name other palettes are history.
+- **2026-12-14** The strip in "Cuts out the waiting" uses the session strip's language: thin bars for waiting, solid pieces for what is kept. The pieces now flow into one playable video and the waits shrink to dots. Before, they were loose blocks that never became anything.
+- **2026-12-14** The beams became fans of fine strands. As solid bells they were the heaviest thing on the page and hid the idea that a short moment opens into a scene.
+- **2026-12-14** Lined the page up: one way to open a section, columns that end together, one inset in the editor. The statement heading had been 3% too wide for its line, so it always broke in two above a picture that ran edge to edge.
 - **2026-12-14** The step pictures play once, in order. As stills they showed a request and a saved file but not that one leads to the other.
 - **2026-12-14** The three steps use the Libraries.dev step card. Before, each was text, then a bordered panel, then a bordered window: three boxes to say one thing.
 - **2026-12-14** Rebuilt the timeline in the hero and the editor demo as three lanes. Six equal lanes were mostly empty and read as a project chart, and the clips came in six colours with a coloured edge each. One of them named a file the video was not showing.

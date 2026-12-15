@@ -1,10 +1,10 @@
 import { MicOnIcon } from "@pikaicons/core-free";
 import { PikaIcon } from "@pikaicons/react";
-import { useCallback, useRef, useState } from "react";
-import { VoiceBeam } from "voice-glow";
+import { lazy, useCallback, useRef, useState } from "react";
 
 import type { Act } from "../../stageshow/act";
 import { Stream } from "../../stageshow/motion";
+import { Later } from "../later";
 import { PAGE_LOOK } from "../look";
 import { useTheme } from "../theme";
 import { PauseButton, Picture, Tile } from "./tile";
@@ -14,15 +14,10 @@ const LINE = "If a webhook fails, we wait, then try again. After five tries, we 
 const WORDS = LINE.split(" ");
 
 /**
- * The palette's tint and a step of it toward the ground: [tint, step] for light mode, then for dark.
- * The glow is drawn on a canvas and cannot read theme.css, so a tint changed there changes here too.
+ * The tint and a step of it toward the ground, for each mode. The glow is drawn on a canvas and cannot
+ * read theme.css, so a tint changed there changes here too.
  */
-const GLOW = {
-  ink: { light: ["#0b57d0", "#a0bef1"], dark: ["#5a97ff", "#2e456e"] },
-  sky: { light: ["#0b57d0", "#a0bef1"], dark: ["#5a97ff", "#2d456f"] },
-  lagoon: { light: ["#0a6b78", "#a5c2c7"], dark: ["#4cc4d2", "#28575d"] },
-  honey: { light: ["#f6b333", "#fde0b4"], dark: ["#f6b333", "#6b5021"] },
-};
+const GLOW = { light: ["#0b57d0", "#a0bef1"], dark: ["#5a97ff", "#2d456f"] };
 
 type S = { words: number; mic: "off" | "pressed" | "on" };
 
@@ -47,9 +42,11 @@ const play = async (a: Act<S>) => {
   await a.wait(500);
 };
 
+const VoiceBeam = lazy(async () => ({ default: (await import("voice-glow")).VoiceBeam }));
+
 export function VoiceTile() {
-  const { palette, shown } = useTheme();
-  const [strong, soft] = GLOW[palette][shown];
+  const theme = useTheme();
+  const [strong, soft] = GLOW[theme];
   const [paused, setPaused] = useState(false);
   const voice = useRef(0);
   const level = useCallback(() => voice.current, []);
@@ -71,28 +68,30 @@ export function VoiceTile() {
         {({ words, mic }) => (
           <div className="bt-voice" data-mic={mic}>
             {/* Behind the words and the microphone. Silent, it draws nothing */}
-            <VoiceBeam
-              level={level}
-              theme={shown}
-              paused={paused}
-              colors={[strong, soft, strong, soft, strong, soft, strong]}
-              bandColors={{
-                core: shown === "dark" ? "#ffffff" : strong,
-                above: soft,
-                mid: strong,
-                below: soft,
-              }}
-              staticColors
-              scale={1.4}
-              // Quick up and slower down, so it rises on each word and does not flicker between them
-              attack={0.14}
-              release={0.5}
-              idle={0}
-              bandAberration={0}
-              className="bt-glow"
-            >
-              <div className="bt-glow__card" />
-            </VoiceBeam>
+            <Later>
+              <VoiceBeam
+                level={level}
+                theme={theme}
+                paused={paused}
+                colors={[strong, soft, strong, soft, strong, soft, strong]}
+                bandColors={{
+                  core: theme === "dark" ? "#ffffff" : strong,
+                  above: soft,
+                  mid: strong,
+                  below: soft,
+                }}
+                staticColors
+                scale={1.4}
+                // Quick up and slower down, so it rises on each word and does not flicker between them
+                attack={0.14}
+                release={0.5}
+                idle={0}
+                bandAberration={0}
+                className="bt-glow"
+              >
+                <div className="bt-glow__card" />
+              </VoiceBeam>
+            </Later>
             <Stream text={LINE} count={words} />
             <div className="bt-voice__foot">
               <VoiceWave sound={mic !== "on" ? "none" : words ? "voice" : "room"} level={voice} />

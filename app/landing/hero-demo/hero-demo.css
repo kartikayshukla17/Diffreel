@@ -2,25 +2,27 @@
    Colours are the editor's tokens, from product.css. */
 
 /* The Mac desktop: a wallpaper and a menu bar, with the window in front. The hero cuts its foot */
-.hd { --side: 28px; --menu: 30px; --drop: 48px; position: relative; overflow: hidden; border-radius: 16px 16px 0 0; padding: calc(var(--menu) + var(--drop)) var(--side) 0; background: var(--d-screen); --shot-shadow: 0 0 0 1px rgb(0 0 0 / .5), 0 28px 56px -16px rgb(0 0 0 / .6), 0 8px 20px -8px rgb(0 0 0 / .4); }
+.hd { --side: 1.75rem; --menu: 1.875rem; --drop: 3rem; position: relative; overflow: hidden; border-radius: 1rem 1rem 0 0; padding: calc(var(--menu) + var(--drop)) var(--side) 0; background: var(--d-screen); --shot-shadow: 0 0 0 1px rgb(0 0 0 / .5), 0 28px 56px -16px rgb(0 0 0 / .6), 0 8px 20px -8px rgb(0 0 0 / .4); }
 .hd-wall { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
-/* The photo keeps its light and loses its own colours: the second layer gives it the palette's tint */
+/* The photo keeps its light and loses its own colours: the second layer gives it the page's tint */
 .hd { isolation: isolate; }
 .hd-wall { z-index: -2; filter: grayscale(1) brightness(var(--photo, 1)); }
 .hd::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--d-tint); mix-blend-mode: color; opacity: .34; }
 html[data-mode="dark"] .hd { --photo: .82; }
-@media (prefers-color-scheme: dark) { html[data-mode="system"] .hd { --photo: .82; } }
 .hd-shot { position: relative; }
-.hd-menu { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: var(--menu); padding-inline: 16px; background: color-mix(in srgb, var(--d-screen) 62%, transparent); color: var(--d-ink); font: 400 13px/18px var(--font-text); white-space: nowrap; }
-.hd-menu__items { display: flex; gap: 18px; }
+.hd-menu { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: var(--menu); padding-inline: 1rem; background: color-mix(in srgb, var(--d-screen) 62%, transparent); color: var(--d-ink); font: 400 0.8125rem/1.125rem var(--font-text); white-space: nowrap; }
+.hd-menu__items { display: flex; gap: 1.125rem; }
 .hd-menu b { font-weight: 500; }
 .hd { container-type: inline-size; }
-@container (max-width: 480px) {
-  .hd-menu__items { gap: 14px; }
+@container (max-width: 30rem) {
+  .hd-menu__items { gap: 0.875rem; }
   .hd-menu__items > :nth-child(n + 4) { display: none; }
 }
 
 .hd .ss-stage, .hd .ss-fit { overflow: visible; }
+
+/* From here to the pause button is the drawing itself. The stage draws it at a fixed size and scales it
+   to fit, like an image, so it is the one place that counts in px. Everything else is in rem. */
 
 /* Off the bottom of the hero: the window is taller than the stage, and the section cuts it */
 .hd-win { position: absolute; inset: 0 0 auto; height: 760px; }
@@ -84,17 +86,55 @@ html[data-mode="dark"] .hd { --photo: .82; }
 .hd .ss-stage[data-layout="compact"] .tl__lane--video { height: var(--film); }
 
 /* Pauses everything that moves by itself. It sits in the menu bar, with a 44px area to press */
-.hd-toggle { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: opacity .15s ease; }
-.hd-toggle::after { content: ""; position: absolute; inset: 0 -12px -14px; }
+.hd-toggle { position: relative; display: inline-flex; align-items: center; gap: 0.375rem; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: opacity .15s ease; }
+.hd-toggle::after { content: ""; position: absolute; inset: 0 -0.75rem -0.875rem; }
 @media (hover: hover) { .hd-toggle:hover { opacity: .8; } }
+.hd-toggle[data-lit] { opacity: .8; }
 .hd-toggle:active { opacity: .7; }
-.hd-toggle:focus-visible { outline: 2px solid var(--d-ink); outline-offset: -3px; border-radius: 6px; }
+.hd-toggle:focus-visible { outline: 2px solid var(--d-ink); outline-offset: -3px; border-radius: 0.375rem; }
 @media (prefers-reduced-motion: reduce) { .hd-toggle { display: none; } }
 
 /* A short window: less sky, so the menu bar stays clear of the header */
-@media (min-width: 1024px) and (max-height: 640px) { .hd { --drop: 24px; } }
+@media (min-width: 64em) and (max-height: 40em) { .hd { --drop: 1.5rem; } }
 
-/* A phone: the desktop runs to both edges of the screen, so the window keeps its size */
-@media (max-width: 639px) {
-  .hd { --side: 16px; --drop: 28px; margin-inline: calc(-1 * var(--gut)); border-radius: 0; }
+/* A phone, and an opened foldable: the desktop runs to both edges of the screen, and fills what the words leave of it. The window is
+   drawn whole, with the photo all round it, and gives up its least important parts when there is less room */
+@media (max-width: 47.9375em) {
+  .hd { --side: 1rem; --drop: 0.875rem; display: flex; flex-direction: column; margin-inline: calc(-1 * var(--gut)); padding-bottom: 1rem; border-radius: 0; }
+  .hd-shot { flex: 1 1 auto; width: 100%; max-width: 30rem; margin-inline: auto; min-height: 11.25rem; container: shot / size; }
+  .hd .ss-stage[data-layout="compact"] .hd-win { top: auto; bottom: 0; display: flex; flex-direction: column; height: 100%; max-height: 456px; }
+  .hd-win .ss-window__bar { flex: none; height: 38px; --ss-lights-y: 19px; }
+  .hd-win .ss-window__body { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .hd .ss-stage[data-layout="compact"] .hd-main { flex: 1; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; padding-bottom: 8px; }
+  .hd-player { min-height: 0; }
+  .hd-screen { margin: 8px 8px 0; height: calc(100% - 8px); aspect-ratio: auto; }
+  .hd .ss-stage[data-layout="compact"] .hd-ask { margin: 8px 8px 0; }
+  .hd-timeline { flex: none; padding-bottom: 10px; }
+  .hd-timeline .tl { padding: 0 8px; }
+  .hd .ss-stage[data-layout="compact"] .tl { --ruler: 22px; --film: 56px; --voice: 24px; }
+  .hd-timeline .tl__head { bottom: 0; }
+}
+@media (max-width: 47.9375em) and (max-height: 45em) { .hd { --drop: 0.5rem; padding-bottom: 0.625rem; } }
+/* Less room, in steps. The drawing scales with its width, so what counts is the shape: 358 wide and this
+   tall, in the stage's own px. First the frames alone tell the timeline */
+@container shot (min-aspect-ratio: 358 / 395) {
+  .hd .ss-stage[data-layout="compact"] .tl { --ruler: 8px; --film: 46px; }
+  .hd .ss-stage[data-layout="compact"] :is(.tl__lane--voice, .tl__ruler span) { display: none; }
+}
+/* Then the video is code only, in whole lines: its caption would lie over them */
+@container shot (min-aspect-ratio: 358 / 342) {
+  .hd .ss-stage[data-layout="compact"] :is(.hd-file, .hd-caption) { display: none; }
+  .hd .ss-stage[data-layout="compact"] .hd-scene { align-content: center; padding-block: 0; }
+}
+/* Then the changed lines and the tests */
+@container shot (min-aspect-ratio: 358 / 284) {
+  .hd .ss-stage[data-layout="compact"] :is(.hd-file + .hd-line, .hd-scene:first-child > .hd-line:nth-child(3)) { display: none; }
+}
+@container shot (min-aspect-ratio: 358 / 262) {
+  .hd .ss-stage[data-layout="compact"] :is(.hd-scene:first-child > .hd-line:nth-child(4), .hd-total) { display: none; }
+}
+/* Least: no title bar, since the menu bar over it already has the name */
+@container shot (min-aspect-ratio: 358 / 232) {
+  .hd-win .ss-window__bar { display: none; }
+  .hd .ss-stage[data-layout="compact"] .tl { --film: 38px; }
 }

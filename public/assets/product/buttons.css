@@ -1,8 +1,11 @@
 /* Every button on the page: rounder, raised off the ground, and lit by the pointer (app/landing/button-light.ts).
    The depth is light and shadow only, so a button keeps its one flat token colour under the words. */
-html[data-radius][data-buttons] { --r-btn: 14px; }
+html[data-radius][data-buttons] { --r-btn: 0.875rem; }
 html[data-mode="light"] { --light-face: 7%; }
-@media (prefers-color-scheme: light) { html[data-mode="system"] { --light-face: 7%; } }
+
+/* Registered, so the light can be moved by an animation */
+@property --light-x { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
+@property --light-y { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
 
 :root {
   /* the light on a top edge, and the shade on a bottom one */
@@ -35,6 +38,23 @@ html[data-buttons] :is(.btn.btn--secondary, .theme-btn.theme-btn, .nav__toggle.n
   html[data-buttons] .btn.btn--primary:hover { background: var(--action); box-shadow: var(--lit-fill), 0 2px 4px rgb(0 0 0 / .24), 0 12px 28px -8px color-mix(in oklab, var(--action) 75%, transparent); }
   html[data-buttons] :is(.btn.btn--secondary, .theme-btn.theme-btn, .nav__toggle.nav__toggle):hover { background-color: var(--raised); border-color: color-mix(in oklab, var(--p-ink) 18%, transparent); box-shadow: var(--lit), var(--lift); }
 }
+/* A finger gets the same light where it presses, and it lingers a moment (data-lit, button-light.ts) */
+:is(.btn, .theme-btn, .nav__toggle)[data-lit]::before { opacity: 1; transition-duration: .1s; }
+html[data-buttons] .btn.btn--primary[data-lit] { box-shadow: var(--lit-fill), 0 2px 4px rgb(0 0 0 / .24), 0 12px 28px -8px color-mix(in oklab, var(--action) 75%, transparent); }
+html[data-buttons] :is(.btn.btn--secondary, .theme-btn.theme-btn, .nav__toggle.nav__toggle)[data-lit] { border-color: color-mix(in oklab, var(--p-ink) 18%, transparent); }
+
+/* Where nothing can hover the light is always on and goes slowly from side to side. A press brings it to the
+   finger, and the hero's pause button stops it where it is (app/landing/touch.ts) */
+@media (hover: none) {
+  html[data-buttons] .btn.btn--primary { box-shadow: var(--lit-fill), 0 2px 4px rgb(0 0 0 / .24), 0 12px 28px -8px color-mix(in oklab, var(--action) 75%, transparent); }
+  :is(.btn, .theme-btn, .nav__toggle)::before { opacity: 1; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :is(.btn, .theme-btn, .nav__toggle):not([data-lit])::before { animation: light-drift 4s steps(12) infinite alternate; }
+  html[data-paused] :is(.btn, .theme-btn, .nav__toggle)::before { animation-play-state: paused; }
+}
+/* In steps of 2px, because it runs for the whole visit and a phone's battery pays for every frame */
+@keyframes light-drift { 0% { --light-x: 8%; } 25% { --light-x: 22%; } 50% { --light-x: 50%; } 75% { --light-x: 78%; } 100% { --light-x: 92%; } }
 
 /* Pressed: it goes down, and its shadow goes with it */
 html[data-buttons] :is(.btn.btn, .theme-btn.theme-btn, .nav__toggle.nav__toggle):active { transform: translateY(1px) scale(.97); transition-duration: .08s; }
@@ -42,14 +62,14 @@ html[data-buttons] .btn.btn--primary:active { box-shadow: inset 0 2px 4px rgb(0 
 html[data-buttons] :is(.btn.btn--secondary, .theme-btn.theme-btn, .nav__toggle.nav__toggle):active { box-shadow: inset 0 2px 4px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .5)); }
 
 /* The beam from Libraries.dev runs round the edge of a raised button, under the words */
-/* One line in the palette's own colour. The package adds glows in colours of its own, so those are off */
+/* One line in the page's tint. The package adds glows in colours of its own, so those are off */
 .btn__beam { --beam-line: color-mix(in oklab, var(--p-accent) 55%, light-dark(#000, #fff)); --beam-strength-line: .9; --beam-inner-opacity: 0; --beam-bloom-opacity: 0; position: absolute; z-index: -1; inset: -1px; pointer-events: none; }
 .btn__beam > [data-beam], .btn__beam i { display: block; width: 100%; height: 100%; border-radius: inherit; }
-/* A filled button wears it on a hairline 3px outside its edge, where every palette shows it. Only the line, no glow */
-.btn__beam[data-outside] { --beam-strength-line: .55; inset: -4px; }
+/* A filled button wears it on a hairline 3px outside its edge, where it shows in light and dark. Only the line, no glow */
+.btn__beam[data-outside] { --beam-strength-line: .55; inset: -0.25rem; }
 
 /* On a phone the second button in a row is a plain link, so it has no body to light */
-@media (max-width: 639px) {
+@media (max-width: 39.9375em) {
   html[data-buttons] .btn-row > .btn.btn--secondary { background: none; box-shadow: none; }
   .btn-row > .btn--secondary::before { content: none; }
   .btn-row > .btn--secondary .btn__beam { display: none; }

@@ -1,15 +1,16 @@
 import { useEffect, useRef } from "react";
 import { CELL, clamp, inkOf, shade } from "./pixels";
 import { useTheme } from "./theme";
+import { followFinger, wander } from "./touch";
 
 /*
   The floor of the page: the name, standing in the hero's pixels. The letters are plain solid type. The
   squares lie behind them and keep clear of every letter, the way they go round the words in the hero.
   They rise once, the first time they are seen, and a wave runs through the name with them.
 
-  The letters are half sunk in the ground. Near the pointer they rise out of it, each on its own spring. A
+  The letters are half sunk in the ground. Near the pointer or a finger they rise out of it, each on its own spring. A
   press pushes the nearest one down, and letting go, or a tap, sends a wave through the letters and the
-  squares. Nothing moves until someone does that, so it needs no pause button.
+  squares. On touch something like a pointer goes along the name by itself, until the page is paused.
 */
 
 const NEAR = 0; // squares kept empty next to a letter
@@ -32,12 +33,15 @@ const BAND = 56;
 const LIFE = 1100;
 const KICK = 1.35; // how hard it knocks a letter up as it passes, in type sizes a second
 
+/** Along the name and back, 15 s */
+const ALONG = (ms: number) => ({ x: 0.5 - 0.5 * Math.cos(ms / 2400), y: 0.8 });
+
 type Wave = { x: number; y: number; age: number; strength: number; hit: Set<number> };
 
 export function FooterFloor() {
   const root = useRef<HTMLDivElement>(null);
   const refresh = useRef<() => void>(() => {});
-  const { palette, shown } = useTheme();
+  const theme = useTheme();
 
   useEffect(() => {
     const floor = root.current;
@@ -312,6 +316,18 @@ export function FooterFloor() {
       { threshold: 0.35 },
     );
     seen.observe(word);
+    const unfollow = followFinger(floor, (finger) => {
+      const box = floor.getBoundingClientRect();
+      pointer =
+        finger && !reduced.matches ? { x: finger.x - box.left, y: finger.y - box.top } : null;
+      moved = performance.now();
+      wake();
+    });
+    const unwander = wander(floor, ALONG, (at) => {
+      pointer = at && { x: at.x * floor.clientWidth, y: at.y * floor.clientHeight };
+      moved = performance.now();
+      wake();
+    });
     floor.addEventListener("pointermove", onMove, { passive: true });
     floor.addEventListener("pointerleave", onLeave);
     floor.addEventListener("pointerdown", onDown);
@@ -323,6 +339,8 @@ export function FooterFloor() {
       sleep();
       resized.disconnect();
       seen.disconnect();
+      unfollow();
+      unwander();
       floor.removeEventListener("pointermove", onMove);
       floor.removeEventListener("pointerleave", onLeave);
       floor.removeEventListener("pointerdown", onDown);
@@ -334,7 +352,7 @@ export function FooterFloor() {
   }, []);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new theme means a new colour to read
-  useEffect(() => refresh.current(), [palette, shown]);
+  useEffect(() => refresh.current(), [theme]);
 
   return (
     <div ref={root} className="floor" aria-hidden="true">

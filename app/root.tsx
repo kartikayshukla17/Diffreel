@@ -33,8 +33,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       data-ground="sky"
       data-buttons="solid"
       data-motion=""
-      data-mode={DEFAULT_THEME.mode}
-      data-palette={DEFAULT_THEME.palette}
+      data-mode={DEFAULT_THEME}
       suppressHydrationWarning
     >
       <head>

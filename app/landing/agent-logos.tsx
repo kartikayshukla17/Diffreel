@@ -1,6 +1,6 @@
 /*
   The agents' own one-colour marks, from Lobe Icons 1.107.0 (MIT). They take the colour of the text
-  beside them, so they follow every palette. They are trademarks of their owners: never redraw them.
+  beside them, so they follow light and dark. They are trademarks of their owners: never redraw them.
 */
 
 const mark =

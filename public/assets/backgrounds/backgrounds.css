@@ -71,8 +71,8 @@
   /* a cover over the grain, so it thins out with --g-k (--g-kd on the dark grounds) */
   --g-cover: color-mix(in oklab, var(--bg) calc(100% - 100% * var(--g-k)), transparent);
   --g-cover-d: color-mix(in oklab, var(--bg) calc(100% - 100% * var(--g-kd)), transparent);
-  --g-fade: 120px;                       /* the soft grounds fade into the page over this much at top and bottom */
-  --g-edge: 160px;                       /* .bg-dusk: how long the tone change takes */
+  --g-fade: 7.5rem;                       /* the soft grounds fade into the page over this much at top and bottom */
+  --g-edge: 10rem;                       /* .bg-dusk: how long the tone change takes */
 
   /* grain: SVG fractal noise as a data URI, 240px tile, two octaves at 1.2 so it is fine, like film, never
      like sand. soft is mean grey (neutral under soft-light, for the mid-tone grounds), mul sits near white
@@ -176,17 +176,17 @@ html[data-tint="away"] { --g-hue-src: color-mix(in oklab, var(--p-bg) 58%, var(-
 /* a hero on a ground keeps its system top and its screen height and gets the ground's room under it */
 .section--hero:is(.bg-band, .bg-field, .bg-grain, .bg-horizon, .bg-deep, .bg-photo) { padding-bottom: calc(var(--section-band) * 1.25); }
 .section--hero:is(.bg-mist, .bg-halo, .bg-ruled, .bg-dots, .bg-arcs, .bg-liquid) { padding-bottom: calc(var(--section) * 1.5); }
-.section:is(.bg-band, .bg-field, .bg-grain, .bg-dusk, .bg-horizon, .bg-deep):not(.section--hero) { min-height: var(--g-screen, min(88svh, 860px)); display: grid; align-content: center; }
-.section:is(.bg-mist, .bg-halo, .bg-ruled, .bg-dots, .bg-liquid):not(.section--hero) { min-height: var(--g-screen, min(76svh, 760px)); display: grid; align-content: center; }
+.section:is(.bg-band, .bg-field, .bg-grain, .bg-dusk, .bg-horizon, .bg-deep):not(.section--hero) { min-height: var(--g-screen, min(88svh, 53.75rem)); display: grid; align-content: center; }
+.section:is(.bg-mist, .bg-halo, .bg-ruled, .bg-dots, .bg-liquid):not(.section--hero) { min-height: var(--g-screen, min(76svh, 47.5rem)); display: grid; align-content: center; }
 /* on a phone the stacked words already fill the screen: the sections keep their padding and no minimum height */
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .section:is(.bg-band, .bg-field, .bg-grain, .bg-dusk, .bg-horizon, .bg-deep, .bg-mist, .bg-halo, .bg-ruled, .bg-dots, .bg-liquid):not(.section--hero) { min-height: var(--g-screen, 0px); }
 }
 /* system.css forces the last section before the footer to one plain bottom padding (!important): a ground that closes the
    page keeps its own (the horizon's dome needs its 150px; a band stays even top and bottom) */
 main > section.section:is(.bg-band, .bg-field, .bg-grain, .bg-deep, .bg-photo):not(.section--hero):last-of-type { padding-bottom: calc(var(--section-band) * 1.25) !important; }
 main > section.section:is(.bg-mist, .bg-halo, .bg-ruled, .bg-dots, .bg-arcs, .bg-liquid):not(.section--hero):last-of-type { padding-bottom: calc(var(--section) * 1.5) !important; }
-main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--section-band) * 1.25 + 150px) !important; }
+main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--section-band) * 1.25 + 9.375rem) !important; }
 
 /* ---------------------------------------------------------------- 1 mist: a soft gradient field */
 .bg-mist::before {
@@ -267,7 +267,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
    stacks with bg-paper on one element. */
 .bg-topglow { overflow: visible; }
 .bg-topglow::before {
-  content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: min(100%, 720px); pointer-events: none;
+  content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: min(100%, 45rem); pointer-events: none;
   background:
     linear-gradient(90deg, transparent, color-mix(in oklab, var(--g-hue) calc(60% * var(--g-kp)), transparent) 50%, transparent) 50% var(--nav-h, 64px) / 62% 1px no-repeat,
     radial-gradient(62% 470px at 50% var(--nav-h, 64px), color-mix(in oklab, var(--g-hue) calc(27% * var(--g-kp)), transparent), transparent),
@@ -287,7 +287,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 .bg-ruled::after {
   content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; pointer-events: none; box-sizing: border-box;
   --rule: color-mix(in oklab, var(--ink) calc(8% * var(--g-kl)), transparent);
-  --cell: 72px;
+  --cell: 4.5rem;
   left: max(var(--pad), calc((100% - var(--container)) / 2)); right: max(var(--pad), calc((100% - var(--container)) / 2));
   border-right: 1px solid var(--rule);
   background:
@@ -297,7 +297,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
           mask-image: linear-gradient(to bottom, transparent, #000 var(--g-fade), #000 calc(100% - var(--g-fade)), transparent), radial-gradient(ellipse 120% 90% at 50% 40%, #000 30%, transparent 92%), radial-gradient(ellipse 46% 34% at 50% 38%, transparent 40%, #000 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
-@media (max-width: 767px) { .bg-ruled::after { --cell: 48px; } }
+@media (max-width: 47.9375em) { .bg-ruled::after { --cell: 3rem; } }
 
 /* ---------------------------------------------------------------- 8 dots: a dot field that fades out */
 /* the dots live in the margins and the corners and are clear behind the heading and the words (a hole in the middle of the mask,
@@ -314,7 +314,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 
 /* ---------------------------------------------------------------- 9 arcs: rings that rise from below, x.ai's footer */
 /* the rings need room under the words: a minimum height (the words centred), not more padding, so the gaps stay the page's */
-.section.bg-arcs { min-height: clamp(420px, 36vw, 540px); display: grid; align-content: center; }
+.section.bg-arcs { min-height: clamp(26.25rem, 36vw, 33.75rem); display: grid; align-content: center; }
 .bg-arcs::before {
   background:
     radial-gradient(56% 56% at 50% 100%, color-mix(in oklab, var(--g-hue) calc(22% * var(--g-k)), transparent), transparent),
@@ -383,7 +383,7 @@ html[data-mode="dark"] .bg-tint {
   --st-3: oklch(from var(--st-src) 0.95 0.035 h);
   /* a yellow darkened turns olive: its deep tone leans to amber instead (hue -24 at yellow) */
   --st-4: oklch(from var(--st-src) calc(0.44 + 0.1 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) clamp(0.05, c * 0.7, 0.12) calc(h - 24 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
-  --stage-pad: clamp(20px, 4.5vw, 64px);
+  --stage-pad: clamp(1.25rem, 4.5vw, 4rem);
   display: grid; place-items: center; padding: var(--stage-pad); border-radius: var(--r-lg);
   background-color: var(--st-1);
   background-image:
@@ -396,7 +396,7 @@ html[data-mode="dark"] .bg-tint {
 }
 html[data-tint="away"] .bg-stage { --st-src: var(--g-acc); }
 html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h); }
-.bg-stage > * { position: relative; width: min(100%, var(--stage-w, 520px)); }
+.bg-stage > * { position: relative; width: min(100%, var(--stage-w, 32.5rem)); }
 
 /* ---------------------------------------------------------------- 13 photo: a full-bleed photograph under a calm scrim */
 /* The photograph is an <img class="bg-photo__img" src alt> child (alt text, lazy loading, found early by the
@@ -414,7 +414,7 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
   --scrim-b: color-mix(in oklab, var(--scrim) calc(100% - 20% * var(--g-kd)), transparent);
   --scrim-c: color-mix(in oklab, var(--scrim) calc(100% - 24% * var(--g-kd)), transparent);
   --scrim-h: 66%; --scrim-w: 56%;
-  min-height: clamp(520px, 52vw, 760px); display: grid; align-content: end;
+  min-height: clamp(32.5rem, 52vw, 47.5rem); display: grid; align-content: end;
   background: var(--g-photo, none) var(--g-photo-pos, center) / cover no-repeat, var(--scrim);
 }
 .bg-photo__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--g-photo-pos, 50% 50%); }
@@ -435,8 +435,8 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
   --action: var(--g-light-action); --action-ink: var(--g-light-action-ink);
   --card: var(--g-light-bg);
 }
-@media (max-width: 767px) {
-  .bg-photo { --scrim-h: 86%; min-height: 640px; background-position: var(--g-photo-pos-m, var(--g-photo-pos, center)); }
+@media (max-width: 47.9375em) {
+  .bg-photo { --scrim-h: 86%; min-height: 40rem; background-position: var(--g-photo-pos-m, var(--g-photo-pos, center)); }
   .bg-photo__img { object-position: var(--g-photo-pos-m, var(--g-photo-pos, 50% 50%)); }
   .bg-photo--left { align-content: end; }
   .bg-photo--left::before { background: linear-gradient(to top, var(--scrim-a), var(--scrim-b) calc(var(--scrim-h) * .45), var(--scrim-c) var(--scrim-h), transparent calc(var(--scrim-h) + 12%)); }
@@ -445,9 +445,9 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
 /* ---------------------------------------------------------------- 14 horizon: a dark band with a lit horizon */
 /* a dome of the page's dark tone rising from the bottom edge, its rim a thin line of light that is brightest at the
    top and fades to both sides, with the glow above it (the planet's edge in x.ai's dark pages) */
-.section.bg-horizon:not(.section--flush-top, .section--rule) { padding-bottom: calc(var(--section-band) * 1.25 + 150px); }   /* (0,3,0), after the spacing block: keeps the dome's room, hero or not */
+.section.bg-horizon:not(.section--flush-top, .section--rule) { padding-bottom: calc(var(--section-band) * 1.25 + 9.375rem); }   /* (0,3,0), after the spacing block: keeps the dome's room, hero or not */
 .bg-horizon::before {
-  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 640px; pointer-events: none;
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 40rem; pointer-events: none;
   background:
     radial-gradient(26% 74px at 50% calc(100% - 140px), color-mix(in oklab, var(--lit) calc(70% * var(--g-kd)), transparent), transparent),
     radial-gradient(54% 76% at 50% 100%, color-mix(in oklab, var(--lit) calc(44% * var(--g-kd)), transparent), transparent 74%),
@@ -456,7 +456,7 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
 .bg-horizon::after {
   /* a dome as wide as 170% of the section and never less than 1200px, so its curve stays a flat planet's rim on a phone (a
      dome as wide as the phone is a pointed arch) */
-  content: ""; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: max(170%, 1200px); bottom: -560px; height: 700px; pointer-events: none;
+  content: ""; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: max(170%, 75rem); bottom: -35rem; height: 43.75rem; pointer-events: none;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   background: radial-gradient(60% 100% at 50% 0, color-mix(in oklab, var(--lit) 34%, var(--bg)), var(--bg) 72%);
   border-top: 2px solid color-mix(in oklab, var(--lit) 90%, white);
@@ -507,7 +507,7 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
 @keyframes g-liq-b { from { transform: translate3d(8%, 0, 0) skewX(6deg) scaleY(1.04); } to { transform: translate3d(-9%, 0, 0) skewX(-6deg) scaleY(.92); } }
 .bg-liquid.is-off::before, .bg-liquid.is-off::after, .bg-liquid.is-held::before, .bg-liquid.is-held::after { animation-play-state: paused; }
 /* the pause disc sits on the container's right edge, not the section's corner */
-.bg-liquid > .loop-pause { right: max(var(--pad), calc((100% - var(--container)) / 2)); bottom: 16px; }
+.bg-liquid > .loop-pause { right: max(var(--pad), calc((100% - var(--container)) / 2)); bottom: 1rem; }
 
 /* ---------------------------------------------------------------- motion and print */
 @media (prefers-reduced-motion: reduce) {
