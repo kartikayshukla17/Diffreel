@@ -45,6 +45,9 @@ const OPEN = `(()=>{if(performance.getEntriesByType('navigation')[0]?.type!=='re
 
 export const links: Route.LinksFunction = () => STYLES.map((href) => ({ rel: "stylesheet", href }));
 
+/** Where the site lives. Share cards need whole addresses */
+const SITE = "https://diffreel.vercel.app";
+
 export function meta(_args: Route.MetaArgs) {
   return [
     { title: TITLE },
@@ -55,8 +58,17 @@ export function meta(_args: Route.MetaArgs) {
       property: "og:description",
       content: "Turn an AI coding session into an edited video.",
     },
-    { property: "og:image", content: "/share.jpg" },
+    { property: "og:url", content: SITE },
+    // Whole addresses: LinkedIn and others do not read a path. Change `v` with the picture, or they keep the old one
+    { property: "og:image", content: `${SITE}/share.jpg?v=2` },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    {
+      property: "og:image:alt",
+      content: "The Diffreel hero: a session cut into a short video in the editor",
+    },
     { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: `${SITE}/share.jpg?v=2` },
     { name: "theme-color", content: "#0b0c0e" },
     { name: "site-kind", content: "software" },
     { name: "page-type", content: "software" },
