@@ -338,6 +338,7 @@ The features section is the model: `app/landing/features.tsx`, with one file per
 - The clips run left as the page goes down and right as it goes up. The playhead crosses the screen from edge to edge at the same time, so the bar is full at both ends of the page.
 - A clip is as wide as its section is tall. The sound in it is the page's own words: louder where there is more to read. What has been seen is in the tint.
 - It follows the scroll exactly, with no easing. Only its entrance and the light on the playing clip have a duration.
+- The browser moves it, on the scroll's own timeline (`ScrollTimeline`), never a script after each scroll: a script is a frame behind the page and stops whenever the page is busy. Only a pull past either end is moved by script, because a finger is doing it. Anything else tied to the scroll follows the same rule.
 - Press a clip to go there. Drag the clips and they stay under the finger. Drag the playhead and it does.
 - It comes in after 40px of scrolling, so the first screen stays the hero's. Header and timeline read as one bar: the line under the header moves to the foot of the timeline.
 - It is for the pointer only, like a scrollbar: hidden from the keyboard and screen readers, which have the page and the header's links. Never put anything in it that cannot be reached another way.
@@ -454,6 +455,7 @@ Editor
 
 ## Decisions
 
+- **2026-12-16** The page timeline moves on the browser's scroll timeline. Moved by script, it trailed the page and jumped whenever a bento tile or the hero's editor kept the page busy.
 - **2026-12-15** Hover effects run by themselves on touch screens. Shown once, or only under a finger, most people on a phone never saw them.
 - **2026-12-15** The phone hero became one screen. It was about 1,140px tall, so the fold cut the editor through its video and hid the timeline.
 - **2026-12-15** Dragging and the menu were reworked for phones. Scrolling past the editor used to move the video, and Tab went from the open menu into the page behind it.

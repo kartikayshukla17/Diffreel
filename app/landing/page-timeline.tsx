@@ -32,6 +32,10 @@ const GLIDE = 325; // ms: how slowly a flick fades, the same as a phone's own sc
 const FASTEST = 3; // px a ms: a harder flick goes no faster
 const PULL = 60; // px: the most the strip gives when it is pulled past its end
 const SPRING = 0.02; // per ms: how firmly it comes back from there, with no bounce
+const STEPS = 64; // points on the way down the page that the browser draws between: under 0.1px off
+
+// Not in TypeScript's DOM types yet. Chrome and Safari have it; elsewhere the strip is moved by script
+declare const ScrollTimeline: (new (options: { source: Element }) => AnimationTimeline) | undefined;
 
 type Clip = { name: string; top: number; from: number; wide: number };
 type Film = { long: number; clips: Clip[]; sound: string };
@@ -158,36 +162,79 @@ export function PageTimeline() {
     };
   }, []);
 
-  // Follow the scroll exactly, with no easing: a playhead that lags feels broken
+  /*
+    Follow the scroll exactly, with no easing: a playhead that lags feels broken. Where it can, the browser
+    moves the strip itself, on the scroll's own timeline, so it goes with the page frame for frame even
+    while a script elsewhere keeps the page busy. A script moving it after each scroll is always a frame
+    behind, and falls further behind whenever the page is busy.
+  */
   useEffect(() => {
     const node = bar.current;
     if (!film || !node) return;
     let frame = 0;
     let rest = 0;
+    let moving = false;
     const width = node.clientWidth;
+    // Where each part sits when `p` of the scroll is done, before any pull past the end
+    const place = (p: number) => {
+      const x = EDGE + p * (width - EDGE * 2);
+      const at = reached(film, p);
+      // The played part is a window that ends at the playhead, with its sound held still inside it
+      return { clips: x - at, head: x, played: x - width, tape: width - at };
+    };
+    const parts = [
+      [clips.current, "clips"],
+      [head.current, "head"],
+      [played.current, "played"],
+      [tape.current, "tape"],
+    ] as const;
+    const at = (to: number) => `translate3d(${to.toFixed(2)}px, 0, 0)`;
+    const timeline =
+      typeof ScrollTimeline === "function"
+        ? new ScrollTimeline({ source: document.documentElement })
+        : null;
+    const runs = timeline
+      ? parts.map(([el, part]) =>
+          el?.animate(
+            Array.from({ length: STEPS + 1 }, (_, i) => ({
+              offset: i / STEPS,
+              transform: at(place(i / STEPS)[part]),
+            })),
+            { timeline, fill: "both" },
+          ),
+        )
+      : [];
+
     const draw = () => {
       frame = 0;
       const end = document.documentElement.scrollHeight - innerHeight;
       const p = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 0;
-      const x = EDGE + p * (width - EDGE * 2) + over.current;
-      const at = reached(film, p);
-      const move = (el: Element | null, to: number) => {
-        if (el) (el as HTMLElement).style.transform = `translate3d(${to.toFixed(2)}px, 0, 0)`;
-      };
-      move(clips.current, x - at);
-      move(head.current, x);
-      // A window that ends at the playhead, and the played sound held still inside it
-      move(played.current, x - width);
-      move(tape.current, width - at);
+      const spot = place(p);
+      if (timeline) {
+        // Only the pull past an end is left to the script: it happens under a finger, which is a script's anyway
+        const pulled = over.current ? `${over.current.toFixed(2)}px 0` : "";
+        for (const [el, part] of parts) if (el && part !== "tape") el.style.translate = pulled;
+      } else {
+        for (const [el, part] of parts)
+          if (el) el.style.transform = at(spot[part] + (part === "tape" ? 0 : over.current));
+      }
       // Dragged back to the start it stays until it is let go
       setOn(scrollY > SHOW || drag.current !== null || coast.current !== null);
-      setNow(film.clips.filter((clip) => at >= clip.from - 0.5).length - 1);
+      const now = reached(film, p);
+      setNow(film.clips.filter((clip) => now >= clip.from - 0.5).length - 1);
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(draw);
-      setRolling(true);
+      // Once when it starts and once when it stops, not on every scroll event
+      if (!moving) {
+        moving = true;
+        setRolling(true);
+      }
       clearTimeout(rest);
-      rest = window.setTimeout(() => setRolling(false), REST);
+      rest = window.setTimeout(() => {
+        moving = false;
+        setRolling(false);
+      }, REST);
     };
     draw();
     paint.current = draw;
@@ -196,6 +243,7 @@ export function PageTimeline() {
       coast.current?.();
       cancelAnimationFrame(frame);
       clearTimeout(rest);
+      for (const run of runs) run?.cancel();
       removeEventListener("scroll", onScroll);
     };
   }, [film]);
