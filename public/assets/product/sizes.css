@@ -1,0 +1,70 @@
+/* Every size on the page, in one place. The kit (system.css) defines the scales; these are Diffreel's values
+   for them. Components never write a font size, a space or a corner of their own: they use one of these, so
+   a resize is made here, once. A test (app/landing/css-scales.test.ts) keeps it that way.
+
+   Headings follow the window's height as well as its width, so a short laptop gets smaller ones and its
+   sections still fit. */
+:root {
+  /* Page type */
+  --t-h1: clamp(2.25rem, min(2.4vw, 4.2svh) + 1.25rem, 3.5rem);
+  --t-h2: clamp(1.75rem, min(1.4vw, 2.6svh) + 0.9rem, 2.5rem);
+  --t-h3: 1.375rem;
+  --t-card: 1.125rem;
+  --t-lead: 1.125rem;
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-label: 0.8125rem;
+  /* A big number in a picture: a length, a count */
+  --t-stat: clamp(1.75rem, min(1.6vw, 3svh) + 0.75rem, 2.25rem);
+
+  /* The product pictures use the editor's own type (app/app.css), so the editor on the site and the real one match */
+  --d-t-time: 0.6875rem;
+  --d-t-label: 0.75rem;
+  --d-t-ui: 0.8125rem;
+  --d-t-code: 0.875rem;
+  --d-t-body: 1rem;
+  /* The floor for type that scales with a small picture, such as the code in a thumbnail of a video */
+  --d-t-min: 0.5625rem;
+  /* ...and its corners: a clip, a control, a panel */
+  --d-r-clip: 0.25rem;
+  --d-r-control: 0.5rem;
+  --d-r-panel: 0.75rem;
+  /* The playhead's handle: square at the top, rounder at the tip that points at the time */
+  --d-r-knob: 0.1875rem;
+  --d-r-knob-tip: 0.3125rem;
+
+  /* The space inside a card or tile, from its edge to its words */
+  --card-inset: var(--s-5);
+
+  /* The header, and the page timeline right under it (page-timeline.css) */
+  --nav: 3.5rem;
+  --strip: 1.875rem;
+}
+
+/* From a tablet up, sections are as far apart as the window's height allows. --padt clears the header and the
+   page timeline under it, then leaves a gap of its own over the heading */
+@media (min-width: 40em) {
+  :root {
+    --padt: calc(var(--nav) + var(--strip) + clamp(1.25rem, 3svh, 2rem));
+    --padb: clamp(2rem, 6svh, 4.5rem);
+    --head-gap: clamp(1.5rem, 4svh, 3rem);
+    --nav: 3.75rem;
+    --strip: 2.125rem;
+  }
+}
+/* A phone: a section is as tall as what it holds, and the space between two is about an eighth of a screen */
+@media (max-width: 39.9375em) {
+  :root { --padt: 4.5rem; --padb: 2.5rem; }
+}
+/* A phone on its side has no height for the page timeline */
+@media (max-height: 30em) {
+  :root { --strip: 0px; }
+}
+@media (min-width: 80em) {
+  :root { --t-h3: 1.5rem; --t-card: 1.25rem; }
+}
+
+/* Buttons are 44px where a finger presses them, 40px for a mouse on a laptop or larger */
+@media (min-width: 64em) and (pointer: fine) {
+  :root { --btn-h: 2.5rem; }
+}

@@ -12,3 +12,6 @@ sqlite.db*
 # Local tool output
 /.taste-skill/
 *.tsbuildinfo
+
+# Videos made with the diffreel command
+/videos/

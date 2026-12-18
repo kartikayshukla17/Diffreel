@@ -1,0 +1,19 @@
+/* The parts every section shares. A new section uses these instead of styling its own. Sizes come from
+   sizes.css; a component adds only what is particular to it. */
+
+/* The page's one kind of card: the bento tiles and the step cards. Words at the top, a picture under them */
+.pane { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; padding: var(--card-inset); border-radius: var(--r-lg); background: var(--p-surface); color: var(--p-ink); }
+.pane__copy h3 { margin: 0; font-size: var(--t-card); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+.pane__copy p { margin: var(--s-2) 0 0; max-width: 44ch; font-size: var(--t-body); line-height: 1.5; color: var(--p-muted); text-wrap: pretty; }
+/* A card's picture that runs past its foot fades out there, so it reads as more of the same and not as cut */
+.pane__fade { -webkit-mask: linear-gradient(#000 calc(100% - var(--s-8)), transparent); mask: linear-gradient(#000 calc(100% - var(--s-8)), transparent); }
+
+/* Pause, for a picture that keeps moving. In a card it sits in the top corner, level with the heading */
+.pause-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 6px solid transparent; border-radius: 50%; background: transparent padding-box; color: var(--p-muted); cursor: pointer; transition: color .15s ease, background-color .15s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
+.pane > .pause-btn { position: absolute; top: calc(var(--card-inset) - var(--s-3)); right: calc(var(--card-inset) - var(--s-4)); }
+.pane:has(> .pause-btn) .pane__copy h3 { padding-inline-end: var(--s-6); }
+@media (hover: hover) { .pause-btn:hover { color: var(--p-ink); background-color: color-mix(in oklab, var(--p-ink) 9%, transparent); } }
+.pause-btn[data-lit] { color: var(--p-ink); background-color: color-mix(in oklab, var(--p-ink) 9%, transparent); }
+.pause-btn:active { transform: scale(.94); }
+.pause-btn:focus-visible { outline: 2px solid var(--p-accent); outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) { .pause-btn { display: none; } }

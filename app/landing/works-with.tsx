@@ -3,7 +3,8 @@ import { AGENTS } from "./agent-logos";
 
 /*
   "Works with" stays still while the agent beside it changes, because all five do not fit on one line of
-  the hero's narrow column. Under reduced motion all five are shown at once (hero.css).
+  the hero's narrow column. Under reduced motion all five are shown at once (hero.css). An agent whose
+  sessions Diffreel cannot read yet says "soon" in words, never by colour alone.
 */
 
 const HOLD = 2200;
@@ -22,12 +23,14 @@ export function WorksWith({ paused }: { paused: boolean }) {
 
   return (
     <div className="works">
-      <p className="sr-only">Works with Claude Code, Cursor, Codex, Devin and Kiro.</p>
+      <p className="sr-only">
+        Works with Claude Code and Codex. Cursor, Devin and Kiro are coming soon.
+      </p>
       <span className="works__label" aria-hidden="true">
         Works with
       </span>
       <span className="works__names" aria-hidden="true">
-        {AGENTS.map(({ name, Logo }, i) => (
+        {AGENTS.map(({ name, Logo, soon }, i) => (
           <span
             key={name}
             className="works__name"
@@ -35,6 +38,7 @@ export function WorksWith({ paused }: { paused: boolean }) {
           >
             <Logo />
             {name}
+            {soon && <span className="works__soon">soon</span>}
           </span>
         ))}
       </span>

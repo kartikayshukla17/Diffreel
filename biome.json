@@ -9,6 +9,7 @@
     "ignoreUnknown": true,
     "includes": [
       "app/**",
+      "cli/**",
       "*.ts",
       "*.tsx",
       "!.react-router",

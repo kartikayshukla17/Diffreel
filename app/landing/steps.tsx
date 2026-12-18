@@ -138,11 +138,11 @@ type StepProps = { n: number; title: string; text: string; children: ReactNode }
 
 function Step({ n, title, text, children }: StepProps) {
   return (
-    <li className="step">
+    <li className="pane step">
       <span className="step__num" aria-hidden="true">
         {n}
       </span>
-      <div className="step__copy">
+      <div className="pane__copy">
         <h3>{title}</h3>
         <p>{text}</p>
       </div>

@@ -30,6 +30,7 @@ export function CodeTile() {
       id="diffs"
       title="Types out each code change"
       text="Added lines appear one at a time, at a speed people can read."
+      fade
     >
       <Picture<S>
         from={from}

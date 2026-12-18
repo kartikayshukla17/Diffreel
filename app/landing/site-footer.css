@@ -12,7 +12,7 @@ footer.closing.foot > .wrap { display: block; flex: none; height: auto; }
 .foot .footer__legal p:first-child { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
 @media (min-width: 40em) { .foot .footer__legal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.floor { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; padding-block-start: 4.5rem; cursor: default; -webkit-tap-highlight-color: transparent; }
+.floor { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; padding-block-start: var(--s-8); cursor: default; -webkit-tap-highlight-color: transparent; }
 .floor > .wrap { position: relative; container-type: inline-size; }
 .floor__pixels { position: absolute; inset: 0 auto auto 0; }
 /* Solid type, from the edge of the D to the edge of the l. As wide as the column, unless the
@@ -23,23 +23,23 @@ footer.closing.foot > .wrap { display: block; flex: none; height: auto; }
 .floor__letter { display: inline-block; text-indent: 0; }
 /* A short window: the same things, closer together */
 @media (min-width: 40em) and (max-height: 51.25em) {
-  footer.closing.foot { padding-block-start: calc(var(--nav) + var(--strip) + 1.5rem); }
+  footer.closing.foot { padding-block-start: calc(var(--nav) + var(--strip) + var(--s-5)); }
   .foot .foot__top { row-gap: var(--s-5); }
   .foot .footer__lede { margin-block-start: var(--s-4); }
   .foot .footer__legal { margin-block-start: var(--s-6); padding-block-start: var(--s-4); }
-  .foot .floor { padding-block-start: 2rem; }
+  .foot .floor { padding-block-start: var(--s-6); }
 }
 @media (max-width: 39.9375em) {
-  footer.closing.foot { min-height: 100svh; padding-block-start: calc(var(--nav) + var(--strip) + 1.25rem); }
+  footer.closing.foot { min-height: 100svh; padding-block-start: calc(var(--nav) + var(--strip) + var(--s-5)); }
   .foot .foot__top { row-gap: var(--s-5); }
   .foot .footer__lede { margin-block-start: var(--s-3); }
   .foot .footer__col h3 { margin-block-end: var(--s-1); }
   .foot .footer__legal { gap: var(--s-1); margin-block-start: var(--s-4); padding-block-start: var(--s-4); }
-  .floor { padding-block-start: 2.5rem; }
+  .floor { padding-block-start: var(--s-6); }
 }
 /* A tall tablet keeps the two halves side by side and ends where the name does, with no empty band */
 @media (min-width: 40em) and (max-width: 63.9375em) {
   footer.closing.foot { min-height: 0; }
   .foot .foot__top > .span-6 { grid-column: 1 / span 6; }
-  .floor { padding-block-start: 7rem; }
+  .floor { padding-block-start: calc(var(--s-9) + var(--s-4)); }
 }

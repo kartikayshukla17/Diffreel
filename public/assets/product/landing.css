@@ -10,7 +10,7 @@
 #waitlist-h { margin-block-end: var(--head-gap); }
 #questions { margin-block-start: var(--s-7); }
 @media (min-width: 40em) and (max-width: 63.9375em) {
-  #questions { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } #questions .faq__item { padding: var(--s-4) 0; align-content: start; }
+  #questions { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-4); } #questions .faq__item { padding: var(--s-4) 0; align-content: start; }
 }
 @media (min-width: 64em) {
   #waitlist > .wrap.grid { grid-template-rows: auto 1fr; }
@@ -21,21 +21,17 @@
   #questions .faq__item:first-child { padding-top: 0; }
 }
 @media (min-width: 64em) and (max-width: 79.9375em) {
-  #questions { margin-top: var(--s-5); } #questions .faq__item { padding-block-end: 0.625rem; } #questions .faq__item:not(:first-child) { padding-block-start: 0.625rem; }
+  #questions { margin-top: var(--s-5); } #questions .faq__item { padding-block-end: var(--s-3); } #questions .faq__item:not(:first-child) { padding-block-start: var(--s-3); }
 }
 
-/* The kit locks a section to the window's height. In a short window the form needs more, so it grows
-   instead of running over the next section */
-@media (min-width: 80em) {
-  main > #waitlist { height: auto; min-height: 100svh; }
-  main > #waitlist > .wrap { height: auto; }
-}
-
-/* In a short window the section grows, so the video is never squeezed out of its own editor */
-@media (min-width: 40em) and (max-height: 48.75em) {
-  main > #editor { height: auto; min-height: 100svh; }
-  main > #editor > .wrap { flex: 1 0 auto; height: auto; }
-  #editor .dr--full { min-height: 27.5rem; }
+/* Every section after the hero is at least one screen and grows with what it holds, at every width, so nothing is
+   cut off at its foot or runs over the next section. (The kit locks a section to the window's height from 1280px
+   up.) The section is a column and its .wrap takes all of it, so a .fill still reaches the foot */
+@media (min-width: 40em) {
+  main > .section:not(.hero) { display: flex; flex-direction: column; height: auto; min-height: calc(var(--h, 1) * 100svh); }
+  main > .section:not(.hero) > .wrap { flex: 1 0 auto; height: auto; }
+  /* The editor never squeezes its video, its library or its messages: below this the section grows instead */
+  #editor .dr--full { min-height: 31.5rem; }
 }
 
 /* The photo credit is a sentence, so its links sit in the line */
@@ -43,7 +39,7 @@
 .footer__legal .footer__credit.footer__credit a { display: inline; line-height: inherit; min-height: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
 
 /* Pikaicons draw their chevron small inside its box, so the box is bigger than the kit's */
-.nav__link .chev { width: 1.125rem; height: 1.125rem; margin-inline: -2px -0.25rem; }
+.nav__link .chev { width: 1.125rem; height: 1.125rem; margin-inline: -2px calc(-1 * var(--s-1)); }
 .nav__expand svg { width: 1.5rem; height: 1.5rem; }
 
 /* Touch. Every press already has a look of its own, so the browser's flash and its wait for a second tap
@@ -71,7 +67,6 @@ html:not([data-motion="off"]) .footer ul a[data-lit] { background-size: 100% 1px
 /* A phone: a section is as tall as what it holds, not a whole screen, and the space between two of them is
    about an eighth of one. A phone on its side keeps the words clear of the notch */
 @media (max-width: 39.9375em) {
-  :root { --padt: 4.5rem; --padb: 2.5rem; }
   main > .section:not(.hero) { min-height: 0; }
   /* .fill takes the height that is left over, and here nothing sets one */
   #editor .dr--full { flex: none; }

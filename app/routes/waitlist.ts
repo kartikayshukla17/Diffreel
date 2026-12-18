@@ -1,4 +1,4 @@
-import { joinWaitlist } from "../server/db";
+import { joinWaitlist } from "../server/db.ts";
 import type { Route } from "./+types/waitlist";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

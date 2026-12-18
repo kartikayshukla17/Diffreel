@@ -1,0 +1,10 @@
+/* The kit (public/assets, from tasteskill) as one cascade layer. Anything written outside a layer beats it,
+   whatever its selector or its place in the page, so our own CSS can use plain selectors and never has to
+   outweigh the kit's. Don't edit the kit's files: change a value in our own CSS (sizes.css for the scales).
+   Imported first in routes/home.tsx, so it is bundled ahead of every component's CSS. */
+@import "../../public/assets/system.css" layer(kit);
+@import "../../public/assets/ui/cards.css" layer(kit);
+@import "../../public/assets/motion/motion.css" layer(kit);
+@import "../../public/assets/backgrounds/backgrounds.css" layer(kit);
+@import "../../public/assets/layout/layout.css" layer(kit);
+@import "../../public/assets/ui/base.css" layer(kit);

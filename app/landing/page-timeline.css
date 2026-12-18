@@ -1,21 +1,19 @@
 /* The page as a timeline, right under the header and part of the same bar. The header gives up 12px for it,
    so the two together still clear every section's heading. */
-:root { --strip: 2.125rem; }
-@media (min-width: 40em) { :root { --nav: 3.75rem; } }
-@media (max-width: 39.9375em) { :root { --strip: 1.875rem; } }
+/* Its height is --strip and the header's is --nav, both in sizes.css */
 
 /* Whatever is tabbed or linked to stops below both bars. A section starts at the top of the screen, since its
    own padding already clears them */
 html { scroll-padding-top: calc(var(--nav) + var(--strip)); }
 /* The questions begin inside a section, so they need a little air of their own */
-#questions { scroll-margin-top: 1.5rem; }
+#questions { scroll-margin-top: var(--s-5); }
 :is(main > section, footer) { scroll-margin-top: calc(-1 * (var(--nav) + var(--strip))); }
 /* Phone sections start closer together than both bars are tall, so there the heading stops 24px below them */
-@media (max-width: 39.9375em) { :is(main > section:not(.hero)) { scroll-margin-top: calc(1.5rem - var(--padt)); } }
+@media (max-width: 39.9375em) { :is(main > section:not(.hero)) { scroll-margin-top: calc(var(--s-5) - var(--padt)); } }
 /* A phone on its side has no height to spare */
-@media (max-height: 30em) { :root { --strip: 0px; } .pt { display: none; } }
+@media (max-height: 30em) { .pt { display: none; } }
 
-.pt { --gap: 0.25rem; position: fixed; z-index: 49; inset: var(--nav) 0 auto; height: var(--strip); overflow: clip; border-bottom: 1px solid var(--line); background: var(--p-bg); color: var(--p-muted); font: 400 0.75rem/1 var(--font-text); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; opacity: 0; visibility: hidden; transition: opacity .15s ease-out, transform .15s ease-out, visibility 0s linear .15s; }
+.pt { --gap: var(--s-1); position: fixed; z-index: 49; inset: var(--nav) 0 auto; height: var(--strip); overflow: clip; border-bottom: 1px solid var(--line); background: var(--p-bg); color: var(--p-muted); font: 400 var(--d-t-label)/1 var(--font-text); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; opacity: 0; visibility: hidden; transition: opacity .15s ease-out, transform .15s ease-out, visibility 0s linear .15s; }
 .pt[data-on] { opacity: 1; visibility: visible; transition: opacity .25s ease-out, transform .25s cubic-bezier(.23, 1, .32, 1), visibility 0s; }
 .pt[data-dragging] { cursor: grabbing; }
 /* One bar, not two: the line under the header moves to the foot of the timeline */
@@ -26,7 +24,7 @@ html { scroll-padding-top: calc(var(--nav) + var(--strip)); }
 .pt__clips { position: absolute; inset-block: 0; left: 0; will-change: transform; }
 /* The editor's clip: one fill, 4px corners, 2px to the next. The playing one is a step lighter */
 .pt__clip, .pt__beam { position: absolute; inset-block: 2px calc(var(--gap) + 1px); border-right: 2px solid transparent; background-clip: padding-box; }
-.pt__clip { overflow: hidden; border-radius: 0.25rem 0.375rem 0.375rem 0.25rem; background-color: color-mix(in oklab, var(--p-ink) 8%, var(--p-bg)); transition: background-color .15s ease-out, color .15s ease-out; }
+.pt__clip { overflow: hidden; border-radius: var(--d-r-clip) var(--d-r-control) var(--d-r-control) var(--d-r-clip); background-color: color-mix(in oklab, var(--p-ink) 8%, var(--p-bg)); transition: background-color .15s ease-out, color .15s ease-out; }
 .pt__clip b { position: absolute; inset-block: 0; left: 0.5625rem; display: flex; align-items: center; font-weight: 500; white-space: nowrap; }
 .pt__clip.is-now { background-color: color-mix(in oklab, var(--p-ink) 15%, var(--p-bg)); color: var(--p-ink); }
 @media (hover: hover) { .pt:not([data-dragging]) .pt__clip:hover { background-color: color-mix(in oklab, var(--p-ink) 15%, var(--p-bg)); color: var(--p-ink); } }
@@ -46,7 +44,7 @@ html { scroll-padding-top: calc(var(--nav) + var(--strip)); }
 /* The editor's playhead, with a wider area to catch it by. A finger gets 44px */
 .pt__head { position: absolute; z-index: 2; inset-block: 0; left: -0.75rem; width: 1.5rem; cursor: ew-resize; will-change: transform; }
 .pt__head::before { content: ""; position: absolute; inset-block: 0; left: 0.6875rem; width: 2px; background: var(--p-ink); box-shadow: 0 0 0 1px var(--p-bg); }
-.pt__head::after { content: ""; position: absolute; top: 0; left: 0.375rem; width: 0.75rem; height: 0.75rem; border-radius: 2px 2px 0.3125rem 0.3125rem; background: var(--p-ink); box-shadow: 0 0 0 1px var(--p-bg); transform-origin: 50% 0; transition: transform .15s cubic-bezier(.23, 1, .32, 1); }
+.pt__head::after { content: ""; position: absolute; top: 0; left: 0.375rem; width: 0.75rem; height: 0.75rem; border-radius: var(--d-r-knob) var(--d-r-knob) var(--d-r-knob-tip) var(--d-r-knob-tip); background: var(--p-ink); box-shadow: 0 0 0 1px var(--p-bg); transform-origin: 50% 0; transition: transform .15s cubic-bezier(.23, 1, .32, 1); }
 @media (hover: hover) { .pt__head:hover::after { transform: scale(1.2); } }
 @media (pointer: coarse) { .pt__head { left: -1.375rem; width: 2.75rem; } .pt__head::before { left: 1.3125rem; } .pt__head::after { left: 1rem; } }
 .pt[data-dragging] .pt__head::after, .pt__head[data-lit]::after { transform: scale(1.2); }

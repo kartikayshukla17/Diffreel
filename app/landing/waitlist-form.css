@@ -1,5 +1,5 @@
 /* The waitlist form (waitlist-form.tsx): one quiet panel, and one answer that takes its place */
-.join { --out: cubic-bezier(.23, 1, .32, 1); container-type: inline-size; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; padding: clamp(1.5rem, 3.4vw, 3rem); border-radius: var(--r-lg); background: var(--p-surface); }
+.join { --out: cubic-bezier(.23, 1, .32, 1); container-type: inline-size; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; padding: clamp(var(--s-5), 3.4vw, var(--s-7)); border-radius: var(--r-lg); background: var(--p-surface); }
 .join__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-content: start; min-width: 0; }
 .join__form[hidden] { display: none; }
 .join[data-step="leaving"] .join__form { opacity: 0; transition: opacity .15s ease-out; }
@@ -7,11 +7,11 @@
 @container (min-width: 37.5rem) { .join__who { grid-template-columns: 1fr 1fr; gap: var(--s-4); } }
 
 .join__field { display: grid; gap: var(--s-2); min-width: 0; margin: 0; padding: 0; border: 0; }
-.join__field :is(label[for], legend) { display: flex; justify-content: space-between; gap: var(--s-3); width: 100%; padding: 0; font-size: var(--t-small); font-weight: 500; line-height: 1.25rem; }
+.join__field :is(label[for], legend) { display: flex; justify-content: space-between; gap: var(--s-3); width: 100%; padding: 0; font-size: var(--t-small); font-weight: 500; line-height: 1.43; }
 .join__field legend { margin-block-end: var(--s-2); }
 .join__skip { font-weight: 400; color: var(--p-muted); }
 
-.join :is(input:not([type="checkbox"]), textarea) { width: 100%; height: 3rem; margin: 0; padding: 0.6875rem 0.875rem; border: 1px solid var(--p-control); border-radius: 0.625rem; background: var(--p-bg); color: var(--p-ink); font: 400 var(--t-body)/1.5rem var(--font-text); transition: border-color .15s ease-out; }
+.join :is(input:not([type="checkbox"]), textarea) { width: 100%; height: 3rem; margin: 0; padding: var(--s-3) var(--s-4); border: 1px solid var(--p-control); border-radius: var(--r-sm); background: var(--p-bg); color: var(--p-ink); font: 400 var(--t-body)/1.5 var(--font-text); transition: border-color .15s ease-out; }
 /* One line until it needs more, up to five. A browser that cannot grow it gives it a handle instead */
 .join .join__field textarea { display: block; min-height: 3rem; max-height: 9.125rem; resize: vertical; overflow-y: auto; }
 @supports (field-sizing: content) { .join .join__field textarea { field-sizing: content; height: auto; resize: none; } }
@@ -21,8 +21,8 @@
 
 /* The field you are in has a ring with a gap round it. A field to fix has a heavy edge, an icon and words */
 .join :is(input:not([type="checkbox"]), textarea):focus { outline: 2px solid var(--p-accent); outline-offset: 2px; }
-.join .join__field input[aria-invalid="true"] { border-color: var(--p-ink); border-width: 2px; padding: 0.625rem 0.8125rem; }
-.join__error, .join__failed { display: flex; gap: 0.375rem; margin: 0; font-size: var(--t-small); font-weight: 500; line-height: 1.25rem; color: var(--p-ink); transition: opacity .2s var(--out), translate .2s var(--out); }
+.join .join__field input[aria-invalid="true"] { border-color: var(--p-ink); border-width: 2px; padding: calc(var(--s-3) - 1px) calc(var(--s-4) - 1px); }
+.join__error, .join__failed { display: flex; gap: var(--s-2); margin: 0; font-size: var(--t-small); font-weight: 500; line-height: 1.43; color: var(--p-ink); transition: opacity .2s var(--out), translate .2s var(--out); }
 .join :is(.join__error, .join__failed) svg { flex: none; margin-block-start: 1px; }
 .join__failed:not(:has(svg)) { position: absolute; }
 @starting-style { .join__error { opacity: 0; translate: 0 -0.25rem; } }
@@ -31,7 +31,7 @@
 .join__agents { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
 @container (min-width: 17.5rem) { .join__agents { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 27.5rem) { .join__agents { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.join__agent { position: relative; display: flex; align-items: center; gap: 0.5625rem; min-height: 3rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.625rem; background: color-mix(in oklab, var(--p-ink) 6%, var(--p-surface)); color: var(--p-muted); font-size: var(--t-small); font-weight: 500; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: scale .16s var(--out), background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
+.join__agent { position: relative; display: flex; align-items: center; gap: var(--s-2); min-height: 3rem; padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-sm); background: color-mix(in oklab, var(--p-ink) 6%, var(--p-surface)); color: var(--p-muted); font-size: var(--t-small); font-weight: 500; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: scale .16s var(--out), background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
 .join__agent input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .join__agent > svg { flex: none; width: 1.125rem; height: 1.125rem; }
 .join__tick { margin-inline-start: auto; opacity: 0; scale: .25; transition: opacity .16s ease-out, scale .16s var(--out); }
@@ -40,8 +40,8 @@
 .join__agent:has(:focus-visible) { outline: 2px solid var(--p-accent); outline-offset: 2px; }
 .join__agent:active { scale: .97; }
 .join__agent[data-lit]:not(:has(:checked)) { color: var(--p-ink); background: color-mix(in oklab, var(--p-ink) 11%, var(--p-surface)); }
-@container (max-width: 14rem) { .join__send .btn { padding-inline: 0.25rem; } }
-@container (max-width: 21.25rem) { .join__agent { gap: 0.375rem; padding: 0 0.5625rem; } }
+@container (max-width: 14rem) { .join__send .btn { padding-inline: var(--s-1); } }
+@container (max-width: 21.25rem) { .join__agent { gap: var(--s-1); padding: 0 var(--s-2); } }
 @media (hover: hover) and (pointer: fine) {
   .join :is(input:not([type="checkbox"]), textarea):hover:not(:focus) { border-color: var(--p-muted); }
   .join__agent:hover { color: var(--p-ink); background: color-mix(in oklab, var(--p-ink) 11%, var(--p-surface)); }
@@ -51,10 +51,10 @@
 .join__send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-block-start: var(--s-2); }
 .join__send .btn { min-width: min(10.5rem, 100%); min-height: 3rem; }
 .join__send .btn[aria-disabled] { cursor: progress; }
-.join__next { margin: 0; font-size: var(--t-small); line-height: 1.25rem; color: var(--p-muted); }
+.join__next { margin: 0; font-size: var(--t-small); line-height: 1.43; color: var(--p-muted); }
 
 /* The answer. Its parts follow one another in, the tick draws itself, and the pixels rise under it */
-.join__answer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); padding-block-end: 7rem; }
+.join__answer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); padding-block-end: calc(var(--s-9) + var(--s-4)); }
 .join__answer > :not(canvas) { position: relative; transition: opacity .3s var(--out), translate .3s var(--out); }
 .join__answer > :nth-child(3) { transition-delay: .1s; }
 .join__answer > :nth-child(n + 4) { transition-delay: .2s; }
@@ -66,12 +66,12 @@
 .join__answer h3 { margin: 0; font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: -.02em; outline: 0; }
 .join__answer h3 + p { margin: var(--s-2) 0 0; line-height: 1.5; color: var(--p-muted); overflow-wrap: anywhere; text-wrap: pretty; }
 .join__answer bdi { color: var(--p-ink); }
-.join__recap { display: grid; gap: var(--s-4); width: 100%; margin: 0; padding: var(--s-4); border-radius: 0.75rem; background: var(--p-bg); }
-.join__recap :is(dt, dd) { margin: 0; font-size: var(--t-small); line-height: 1.25rem; }
+.join__recap { display: grid; gap: var(--s-4); width: 100%; margin: 0; padding: var(--s-4); border-radius: var(--r-md); background: var(--p-bg); }
+.join__recap :is(dt, dd) { margin: 0; font-size: var(--t-small); line-height: 1.43; }
 .join__recap dt { color: var(--p-muted); }
 .join__recap dd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; }
 .join__then { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
-.join__again { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--p-ink); font: 500 var(--t-small)/1.25rem var(--font-text); text-decoration: underline; text-decoration-color: var(--p-control); text-underline-offset: 0.25rem; cursor: pointer; }
+.join__again { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--p-ink); font: 500 var(--t-small)/1.43 var(--font-text); text-decoration: underline; text-decoration-color: var(--p-control); text-underline-offset: 0.25rem; cursor: pointer; }
 .pixel-rise { position: absolute; inset: auto 0 0; width: 100%; height: 8.5rem; }
 
 @media (max-width: 39.9375em) { .join__send .btn { width: 100%; } .join__next { width: 100%; text-align: center; } }

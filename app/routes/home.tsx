@@ -1,4 +1,8 @@
 import { useEffect } from "react";
+// The kit first, as a layer, so it is bundled ahead of every component's CSS and any rule of ours beats it
+import "../landing/kit.css";
+// Then the parts every section shares, so a component's own CSS can add to them
+import "../landing/parts.css";
 import { useButtonLight } from "../landing/button-light";
 import { EditorDemo } from "../landing/editor-demo";
 import { Features } from "../landing/features";
@@ -15,15 +19,11 @@ const TITLE = "Diffreel: video editor for AI coding sessions";
 const DESCRIPTION =
   "Diffreel turns an AI coding session into an edited video, with code, terminal, browser, voice and captions on one timeline.";
 
-// The order matters: theme.css sits between the kit's sheets, and landing.css comes last.
+// Our own sheets, after the components' CSS. The kit is not here: it is a layer under all of them (landing/kit.css).
+// sizes.css holds every scale, so a resize is made there once.
 const STYLES = [
-  "/assets/system.css",
-  "/assets/ui/cards.css",
-  "/assets/motion/motion.css",
-  "/assets/backgrounds/backgrounds.css",
-  "/assets/layout/layout.css",
+  "/assets/product/sizes.css",
   "/assets/product/theme.css",
-  "/assets/ui/base.css",
   "/assets/product/product.css",
   "/assets/product/buttons.css",
   "/assets/product/landing.css",

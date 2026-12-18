@@ -13,20 +13,22 @@ type TileProps = {
   text: string;
   /** A real control, kept outside the picture because that is hidden from screen readers */
   control?: ReactNode;
+  /** The picture runs past the tile's foot, so it fades out there */
+  fade?: boolean;
   children: ReactNode;
 };
 
 /** One tile: page text on top, one picture under it. */
-export function Tile({ id, title, text, control, children }: TileProps) {
+export function Tile({ id, title, text, control, fade, children }: TileProps) {
   return (
-    <article className={`bt bt--${id}`} id={id}>
-      <div className="bt__copy">
+    <article className={`pane bt bt--${id}`} id={id}>
+      <div className="pane__copy">
         <h3>{title}</h3>
         <p>{text}</p>
       </div>
       {control}
       {/* Inert, not only hidden: an effect inside may hold something the keyboard would stop at */}
-      <div className="bt__picture" inert>
+      <div className={fade ? "bt__picture pane__fade" : "bt__picture"} inert>
         {children}
       </div>
     </article>
@@ -40,7 +42,7 @@ export function PauseButton({ what, paused, onToggle }: PauseProps) {
   return (
     <button
       type="button"
-      className="bt-toggle"
+      className="pause-btn"
       aria-label={`${paused ? "Play" : "Pause"} the ${what} animation`}
       onClick={onToggle}
     >
