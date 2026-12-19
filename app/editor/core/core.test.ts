@@ -20,6 +20,7 @@ import {
 } from "./edit.ts";
 import { ask, fixture, LOG, tool, writeLog } from "./fixtures.ts";
 import { emptyHistory, record, redo, undo } from "./history.ts";
+import { allowSecret, findSecrets, hideSecret, secretsIn } from "./secrets.ts";
 import { listSessions, promptText, readMoments } from "./sessions.server.ts";
 import type { LaneId, Moment, Project } from "./types.ts";
 
@@ -587,4 +588,154 @@ test("words given to a clip replace what its frame says, and keep the rest", () 
   );
   assert.match(edit, /^The fix$/m);
   assert.match(edit, /^\+ x$/m);
+});
+
+// --- Secrets ----------------------------------------------------------------
+
+test("keys, .env values, random strings, emails and home folders are found", () => {
+  const found = (text: string, file?: string) =>
+    findSecrets(text, file).map(({ kind, value }) => `${kind}: ${value}`);
+  assert.deepEqual(found("export OPENAI_API_KEY=sk-proj-Ab12Cd34Ef56Gh78Ij90Kl12"), [
+    "key: sk-proj-Ab12Cd34Ef56Gh78Ij90Kl12",
+  ]);
+  assert.deepEqual(found("git push https://ghp_0123456789abcdefghijABCDEFGHIJ012345@github.com"), [
+    "key: ghp_0123456789abcdefghijABCDEFGHIJ012345",
+  ]);
+  assert.deepEqual(found("aws configure set aws_access_key_id AKIAIOSFODNN7EXAMPLE"), [
+    "key: AKIAIOSFODNN7EXAMPLE",
+  ]);
+  assert.deepEqual(found("DATABASE_PASSWORD=hunter2hunter2"), ["env value: hunter2hunter2"]);
+  assert.deepEqual(found('export STRIPE_SECRET="whsec_live_x"'), ["env value: whsec_live_x"]);
+  assert.deepEqual(found("SITE_NAME=Diffreel", ".env.local"), ["env value: Diffreel"]);
+  assert.deepEqual(found('const client = new Client({ apiKey: "a1b2c3d4e5" });'), [
+    "env value: a1b2c3d4e5",
+  ]);
+  assert.deepEqual(found("token 9fK2mQ7xLp3vR8tY1wZ6bN4cH0jD5sGe in the header"), [
+    "random string: 9fK2mQ7xLp3vR8tY1wZ6bN4cH0jD5sGe",
+  ]);
+  assert.deepEqual(found("Mail ada.lovelace@fastmail.com about it"), [
+    "email: ada.lovelace@fastmail.com",
+  ]);
+  assert.deepEqual(found("cd /Users/ada/Documents/app && ls /home/dev/.ssh"), [
+    "home folder: ada",
+    "home folder: dev",
+  ]);
+});
+
+test("ordinary code and output are not taken for secrets", () => {
+  const ordinary = [
+    'import { useTimelinePlayheadState2 } from "../../editor/ui/timeline-controller-v2";',
+    "const token = await getToken(request);",
+    'const config = { key: "row", type: "password", placeholder: "Your API key" };',
+    "export const DEFAULT_THEME = { mode: 'dark', palette: 'ink' };",
+    "NODE_ENV=production PORT=3000 npm run start",
+    "[main 1a2b3c4] Check the user is active",
+    "app/landing/bento/code-tile.tsx | 12 ++++++------",
+    "node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+    "✓ a draft keeps the best turns that fit the length (0.412ms)",
+    "git remote add origin git@github.com:diffreel/diffreel.git",
+    "Installed react@19.2.8 and @types/node@22.10.1",
+    "https://diffreel.vercel.app/assets/og/share-card-1200x630.png",
+    ".tl__head { will-change: transform; transform: translateX(calc(var(--x) * 1px)); }",
+    "const passwordField = form.elements.namedItem('password');",
+    "ls /Users/Shared && echo $HOME/projects",
+    "S=/private/tmp/claude-501/s/383240661211/scratchpad; cd ~/Documents",
+    "commit 52d824114f727ee026eb3737264c7afdc8f302b2",
+    "52d824114f727ee026eb3737264c7afdc8f302b2\trefs/heads/main",
+    "52d824114f727ee026eb3737264c7afdc8f302b2\tHEAD",
+  ];
+  for (const line of ordinary) assert.deepEqual(findSecrets(line), [], line);
+});
+
+/** A video with a key, a password, an email and a home folder planted in what it shows. */
+function plantedVideo(): Project {
+  const at = "2026-12-17T10:00:00Z";
+  return {
+    format: "diffreel/1",
+    name: "Planted",
+    size: { width: 1920, height: 1080 },
+    fps: 30,
+    sessions: [{ id: "s1", path: "s1.jsonl" }],
+    moments: {
+      m1: {
+        id: "m1",
+        session: "s1",
+        at,
+        kind: "ask",
+        title: "Use sk-ant-api03-AbCdEf0123456789XyZaBcD for it",
+      },
+      m2: {
+        id: "m2",
+        session: "s1",
+        at,
+        kind: "command",
+        title: "cat /Users/ada/app/.env",
+        command: "cat /Users/ada/app/.env",
+        detail: "DATABASE_PASSWORD=hunter2hunter2\nPORT=3000",
+        cwd: "/Users/ada/app",
+      },
+      m3: {
+        id: "m3",
+        session: "s1",
+        at,
+        kind: "edit",
+        title: "Edited mail.ts",
+        cwd: "/Users/ada/app",
+        code: {
+          file: "/Users/ada/app/src/mail.ts",
+          removed: [],
+          added: ['const to = "ada.lovelace@fastmail.com";'],
+        },
+      },
+      m4: {
+        id: "m4",
+        session: "s1",
+        at,
+        kind: "reply",
+        title: "Done",
+        detail: "It logs in with hunter2hunter2 now.",
+      },
+    },
+    clips: [
+      { id: "c1", lane: "chat", start: 0, length: 3, moment: "m1" },
+      { id: "c2", lane: "terminal", start: 3, length: 3, moment: "m2" },
+      { id: "c3", lane: "code", start: 6, length: 3, moment: "m3" },
+      { id: "c4", lane: "chat", start: 9, length: 3, moment: "m4" },
+      { id: "c5", lane: "captions", start: 0, length: 12, text: "Mail ada.lovelace@fastmail.com" },
+    ],
+  };
+}
+
+test("a video's secrets are listed with the clips they show in, and drawn as dots", () => {
+  const project = plantedVideo();
+  const list = secretsIn(project);
+  assert.deepEqual(
+    list.map(({ kind, clips, count }) => ({ kind, clips, count })),
+    [
+      { kind: "key", clips: ["c1"], count: 1 },
+      { kind: "home folder", clips: ["c2"], count: 1 },
+      { kind: "env value", clips: ["c2", "c4"], count: 2 },
+      { kind: "email", clips: ["c3", "c5"], count: 2 },
+    ],
+  );
+  assert.equal(list[0]?.preview, "sk-a…cD");
+  assert.ok(list.every((each) => /^[0-9a-f]{4}$/.test(each.id)));
+
+  const html = composition(project);
+  for (const value of ["sk-ant-api03", "hunter2hunter2", "ada.lovelace", "/Users/ada"]) {
+    assert.ok(!html.includes(value), `${value} is not in the composition`);
+  }
+  assert.match(html, /DATABASE_PASSWORD=••••/);
+  assert.match(html, /src\/mail\.ts/, "the file is still named from the folder worked in");
+
+  const email = list[3]?.id ?? "";
+  const allowed = allowSecret(project, email);
+  assert.equal(allowed.note, "Let ada.…om (email) through; it shows in 2 places.");
+  assert.match(composition(allowed.project), /ada\.lovelace@fastmail\.com/);
+  assert.equal(secretsIn(allowed.project)[3]?.allowed, true);
+  assert.equal(project.secrets, undefined, "the video it was given is untouched");
+  const hidden = hideSecret(allowed.project, email);
+  assert.equal(hidden.note, "Hid ada.…om (email) again.");
+  assert.ok(!composition(hidden.project).includes("ada.lovelace"));
+  assert.throws(() => allowSecret(project, "zzzz"), /There is no secret "zzzz"/);
 });

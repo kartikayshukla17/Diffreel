@@ -1,0 +1,776 @@
+/*
+  The editor. Every colour, size and corner is a token from app/app.css (taken from there when
+  diffreel open builds this page) and the rules for them are in skills.md. Dark, dense and quiet,
+  so the video is the brightest thing on screen.
+*/
+@import "diffreel:tokens";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--background-color-screen);
+  color: var(--text-color-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--outline-color-focus);
+  outline-offset: 2px;
+}
+
+/* --- Frame --------------------------------------------------------------- */
+
+.editor {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--spacing-agent);
+  grid-template-rows: var(--spacing-topbar) auto minmax(0, 1fr) var(--spacing-timeline);
+  grid-template-areas:
+    "top top"
+    "notice notice"
+    "stage side"
+    "timeline timeline";
+}
+
+.editor--message {
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: var(--text-color-secondary);
+}
+
+.editor--message h1 {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  color: var(--text-color-primary);
+}
+
+/* --- Top bar ------------------------------------------------------------- */
+
+.topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  background: var(--background-color-surface);
+  border-bottom: 1px solid var(--border-color-separator);
+  min-width: 0;
+}
+
+.topbar__name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.topbar__length,
+.topbar__saved {
+  color: var(--text-color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topbar__space {
+  flex: 1;
+}
+
+.topbar__panel {
+  display: none;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--background-color-raised);
+  color: var(--text-color-primary);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    background-color 150ms var(--ease-ui),
+    scale 150ms var(--ease-ui);
+}
+
+/* A larger invisible area to press, as the button is only 28px tall. */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -0.375rem -0.125rem;
+}
+
+.btn:not(:disabled):active {
+  background: var(--background-color-raised-active);
+  scale: 0.97;
+}
+
+.btn:disabled {
+  color: var(--text-color-disabled);
+  cursor: default;
+}
+
+.btn--action {
+  background: var(--background-color-action);
+  color: var(--text-color-inverse);
+  font-weight: 500;
+}
+
+.btn--action:not(:disabled):active {
+  background: var(--background-color-action-hover);
+}
+
+.btn--action:disabled {
+  background: var(--background-color-action-hover);
+  color: var(--text-color-inverse);
+}
+
+.btn--quiet {
+  background: transparent;
+  color: var(--text-color-secondary);
+}
+
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    background: var(--background-color-raised-hover);
+  }
+
+  .btn--action:not(:disabled):hover {
+    background: var(--background-color-action-hover);
+  }
+}
+
+/* --- Notice -------------------------------------------------------------- */
+
+.notice {
+  grid-area: notice;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--background-color-raised);
+  border-bottom: 2px solid var(--border-color-danger);
+  color: var(--text-color-primary);
+}
+
+.notice[role="status"] {
+  border-bottom-color: var(--border-color-separator);
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 0.0625rem;
+}
+
+/* --- Player -------------------------------------------------------------- */
+
+.stage {
+  grid-area: stage;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--spacing-controls);
+  min-width: 0;
+  min-height: 0;
+  background: var(--background-color-screen);
+}
+
+.player {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  /* The video keeps at least 16px of empty space on every side. */
+  padding: 1rem;
+}
+
+.player__frame {
+  width: min(100cqw, 100cqh * 16 / 9);
+  max-height: 100cqh;
+  border-radius: var(--radius-clip);
+  overflow: hidden;
+  background: var(--background-color-screen);
+}
+
+.player__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  border-top: 1px solid var(--border-color-separator);
+  background: var(--background-color-surface);
+  min-width: 0;
+}
+
+.controls__play {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-color-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.controls__play:active {
+  scale: 0.96;
+}
+
+.controls__time {
+  color: var(--text-color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.controls__time > span {
+  color: var(--text-color-primary);
+}
+
+.controls__said {
+  min-width: 0;
+  color: var(--text-color-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Panel --------------------------------------------------------------- */
+
+.side {
+  grid-area: side;
+  min-height: 0;
+  background: var(--background-color-surface);
+  border-left: 1px solid var(--border-color-separator);
+}
+
+.panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 0.75rem;
+}
+
+.panel__head h2 {
+  font-weight: 500;
+}
+
+.panel__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.changes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0 0.75rem 0.75rem;
+  list-style: none;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.change {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-control);
+  background: var(--background-color-raised);
+}
+
+/* The newest change is the one Undo takes back. */
+.change:first-child {
+  box-shadow: inset 0 0 0 1px var(--border-color-control);
+}
+
+.change p {
+  text-wrap: pretty;
+}
+
+.change time {
+  color: var(--text-color-muted);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+}
+
+.panel__empty {
+  padding: 0.75rem;
+  color: var(--text-color-secondary);
+  display: grid;
+  gap: 0.25rem;
+  text-wrap: pretty;
+}
+
+.panel__empty-title {
+  color: var(--text-color-primary);
+  font-weight: 500;
+}
+
+/* --- Secrets ------------------------------------------------------------- */
+
+.panel__intro {
+  padding: 0 0.75rem 0.75rem;
+  color: var(--text-color-secondary);
+  text-wrap: pretty;
+}
+
+.secrets {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0 0.75rem 0.75rem;
+  list-style: none;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+/* A row holds a button, so it is outlined rather than filled with the button's colour. */
+.secret {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color-separator);
+  border-radius: var(--radius-control);
+}
+
+.secret__what {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.secret__what code {
+  font-family: var(--font-mono);
+  color: var(--text-color-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.secret__state,
+.secret__where {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--text-color-muted);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+}
+
+.secret > .btn {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-color-secondary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.count {
+  color: var(--text-color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.details {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.75rem 0.75rem;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.details__name {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  overflow-wrap: anywhere;
+}
+
+.details__command {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-control);
+  background: var(--background-color-screen);
+  color: var(--text-color-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 8rem;
+  overflow-y: auto;
+}
+
+.details__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.details__hint {
+  color: var(--text-color-muted);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  text-wrap: pretty;
+}
+
+.details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field > span,
+.field > label {
+  color: var(--text-color-muted);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border-color-control);
+  border-radius: var(--radius-field);
+  background: var(--background-color-screen);
+  color: var(--text-color-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  resize: vertical;
+}
+
+/* Smaller text makes a phone zoom into the field. */
+@media (pointer: coarse) {
+  .field input,
+  .field textarea {
+    font-size: var(--text-body);
+  }
+}
+
+/* --- Timeline ------------------------------------------------------------ */
+
+.tl {
+  grid-area: timeline;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  padding: 0.5rem 0.75rem 0.75rem 0;
+  background: var(--background-color-surface);
+  border-top: 1px solid var(--border-color-separator);
+  min-height: 0;
+  user-select: none;
+}
+
+.tl__names,
+.tl__area {
+  display: grid;
+  grid-template-rows: var(--spacing-ruler) var(--spacing-lane-video) var(--spacing-lane-voice) var(
+      --spacing-lane-captions
+    );
+  row-gap: 0.5rem;
+  align-content: start;
+}
+
+.tl__names {
+  padding-left: 0.75rem;
+  color: var(--text-color-muted);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+}
+
+.tl__name {
+  align-self: center;
+}
+
+.tl__area {
+  position: relative;
+  min-width: 0;
+}
+
+.tl__ruler {
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+  color: var(--text-color-muted);
+  font-size: var(--text-time);
+  line-height: var(--text-time--line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl__ruler span {
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  padding-left: 0.25rem;
+  white-space: nowrap;
+}
+
+.tl__lane {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  touch-action: none;
+}
+
+.tl__clip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-clip);
+  background: var(--background-color-clip);
+  color: var(--text-color-secondary);
+}
+
+.tl__clip[data-now] {
+  background: var(--background-color-clip-playing);
+  color: var(--text-color-primary);
+}
+
+/* Outside the clip, with a gap, so it is seen against the panel. */
+.tl__clip[data-selected] {
+  outline: 2px solid var(--color-now);
+  outline-offset: 2px;
+  z-index: 2;
+}
+
+/* A dragged clip follows the pointer exactly: no easing, above the rest. */
+.tl__clip[data-dragging] {
+  z-index: 3;
+  background: var(--background-color-clip-playing);
+}
+
+.tl__face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.375rem 0.75rem 0.375rem 0.5rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.tl__face:active {
+  cursor: grabbing;
+}
+
+.tl__face b {
+  display: block;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl__lane--captions .tl__face {
+  padding-block: 0.4375rem;
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+}
+
+.tl__trim {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 0.5rem;
+  cursor: ew-resize;
+  touch-action: none;
+  border-radius: 0 var(--radius-clip) var(--radius-clip) 0;
+}
+
+.tl__trim::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  right: 0.1875rem;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--text-color-muted);
+  opacity: 0;
+}
+
+.tl__clip[data-selected] .tl__trim::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .tl__clip:hover .tl__trim::after {
+    opacity: 1;
+  }
+
+  .tl__clip:not([data-now]):hover {
+    color: var(--text-color-primary);
+  }
+}
+
+.tl__head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.0625rem;
+  width: 2px;
+  background: var(--color-now);
+  z-index: 4;
+  cursor: ew-resize;
+  touch-action: none;
+  /* It moves on every frame while the video plays. */
+  will-change: transform;
+}
+
+/* The knob on the ruler, and a wider area to grab. */
+.tl__head::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -0.3125rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.1875rem 0.1875rem 50% 50%;
+  background: var(--color-now);
+}
+
+.tl__head::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.375rem;
+}
+
+/* --- Narrow screens -------------------------------------------------------- */
+
+/* Under 1024 wide the panel folds to a button in the top bar. */
+@media (max-width: 64em) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "notice"
+      "stage"
+      "timeline";
+  }
+
+  .topbar__panel {
+    display: inline-flex;
+  }
+
+  .side {
+    display: none;
+  }
+
+  .editor[data-panel-open] .side {
+    display: block;
+    position: fixed;
+    top: calc(var(--spacing-topbar) + 0.5rem);
+    right: 0.5rem;
+    bottom: calc(var(--spacing-timeline) + 0.5rem);
+    width: min(var(--spacing-agent), calc(100% - 1rem));
+    border: 1px solid var(--border-color-edge);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-float);
+    overflow: hidden;
+    z-index: 10;
+  }
+}
+
+/* Under 640 wide the timeline keeps the video and voice lanes, without names or captions. */
+@media (max-width: 40em) {
+  .tl {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0.75rem;
+  }
+
+  .tl__names,
+  .tl__lane--captions {
+    display: none;
+  }
+
+  .topbar__length,
+  .topbar__saved {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .controls__play {
+    transition: none;
+  }
+}

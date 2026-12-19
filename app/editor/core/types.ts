@@ -53,6 +53,8 @@ export interface Project {
   clips: Clip[];
   /** The "Made with Diffreel" card after the video, added at export. On unless false. */
   endCard?: boolean;
+  /** Secrets, by id: those let through on purpose, and those someone has seen listed. */
+  secrets?: { allowed?: string[]; seen?: string[] };
 }
 
 /** Which lane a moment lands on. */

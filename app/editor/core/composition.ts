@@ -22,6 +22,7 @@ import {
   UserIcon,
 } from "@pikaicons/core-free";
 import { duration } from "./edit.ts";
+import { hide } from "./secrets.ts";
 import { type Clip, LANES, type Moment, type Project } from "./types.ts";
 
 export const COMPOSITION_ID = "diffreel";
@@ -246,7 +247,9 @@ body { margin: 0; }
 .end-card .end-card__site { font-size: 40px; font-weight: 400; color: var(--muted); }
 `;
 
-export function composition(project: Project): string {
+/** The video as HTML, with every secret not let through drawn as dots. */
+export function composition(video: Project): string {
+  const project = hide(video);
   const { width, height } = project.size;
   const shown = project.clips.filter((clip) => clip.lane !== "captions").sort(byStart);
   const captions = project.clips.filter((clip) => clip.lane === "captions").sort(byStart);

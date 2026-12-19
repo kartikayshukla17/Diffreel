@@ -6,8 +6,9 @@ import { execFile, execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, realpath, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { test } from "node:test";
+import { type TestContext, test } from "node:test";
 import { promisify } from "node:util";
+import { composition } from "../app/editor/core/composition.ts";
 import { ask, LOG, result, tool } from "../app/editor/core/fixtures.ts";
 import type { Project } from "../app/editor/core/types.ts";
 
@@ -258,4 +259,280 @@ test("every edit can be undone and redone, from a history beside the video", asy
   assert.equal(none.code, 1);
   assert.match(none.stderr, /^There is nothing to undo\./);
   assert.equal(await length(), "0:19.5", "undo with nothing to undo changes nothing");
+});
+
+test("export waits until the secrets have been seen, and one can be let through", async () => {
+  const key = "sk-ant-api03-AbCdEf0123456789XyZaBcD";
+  const { work, run, runWith } = await workspace([
+    ask(`deploy with the key ${key}`),
+    tool("toolu_eeee0001", "Bash", { command: "npm test" }),
+    result("toolu_eeee0001", "12 passed"),
+  ]);
+  await run("new", "s1", "--name", "Deploy");
+  const noFfmpeg = { HYPERFRAMES_FFMPEG_PATH: "/nowhere/ffmpeg" };
+
+  const held = await runWith(noFfmpeg, "export", "deploy");
+  assert.equal(held.code, 1);
+  assert.equal(
+    held.stderr,
+    "Export waits until you've seen what it will hide: 1 secret, drawn as dots. See it with: diffreel secrets deploy\n",
+  );
+
+  const listed = await run("secrets", "deploy");
+  assert.equal(listed.code, 0, listed.stderr);
+  const id = listed.stdout.match(/^([0-9a-f]{4}) +key +sk-a…cD +2 places: c1, c\d+$/m)?.[1];
+  assert.ok(id, listed.stdout);
+  assert.match(listed.stdout, /^1 secret, drawn as dots in the video:$/m);
+  assert.match(
+    listed.stdout,
+    /Let one through on purpose with: diffreel secrets deploy --allow <id>/,
+  );
+
+  const past = await runWith(noFfmpeg, "export", "deploy");
+  assert.match(past.stderr, /^Export needs ffmpeg/, "seen, so export goes on to render");
+
+  const allowed = await run("secrets", "deploy", "--allow", id);
+  assert.equal(allowed.stdout, "Let sk-a…cD (key) through; it shows in 2 places.\n");
+  const saved = JSON.parse(
+    await readFile(path.join(work, "videos", "deploy.diffreel.json"), "utf8"),
+  );
+  assert.deepEqual(saved.secrets.allowed, [id]);
+  assert.match(
+    (await run("secrets", "deploy")).stdout,
+    /key +sk-a…cD +2 places: c1, c\d+ +let through$/m,
+  );
+  assert.match((await run("undo", "deploy")).stdout, /^Undid: Let sk-a…cD \(key\) through/);
+
+  await run("text", "deploy", "c1", "Mail ada.lovelace@fastmail.com");
+  const again = await runWith(noFfmpeg, "export", "deploy");
+  assert.match(again.stderr, /^Export waits until you've seen what it will hide: 1 new secret/);
+});
+
+// --- The editor ------------------------------------------------------------
+
+/** Run `diffreel open` in the background; resolves with its address once it is listening. */
+async function openEditor(
+  t: TestContext,
+  work: string,
+  video: string,
+  env: Record<string, string> = {},
+) {
+  const { spawn } = await import("node:child_process");
+  const child = spawn("node", [COMMAND, "open", video, "--no-browser"], {
+    cwd: work,
+    env: { ...process.env, DIFFREEL_IDLE: "1", ...env },
+  });
+  t.after(() => child.kill());
+  let out = "";
+  const exited = new Promise<number | null>((resolve) => child.on("exit", resolve));
+  const address = await new Promise<string>((resolve, reject) => {
+    child.stdout.on("data", (chunk: Buffer) => {
+      out += chunk;
+      const found = out.match(/http:\/\/127\.0\.0\.1:\d+\//);
+      if (found) resolve(found[0]);
+    });
+    child.stderr.on("data", (chunk: Buffer) => {
+      out += chunk;
+    });
+    exited.then(() => reject(new Error(`open exited: ${out}`)));
+  });
+  return { address, exited, child, output: () => out };
+}
+
+/** Read server-sent events until one matches. */
+async function nextEvent(
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  wanted: (data: {
+    project?: Project;
+    error?: string;
+    exportError?: string;
+    unseen?: number;
+    secrets?: { id: string; allowed: boolean }[];
+  }) => boolean,
+) {
+  const decoder = new TextDecoder();
+  let buffer = "";
+  const limit = Date.now() + 5000;
+  for (;;) {
+    const left = limit - Date.now();
+    const { value, done } = await Promise.race([
+      reader.read(),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("No such event within 5 seconds")), Math.max(left, 0)),
+      ),
+    ]);
+    if (done) throw new Error("The event stream ended");
+    buffer += decoder.decode(value, { stream: true });
+    for (let end = buffer.indexOf("\n\n"); end >= 0; end = buffer.indexOf("\n\n")) {
+      const block = buffer.slice(0, end);
+      buffer = buffer.slice(end + 2);
+      const line = block.split("\n").find((each) => each.startsWith("data: "));
+      if (!line) continue;
+      const data = JSON.parse(line.slice(6));
+      if (wanted(data)) return data;
+    }
+  }
+}
+
+test("open serves the video to the editor, and stops when the page closes", async (t) => {
+  const { work, run } = await workspace();
+  await run("new", "s1", "--name", "Login fix");
+  const editor = await openEditor(t, work, "login-fix");
+  assert.match(
+    editor.output(),
+    /^Editor open at http:\/\/127\.0\.0\.1:\d+\/ for videos\/login-fix\.diffreel\.json/m,
+  );
+
+  const page = await fetch(editor.address);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /<div id="editor">/);
+
+  const events = await fetch(new URL("api/events", editor.address));
+  const reader = events.body?.getReader();
+  assert.ok(reader);
+  const first = await nextEvent(reader, (data) => Boolean(data.project));
+  assert.equal(first.project?.name, "Login fix");
+
+  await reader.cancel();
+  assert.equal(await editor.exited, 0, "the server stops once no page is open");
+});
+
+test("the editor follows the agent's changes, and keeps the last good video when the file breaks", async (t) => {
+  const { work, run } = await workspace();
+  await run("new", "s1", "--name", "Login fix");
+  const editor = await openEditor(t, work, "login-fix");
+  const reader = (await fetch(new URL("api/events", editor.address))).body?.getReader();
+  assert.ok(reader);
+  await nextEvent(reader, (data) => Boolean(data.project));
+
+  const started = Date.now();
+  await run("remove", "login-fix", "c2");
+  const changed = (await nextEvent(reader, (data) => data.project?.clips.length === 7)) as {
+    changes: { note: string }[];
+  };
+  assert.ok(Date.now() - started < 3000, "the page hears of a change within a second of it");
+  assert.equal(
+    changed.changes[0]?.note,
+    "Removed c2 (Edited login.ts); the video is now 0:14.5 long.",
+  );
+
+  await writeFile(path.join(work, "videos", "login-fix.diffreel.json"), '{"format": "diffr');
+  const broken = await nextEvent(reader, (data) => Boolean(data.error));
+  assert.equal(broken.error, "It could not be read as JSON.");
+  assert.equal(broken.project?.clips.length, 7, "the last good video stays");
+
+  await reader.cancel();
+  await editor.exited;
+});
+
+test("hand edits use the same rules and history as the command, and only the editor may send them", async (t) => {
+  const { work, run } = await workspace();
+  await run("new", "s1", "--name", "Login fix");
+  const editor = await openEditor(t, work, "login-fix");
+  const post = (route: string, body: unknown, origin = editor.address.slice(0, -1)) =>
+    fetch(new URL(route, editor.address), {
+      method: "POST",
+      headers: { "content-type": "application/json", origin },
+      body: JSON.stringify(body),
+    });
+
+  const trimmed = await post("api/edit", { edit: "trim", clip: "c1", length: 4 });
+  assert.equal(trimmed.status, 200);
+  assert.deepEqual(await trimmed.json(), { note: "c1 now lasts 4 s; the video is 0:20.5 long." });
+
+  const refused = await post("api/edit", { edit: "remove", clip: "c99" });
+  assert.equal(refused.status, 400);
+  assert.match((await refused.json()).error, /There is no clip "c99"/);
+
+  const moved = await post("api/edit", { edit: "move", clip: "c1", start: 30 });
+  assert.equal(moved.status, 200);
+  const undone = await post("api/undo", {});
+  assert.deepEqual(await undone.json(), {
+    note: "Undid: Moved c1 to 0:30.0 on the chat lane. The video is 0:20.5 long.",
+  });
+  const fromCommand = await run("undo", "login-fix");
+  assert.equal(fromCommand.stdout, "Undid: c1 now lasts 4 s. The video is 0:19.5 long.\n");
+
+  const elsewhere = await post("api/edit", { edit: "remove", clip: "c1" }, "https://example.com");
+  assert.equal(elsewhere.status, 403);
+  assert.match((await run("show", "login-fix")).stdout, /· 0:19\.5 ·/, "nothing changed");
+});
+
+test("the editor's player plays the export's own composition, from this machine", async (t) => {
+  const { work, run } = await workspace();
+  await run("new", "s1", "--name", "Login fix");
+  const editor = await openEditor(t, work, "login-fix");
+  const project = JSON.parse(
+    await readFile(path.join(work, "videos", "login-fix.diffreel.json"), "utf8"),
+  ) as Project;
+
+  const shown = await (await fetch(new URL("composition/index.html", editor.address))).text();
+  // The runtime times the clips, as the renderer's own does at export.
+  const runtime = '<script src="/player/hyperframe.runtime.iife.js"></script>';
+  assert.ok(shown.includes(runtime), "the composition loads the HyperFrames runtime");
+  assert.equal(shown.replace(runtime, ""), composition(project));
+  const font = await fetch(new URL("composition/fonts/geist-mono-400.woff2", editor.address));
+  assert.equal(font.status, 200);
+  for (const script of ["hyperframes-player.global.js", "hyperframe.runtime.iife.js"]) {
+    const served = await fetch(new URL(`player/${script}`, editor.address));
+    assert.equal(served.status, 200, script);
+    assert.match(served.headers.get("content-type") ?? "", /javascript/);
+  }
+});
+
+test("the editor lists the secrets without their values, holds export until they are seen, and lets one through", async (t) => {
+  const key = "sk-ant-api03-AbCdEf0123456789XyZaBcD";
+  const { work, run } = await workspace([
+    ask(`deploy with the key ${key}`),
+    tool("toolu_eeee0001", "Bash", { command: "npm test" }),
+    result("toolu_eeee0001", "12 passed"),
+  ]);
+  await run("new", "s1", "--name", "Deploy");
+  const editor = await openEditor(t, work, "deploy", {
+    HYPERFRAMES_FFMPEG_PATH: "/nowhere/ffmpeg",
+  });
+  const post = (route: string, body: unknown) =>
+    fetch(new URL(route, editor.address), {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: editor.address.slice(0, -1) },
+      body: JSON.stringify(body),
+    });
+  const reader = (await fetch(new URL("api/events", editor.address))).body?.getReader();
+  assert.ok(reader);
+
+  const first = await nextEvent(reader, (data) => Boolean(data.project));
+  assert.equal(first.unseen, 1);
+  assert.deepEqual(
+    first.secrets.map(({ kind, preview, clips, allowed }: Record<string, unknown>) => ({
+      kind,
+      preview,
+      clips,
+      allowed,
+    })),
+    [{ kind: "key", preview: "sk-a…cD", clips: ["c1", "c3"], allowed: false }],
+  );
+  assert.ok(!JSON.stringify(first).includes(key), "the page is never sent the secret itself");
+
+  const held = await post("api/export", {});
+  assert.equal(held.status, 400);
+  assert.deepEqual(await held.json(), {
+    error:
+      "Export waits until you've seen what it will hide: 1 secret, drawn as dots. It's listed under Secrets.",
+  });
+
+  assert.equal((await post("api/seen", {})).status, 200);
+  await nextEvent(reader, (data) => data.unseen === 0);
+
+  const allowed = await post("api/edit", { edit: "allow", secret: first.secrets[0].id });
+  assert.deepEqual(await allowed.json(), {
+    note: "Let sk-a…cD (key) through; it shows in 2 places.",
+  });
+  await nextEvent(reader, (data) => data.secrets?.[0]?.allowed === true);
+  const shown = await (await fetch(new URL("composition/index.html", editor.address))).text();
+  assert.ok(shown.includes(key), "the player shows it as it is once let through");
+
+  assert.equal((await post("api/export", {})).status, 200);
+  const stopped = await nextEvent(reader, (data) => Boolean(data.exportError));
+  assert.match(stopped.exportError ?? "", /^Export needs ffmpeg/, "export went on to render");
+  await reader.cancel();
 });

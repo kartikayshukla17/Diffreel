@@ -472,6 +472,21 @@ Editor
 - Every screen has its own address, so it can be linked and the back button works.
 - Headings go in order: one `h1`, then `h2`, then `h3`.
 
+## The editor
+
+`diffreel open <video>` serves the editor from `app/editor/`: `server/` is the local server, `ui/` the page.
+
+- The page is built once, in memory, when `open` starts (esbuild, `server/bundle.server.ts`). Never a development server, and nothing keeps running after the page closes.
+- Its tokens are taken from `app/app.css` as it builds, so the editor and the tokens never drift. `ui/editor.css` uses them as `var(--background-color-surface)` and so on: never a hex value.
+- The player is HyperFrames' own `<hyperframes-player>`, playing the composition the export renders. Its script and runtime are served by the editor, never fetched from a CDN.
+- The timeline has the site's three lanes. Clips on the chat, code, terminal and browser lanes of the file all sit on the video lane, and keep their own lane when moved.
+- The panel lists changes, newest first, with Undo and Redo at its head. Selecting a clip swaps it for the clip's details. Escape goes back.
+- Keys: Space plays and pauses, the arrows move the playhead 1 s (5 s with Shift), Home goes to the start, S splits the selected clip at the playhead, Delete removes it, Cmd or Ctrl and Z undoes, with Shift redoes.
+- A refused edit shows its sentence in a notice with a heavy edge and an icon, and changes nothing. A file that can't be read keeps the last good video on screen with the reason above it.
+- Only the editor's own page may change the video: the server checks the origin of every change.
+- Secrets: the page is sent the video with its secrets already drawn as dots, and the list of them without their values. A Secrets button in the top bar, with the count, shows only when there are some, and swaps the panel for the list. Each row says its kind, its start and end in code type, "Drawn as dots" or "Shown as it is" with an eye icon, and the clips it is in as links. Its button is "Let through" or "Hide again". Rows are outlined, not filled, because they hold a filled button.
+- Export is never disabled for secrets. Pressed before the list has been seen, it says why in the notice and opens the list; once the list is on screen, it says to press Export again.
+
 ## Before calling a screen done
 
 - [ ] One thing is seen first, and there is one filled button
@@ -489,6 +504,8 @@ Editor
 
 ## Decisions
 
+- **2026-12-19** Secrets are drawn as dots in the editor too, not only in the export, so the timeline and the player never show what the file will hide. Being on screen in the Secrets list counts as seen, the same as running `diffreel secrets`.
+- **2026-12-19** The real editor is built in memory by `diffreel open`, with its tokens taken from `app/app.css` as it builds, so there is one place to change them. Its timeline uses the site's three lanes, so the editor and the site's picture of it match.
 - **2026-12-18** Video frames are drawn at phone size: a 1920 frame shows at a fifth of its size on a phone, so the smallest text is 40px, and long code is cut, never shrunk. A code change marks its lines with `-` and `+`, and a test says "Passed" or "Failed", so neither depends on colour.
 - **2026-12-18** Exports end with a 2-second "Made with Diffreel" card, on by default; `--no-end-card` turns it off and the video file remembers.
 

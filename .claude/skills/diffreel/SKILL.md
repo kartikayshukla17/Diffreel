@@ -14,8 +14,9 @@ Run it as `node cli/diffreel.ts` inside the Diffreel repo, or `diffreel` where i
 1. `diffreel sessions`: this folder's sessions, newest first, with their first prompt.
 2. `diffreel new <session> --length 60 --name "Fix the login bug"`: a first cut. It keeps each turn's ask, its biggest edits, the test that settled it and the commit, and drops what does not fit. Several sessions can go in one video: list them all. Commits bring their real diff from git, so work done through shell commands still shows code; if `new` says some scenes show no code, pass that sentence on: that work was never committed.
 3. `diffreel show <video>`: every clip with its time, lane and id. Read it before changing anything; ids are what the other commands take.
-4. Change what the person asks, one command at a time, then `show` again.
-5. `diffreel export <video>`: the MP4, written next to the video file and made on this machine. It prints progress, then the file's path: pass the path on. It ends with a 2-second "Made with Diffreel" card unless the person turns it off with `--no-end-card`, which the video file remembers (`--end-card` turns it back on). If export says Chrome or ffmpeg is missing, pass on the sentence: it says what to install.
+4. Change what the person asks, one command at a time, then `show` again. If the person wants to watch, run `diffreel open <video>` in the background first: the editor opens in their browser, follows every command you run within a second, and lists each change with undo. It stops when they close the page. Edits they make there by hand land in the same file and history, so `show` before changing anything after they have used it.
+5. `diffreel secrets <video>`: what the video hides. Keys, private settings, long random strings, emails and home folder names are drawn as dots in every frame and in the editor. Show the person the list it prints (each catch by its kind, the start and end of it, and the clips it shows in) and ask whether any should show as it is. Let one through only when they say so: `diffreel secrets <video> --allow <id>`, undone with `--hide <id>` or `undo`. Export waits until the list has been seen, and again whenever an edit brings in a new one.
+6. `diffreel export <video>`: the MP4, written next to the video file and made on this machine. It prints progress, then the file's path: pass the path on. It ends with a 2-second "Made with Diffreel" card unless the person turns it off with `--no-end-card`, which the video file remembers (`--end-card` turns it back on). If export says Chrome or ffmpeg is missing, pass on the sentence: it says what to install.
 
 ## Changing the video
 
@@ -38,4 +39,5 @@ Times are seconds or minutes:seconds. Lanes: chat, code, terminal, browser, voic
 - Never write the .diffreel.json yourself. The commands keep times, captions and lanes in step.
 - Captions are what a viewer reads: short, plain, in sentence case, about what happened ("Tests pass"), not the raw prompt. Rewrite draft captions with `text`.
 - A session can be very large. Never read the .jsonl log directly: `diffreel moments` with `--kind` or `--find` gives a short list.
+- Never let a secret through on your own judgement, and never print one's full value: the list shows only its start and end on purpose.
 - Compactions lose nothing: the log keeps every line, and Diffreel reads the log, not the summaries.

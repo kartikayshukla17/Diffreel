@@ -154,13 +154,13 @@ Numbers follow the order of work: a ticket only depends on lower numbers. Ticket
 
 **Blocked by:** 05.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The player shows the same frames the export renders, checked against one exported frame
-- [ ] The timeline shows every lane and clip with times, and the playhead moves with playback
-- [ ] Space plays and pauses; the arrow keys move the playhead
-- [ ] The server is the built editor, never a development server, and exits when the page closes
-- [ ] The editor follows the editor frame, tokens and states in the design rules, including loading and error states
+- [x] The player shows the same frames the export renders, checked against one exported frame
+- [x] The timeline shows every lane and clip with times, and the playhead moves with playback
+- [x] Space plays and pauses; the arrow keys move the playhead
+- [x] The server is the built editor, never a development server, and exits when the page closes
+- [x] The editor follows the editor frame, tokens and states in the design rules, including loading and error states
 
 ### 11: The editor follows the agent, live
 
@@ -168,12 +168,12 @@ Numbers follow the order of work: a ticket only depends on lower numbers. Ticket
 
 **Blocked by:** 09, 10.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The server watches the video file and the page updates within a second of a change
-- [ ] The panel lists changes from the shared history, newest first, with their sentences
-- [ ] Undo in the panel undoes the same step `diffreel undo` would
-- [ ] A half-written or broken file never blanks the editor: it keeps the last good video and says what's wrong
+- [x] The server watches the video file and the page updates within a second of a change
+- [x] The panel lists changes from the shared history, newest first, with their sentences
+- [x] Undo in the panel undoes the same step `diffreel undo` would
+- [x] A half-written or broken file never blanks the editor: it keeps the last good video and says what's wrong
 
 ### 12: Edit by hand on the timeline
 
@@ -181,13 +181,13 @@ Numbers follow the order of work: a ticket only depends on lower numbers. Ticket
 
 **Blocked by:** 09, 10.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Moving, trimming, splitting and deleting use the core's edit functions; a refused edit shows its sentence and changes nothing
-- [ ] Every hand edit is saved at once and undoable from the panel and from `diffreel undo`
-- [ ] Selecting a clip swaps the panel for its details; leaving the selection brings the change list back
-- [ ] Trimming and moving also work from the keyboard or fields, not only by dragging
-- [ ] The playhead and dragged clips follow the pointer exactly, with no easing
+- [x] Moving, trimming, splitting and deleting use the core's edit functions; a refused edit shows its sentence and changes nothing
+- [x] Every hand edit is saved at once and undoable from the panel and from `diffreel undo`
+- [x] Selecting a clip swaps the panel for its details; leaving the selection brings the change list back
+- [x] Trimming and moving also work from the keyboard or fields, not only by dragging
+- [x] The playhead and dragged clips follow the pointer exactly, with no easing
 
 **Test this set (needs the editor server, so ask first):** run `diffreel open` on a video, ask Claude Code to remove a scene and rewrite a caption, and watch the editor change; undo one change in the panel; drag and trim a clip by hand, then run `diffreel show` and check it matches.
 
@@ -201,13 +201,13 @@ Numbers follow the order of work: a ticket only depends on lower numbers. Ticket
 
 **Blocked by:** 05.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Each of the five kinds is caught in example text, and ordinary code is not caught (tests for both)
-- [ ] Catches are replaced in the composition's text, so no frame contains the original
-- [ ] `diffreel secrets <video>` lists every catch with a count; one can be let through on purpose, and that is recorded in the video file
-- [ ] `export` refuses to run until the list has been seen, and says how to see it
-- [ ] A test exports a video with a planted key and checks no frame text contains it
+- [x] Each of the five kinds is caught in example text, and ordinary code is not caught (tests for both)
+- [x] Catches are replaced in the composition's text, so no frame contains the original
+- [x] `diffreel secrets <video>` lists every catch with a count; one can be let through on purpose, and that is recorded in the video file
+- [x] `export` refuses to run until the list has been seen, and says how to see it
+- [x] A test exports a video with a planted key and checks no frame text contains it
 
 ### 14: Secrets in the editor
 
@@ -215,11 +215,11 @@ Numbers follow the order of work: a ticket only depends on lower numbers. Ticket
 
 **Blocked by:** 10, 13.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The editor shows the count and the list, each with where it appears
-- [ ] Letting one through or hiding it again updates the video file and the player
-- [ ] Export in the editor is held until the list is seen, with a sentence saying why
+- [x] The editor shows the count and the list, each with where it appears
+- [x] Letting one through or hiding it again updates the video file and the player
+- [x] Export in the editor is held until the list is seen, with a sentence saying why
 
 **Test this set:** plant a fake key and your email in an example session, make a video from it, check `diffreel secrets` and the editor list them, try to export before and after seeing the list, and check the MP4 shows only dots.
 

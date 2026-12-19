@@ -2,8 +2,8 @@
 // diffreel: make and edit videos of coding sessions from the command line.
 // Your own agent (Claude Code, Codex) calls this; so can you.
 
+import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { END_CARD } from "../app/editor/core/composition.ts";
@@ -21,11 +21,23 @@ import {
   splitClip,
   time,
   trimClip,
-  validate,
 } from "../app/editor/core/edit.ts";
 import { ExportError, exportVideo } from "../app/editor/core/export.server.ts";
-import { emptyHistory, type History, record, redo, undo } from "../app/editor/core/history.ts";
+import {
+  allowSecret,
+  hideSecret,
+  markSeen,
+  secretsIn,
+  waiting,
+} from "../app/editor/core/secrets.ts";
 import { findSession, listSessions, readMoments } from "../app/editor/core/sessions.server.ts";
+import {
+  applyChange,
+  clearHistory,
+  loadVideo,
+  saveVideo,
+  step,
+} from "../app/editor/core/store.server.ts";
 import {
   LANES,
   type LaneId,
@@ -33,6 +45,7 @@ import {
   type MomentKind,
   type Project,
 } from "../app/editor/core/types.ts";
+import { serveEditor } from "../app/editor/server/serve.server.ts";
 
 const HELP = `diffreel: make and edit videos of coding sessions
 
@@ -58,6 +71,15 @@ Change it (each prints what changed)
                                           a moment from the session, at the end or at a time
   diffreel undo <video>                   take back the last change, by anyone
   diffreel redo <video>                   put back the last change undone
+
+Watch and edit it
+  diffreel open <video> [--no-browser]    the editor in your browser; it follows every change
+                                          and stops when you close the page
+
+Check what it hides
+  diffreel secrets <video>                keys, passwords, emails and the like the video shows,
+                                          each drawn as dots. Export waits until you've seen it
+  diffreel secrets <video> --allow <id>   show one as it is, on purpose (--hide <id> to undo)
 
 Make the file
   diffreel export <video> [--no-end-card] an MP4 next to the video file, made on this machine.
@@ -108,39 +130,11 @@ function videoPath(ref: string | undefined): string {
 
 async function load(file: string): Promise<Project> {
   try {
-    return validate(JSON.parse(await readFile(file, "utf8")));
+    return await loadVideo(file);
   } catch (error) {
     if (error instanceof EditError) fail(`${file}: ${error.message}`);
-    fail(`${file} could not be read as JSON.`);
+    throw error;
   }
-}
-
-/** Write the whole file at once, so the editor never reads half of it. */
-async function save(file: string, value: Project | History) {
-  await mkdir(path.dirname(file), { recursive: true });
-  const temporary = `${file}.${process.pid}.tmp`;
-  await writeFile(temporary, `${JSON.stringify(value, null, 2)}\n`);
-  await rename(temporary, file);
-}
-
-/** The video's history of changes: a hidden file beside it. */
-function historyPath(file: string): string {
-  const name = path.basename(file).replace(/(\.diffreel)?\.json$/, "");
-  return path.join(path.dirname(file), `.${name}.history.json`);
-}
-
-async function loadHistory(file: string): Promise<History> {
-  try {
-    const history = JSON.parse(await readFile(historyPath(file), "utf8")) as History;
-    if (history.format === "diffreel-history/1") return history;
-  } catch {}
-  return emptyHistory();
-}
-
-/** Save a change to the video and add it to the video's history. */
-async function apply(file: string, before: Project, change: Change) {
-  await save(file, change.project);
-  await save(historyPath(file), record(await loadHistory(file), before, change));
 }
 
 function clock(iso: string): string {
@@ -184,6 +178,17 @@ function printProject(project: Project) {
   }
 }
 
+/** The address in the person's own browser. */
+function openBrowser(address: string) {
+  const [program, ...rest] =
+    process.platform === "darwin"
+      ? ["open"]
+      : process.platform === "win32"
+        ? ["cmd", "/c", "start", '""']
+        : ["xdg-open"];
+  spawn(program ?? "open", [...rest, address], { stdio: "ignore", detached: true }).unref();
+}
+
 // --- Commands --------------------------------------------------------------
 
 const { values: flags, positionals } = parseArgs({
@@ -191,6 +196,7 @@ const { values: flags, positionals } = parseArgs({
   allowNegative: true,
   options: {
     "end-card": { type: "boolean" },
+    browser: { type: "boolean" },
     kind: { type: "string" },
     find: { type: "string" },
     json: { type: "boolean" },
@@ -199,6 +205,8 @@ const { values: flags, positionals } = parseArgs({
     out: { type: "string" },
     lane: { type: "string" },
     at: { type: "string" },
+    allow: { type: "string" },
+    hide: { type: "string" },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -211,7 +219,7 @@ async function edit(change: (project: Project) => Change) {
   const project = await load(file);
   try {
     const result = change(project);
-    await apply(file, project, result);
+    await applyChange(file, project, result);
     console.log(result.note);
   } catch (error) {
     if (error instanceof EditError) fail(error.message);
@@ -282,8 +290,8 @@ async function main() {
     for (let n = 2; !flags.out && existsSync(out); n++) {
       out = path.resolve("videos", `${slug(name)}-${n}.diffreel.json`);
     }
-    await save(out, project);
-    await rm(historyPath(out), { force: true });
+    await saveVideo(out, project);
+    await clearHistory(out);
     console.log(`Made ${shownPath(out)} from ${all.length} moments.`);
     const codeless = scenesWithoutCode(all, project);
     if (codeless === 1) {
@@ -342,7 +350,7 @@ async function main() {
     const at = flags.at === undefined ? undefined : seconds(flags.at, "time");
     try {
       const result = addMoment(project, moment, at);
-      await apply(file, project, result);
+      await applyChange(file, project, result);
       return console.log(result.note);
     } catch (error) {
       if (error instanceof EditError) fail(error.message);
@@ -353,14 +361,47 @@ async function main() {
   if (command === "undo" || command === "redo") {
     const file = videoPath(args[0]);
     try {
-      const result = (command === "undo" ? undo : redo)(await loadHistory(file));
-      await save(file, result.project);
-      await save(historyPath(file), result.history);
-      return console.log(result.note);
+      return console.log((await step(file, command)).note);
     } catch (error) {
       if (error instanceof EditError) fail(error.message);
       throw error;
     }
+  }
+
+  if (command === "secrets") {
+    if (flags.allow) return edit((project) => allowSecret(project, flags.allow ?? ""));
+    if (flags.hide) return edit((project) => hideSecret(project, flags.hide ?? ""));
+    const file = videoPath(args[0]);
+    const project = await load(file);
+    const list = secretsIn(project);
+    if (!list.length) return console.log("The video shows nothing that looks secret.");
+    const some = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    const anyAllowed = list.some((each) => each.allowed);
+    console.log(
+      `${some(list.length, "secret")}, drawn as dots in the video${anyAllowed ? " unless let through" : ""}:`,
+    );
+    for (const each of list) {
+      console.log(
+        `${each.id}  ${each.kind.padEnd(14)}${each.preview.padEnd(10)}${some(each.count, "place")}: ${each.clips.join(", ")}${each.allowed ? "  let through" : ""}`,
+      );
+    }
+    console.log(`\nLet one through on purpose with: diffreel secrets ${args[0]} --allow <id>`);
+    console.log(`Hide it again with: diffreel secrets ${args[0]} --hide <id>`);
+    return saveVideo(file, markSeen(project));
+  }
+
+  if (command === "open") {
+    const file = videoPath(args[0]);
+    await load(file);
+    const idle = Number(process.env.DIFFREEL_IDLE) || undefined;
+    const editor = await serveEditor(file, { idle });
+    console.log(
+      `Editor open at ${editor.address} for ${shownPath(file)}. Close the page to stop it.`,
+    );
+    if (flags.browser !== false) openBrowser(editor.address);
+    process.on("SIGINT", () => editor.close());
+    await editor.closed;
+    return console.log("Editor closed.");
   }
 
   if (command === "export") {
@@ -370,10 +411,16 @@ async function main() {
     if (wanted !== undefined && wanted !== (project.endCard !== false)) {
       const before = project;
       project = { ...project, endCard: wanted };
-      await apply(file, before, {
+      await applyChange(file, before, {
         project,
         note: `Turned the end card ${wanted ? "on" : "off"}.`,
       });
+    }
+    const held = waiting(project);
+    if (held) {
+      fail(
+        `Export waits until you've seen what it will hide: ${held}, drawn as dots. See ${held.startsWith("1 ") ? "it" : "them"} with: diffreel secrets ${args[0]}`,
+      );
     }
     const out = `${file.replace(/(\.diffreel)?\.json$/, "")}.mp4`;
     let shown = -1;
