@@ -233,12 +233,12 @@ Numbers follow the order of work: a ticket only depends on lower numbers. Ticket
 
 **Blocked by:** 05.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The footage lane exists in the file format, the edit rules and the composition
-- [ ] A footage clip records its file and in-point; trimming changes what part plays
-- [ ] Its sound plays in the player and is in the exported MP4
-- [ ] A missing or unreadable file gives a sentence saying so, and nothing changes
+- [x] The footage lane exists in the file format, the edit rules and the composition
+- [x] A footage clip records its file and in-point; trimming changes what part plays
+- [x] Its sound plays in the player and is in the exported MP4
+- [x] A missing or unreadable file gives a sentence saying so, and nothing changes
 
 ### 16: Footage in the editor
 
@@ -246,11 +246,11 @@ Numbers follow the order of work: a ticket only depends on lower numbers. Ticket
 
 **Blocked by:** 12, 15.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Dropping a file adds a footage clip at the playhead through the same edit function as the command
-- [ ] Footage clips trim and move like other clips and land in the shared history
-- [ ] There is also a way to add footage without dragging
+- [x] Dropping a file adds a footage clip at the playhead through the same edit function as the command
+- [x] Footage clips trim and move like other clips and land in the shared history
+- [x] There is also a way to add footage without dragging
 
 ### 17: Square and vertical videos
 
@@ -258,12 +258,12 @@ Numbers follow the order of work: a ticket only depends on lower numbers. Ticket
 
 **Blocked by:** 06.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `export --size 16:9|1:1|9:16` and a size choice in the editor
-- [ ] Code and output are wrapped again for each shape, at a readable size
-- [ ] Captions and the end card fit every shape
-- [ ] Stills of each lane in each shape are checked by eye
+- [x] `export --size 16:9|1:1|9:16` and a size choice in the editor
+- [x] Code and output are wrapped again for each shape, at a readable size
+- [x] Captions and the end card fit every shape
+- [x] Stills of each lane in each shape are checked by eye
 
 **Test this set:** add one of your screen recordings to a video with the command, then drag another in from the editor; export it in all three shapes and watch each on your phone.
 

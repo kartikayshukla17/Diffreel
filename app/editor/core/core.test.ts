@@ -4,17 +4,20 @@ import { mkdir, mkdtemp, realpath, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { composition } from "./composition.ts";
+import { composition, footageName, type Shape } from "./composition.ts";
 import { draft } from "./draft.ts";
 import {
   addCaption,
+  addFootage,
   addMoment,
   duration,
   EditError,
+  label,
   moveClip,
   removeClip,
   setText,
   splitClip,
+  time,
   trimClip,
   validate,
 } from "./edit.ts";
@@ -22,7 +25,7 @@ import { ask, fixture, LOG, tool, writeLog } from "./fixtures.ts";
 import { emptyHistory, record, redo, undo } from "./history.ts";
 import { allowSecret, findSecrets, hideSecret, secretsIn } from "./secrets.ts";
 import { listSessions, promptText, readMoments } from "./sessions.server.ts";
-import type { LaneId, Moment, Project } from "./types.ts";
+import type { Clip, LaneId, Moment, Project } from "./types.ts";
 
 // --- Reading ---------------------------------------------------------------
 
@@ -417,6 +420,7 @@ function shown(
   moment: Omit<Moment, "id" | "session" | "at">,
   text?: string,
   lane: LaneId = "chat",
+  shape?: Shape,
 ): string {
   const project: Project = {
     format: "diffreel/1",
@@ -428,7 +432,7 @@ function shown(
     clips: [{ id: "c1", lane, start: 0, length: 3, moment: "m1", text }],
     endCard: false,
   };
-  const body = composition(project).split("<body>")[1] ?? "";
+  const body = composition(project, shape).split("<body>")[1] ?? "";
   return body
     .replace(/<svg[\s\S]*?<\/svg>/g, "")
     .replace(/<[^>]+>/g, "\n")
@@ -738,4 +742,172 @@ test("a video's secrets are listed with the clips they show in, and drawn as dot
   assert.equal(hidden.note, "Hid ada.…om (email) again.");
   assert.ok(!composition(hidden.project).includes("ada.lovelace"));
   assert.throws(() => allowSecret(project, "zzzz"), /There is no secret "zzzz"/);
+});
+
+// --- Footage ----------------------------------------------------------------
+
+const RECORDING = { file: "../recordings/demo.mov", duration: 8, audio: true };
+
+test("footage goes on its own lane, from its in-point, for as long as the file lasts", async () => {
+  const project = draft(await readMoments(await fixture()), {
+    name: "x",
+    length: 60,
+    sessions: [],
+  });
+  const end = duration(project);
+  const added = addFootage(project, RECORDING, { from: 2 });
+  const clip = added.project.clips.find((each) => each.lane === "footage");
+  assert.deepEqual(clip, {
+    id: clip?.id,
+    lane: "footage",
+    start: end,
+    length: 6,
+    footage: { file: "../recordings/demo.mov", from: 2, duration: 8, audio: true },
+  });
+  assert.equal(
+    added.note,
+    `Added ${clip?.id} (demo.mov from 0:02.0) at ${time(end)} on the footage lane; the video is now ${time(end + 6)} long.`,
+  );
+  assert.equal(project.clips.length + 1, added.project.clips.length, "the input is untouched");
+
+  const early = addFootage(project, RECORDING, { at: 0, length: 3 });
+  assert.equal(duration(early.project), end + 3, "added at a time, it pushes later clips back");
+
+  assert.throws(() => addFootage(project, RECORDING, { from: 8 }), /demo\.mov is 8 s long/);
+  assert.throws(
+    () => addFootage(project, RECORDING, { from: 2, length: 7 }),
+    /demo\.mov is 8 s long/,
+  );
+});
+
+test("trimming footage keeps it inside its file, and splitting it moves the second half's in-point", async () => {
+  const project = draft(await readMoments(await fixture()), {
+    name: "x",
+    length: 60,
+    sessions: [],
+  });
+  const added = addFootage(project, RECORDING, { from: 2, length: 4 });
+  const id = added.project.clips.find((each) => each.lane === "footage")?.id ?? "";
+  assert.equal(trimClip(added.project, id, 6).project.clips.find((c) => c.id === id)?.length, 6);
+  assert.throws(
+    () => trimClip(added.project, id, 6.5),
+    new RegExp(`${id} can last at most 6 s: demo\\.mov ends there`),
+  );
+
+  const start = added.project.clips.find((each) => each.id === id)?.start ?? 0;
+  const split = splitClip(added.project, id, start + 1.5).project;
+  const halves = split.clips.filter((each) => each.lane === "footage");
+  assert.deepEqual(
+    halves.map((each) => [each.length, each.footage?.from]),
+    [
+      [1.5, 2],
+      [2.5, 3.5],
+    ],
+  );
+  assert.equal(label(split, halves[0] as Clip), "demo.mov");
+});
+
+test("footage plays its part of its file in the composition, with its sound when it has any", async () => {
+  const project = draft(await readMoments(await fixture()), {
+    name: "x",
+    length: 60,
+    sessions: [],
+  });
+  const added = addFootage(project, RECORDING, { from: 2, length: 4 }).project;
+  const clip = added.clips.find((each) => each.lane === "footage") as Clip;
+  const name = footageName(RECORDING.file);
+  assert.match(name, /^footage\/[0-9a-f]{8}\.mov$/);
+  assert.equal(footageName(RECORDING.file), name, "the same file always has the same name");
+
+  const html = composition(added);
+  const timing = `data-start="${clip.start}" data-duration="4" data-media-start="2"`;
+  assert.ok(
+    html.includes(
+      `<video class="clip frame frame--footage" id="clip-${clip.id}" data-clip="${clip.id}" src="${name}" ${timing} muted playsinline></video>`,
+    ),
+    "the picture, muted, as HyperFrames wants it",
+  );
+  assert.ok(
+    html.includes(`<audio id="audio-${clip.id}" src="${name}" ${timing} data-volume="1"></audio>`),
+    "the sound, on its own element",
+  );
+
+  const silent = addFootage(project, { ...RECORDING, audio: false }).project;
+  assert.ok(!composition(silent).includes("<audio"), "a file with no sound gets no audio element");
+});
+
+test("a footage clip with no file is refused when the video is read", () => {
+  const video = {
+    format: "diffreel/1",
+    moments: {},
+    clips: [{ id: "c1", lane: "footage", start: 0, length: 2 }],
+  };
+  assert.throws(() => validate(video), /c1 is footage but names no file/);
+});
+
+// --- Shapes -----------------------------------------------------------------
+
+test("each shape is a composition of its own size, with long code wrapped to its width, never cut", async () => {
+  const project = { ...(await draftProject()), endCard: false };
+  for (const [shape, width, height] of [
+    ["16:9", 1920, 1080],
+    ["1:1", 1080, 1080],
+    ["9:16", 1080, 1920],
+  ] as const) {
+    const root = composition(project, shape).match(/<div [^>]*data-composition-id[^>]*>/)?.[0];
+    assert.match(root ?? "", new RegExp(`data-width="${width}" data-height="${height}"`), shape);
+  }
+
+  const long =
+    "const session = await readSession(request.headers.cookie, { refresh: true, maxAge: 3600 });";
+  for (const [shape, columns] of [
+    ["16:9", 61],
+    ["1:1", 33],
+    ["9:16", 33],
+  ] as const) {
+    const rows = shown(
+      {
+        kind: "edit",
+        title: "Edited auth.ts",
+        code: { file: "auth.ts", removed: [], added: [long] },
+      },
+      undefined,
+      "code",
+      shape,
+    )
+      .split("\n")
+      .slice(1);
+    assert.ok(rows.length > 1, `${shape}: wrapped onto more rows`);
+    assert.ok(
+      rows.every((row) => row.length <= columns),
+      `${shape}: every row fits ${columns} characters`,
+    );
+    const squeezed = (text: string) => text.replace(/\s+/g, "");
+    assert.equal(
+      squeezed(rows.join("").replace(/^\+ /, "")),
+      squeezed(long),
+      `${shape}: nothing cut`,
+    );
+    assert.ok(!rows.some((row) => /coo$/.test(row)), `${shape}: no word is broken in two`);
+  }
+});
+
+test("a tall video shows more of a long change than a wide one", () => {
+  const lines = (count: number) => Array.from({ length: count }, (_, n) => `line ${n + 1}`);
+  const change = { file: "app.ts", removed: lines(3), added: lines(20) };
+  const wide = shown(
+    { kind: "edit", title: "Edited app.ts", code: change },
+    undefined,
+    "code",
+    "16:9",
+  );
+  const tall = shown(
+    { kind: "edit", title: "Edited app.ts", code: change },
+    undefined,
+    "code",
+    "9:16",
+  );
+  assert.ok(wide.includes("15 more lines"));
+  assert.ok(tall.includes("+ line 13") && !tall.includes("+ line 14"));
+  assert.ok(tall.includes("7 more lines"));
 });

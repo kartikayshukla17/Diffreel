@@ -1,7 +1,7 @@
 // The player: HyperFrames' own player, playing the composition the export
 // renders, so what plays here is what the MP4 will show.
 
-import { useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import { clock } from "./clock.ts";
 
 /** The parts of <hyperframes-player> the editor uses. */
@@ -97,6 +97,8 @@ export const player = {
 
 interface Props {
   version: number;
+  /** The shape shown: 16:9, 1:1 or 9:16. */
+  shape: string;
   width: number;
   height: number;
   /** The video's whole length, end card included. */
@@ -104,7 +106,7 @@ interface Props {
   onPlaying(playing: boolean): void;
 }
 
-export function Player({ version, width, height, total, onPlaying }: Props) {
+export function Player({ version, shape, width, height, total, onPlaying }: Props) {
   const ref = useRef<PlayerElement>(null);
 
   useEffect(() => {
@@ -146,11 +148,14 @@ export function Player({ version, width, height, total, onPlaying }: Props) {
   }, [total, onPlaying]);
 
   return (
-    <div className="player__frame" style={{ aspectRatio: `${width} / ${height}` }}>
+    <div
+      className="player__frame"
+      style={{ aspectRatio: `${width} / ${height}`, "--ratio": width / height } as CSSProperties}
+    >
       <hyperframes-player
         ref={ref}
         className="player__video"
-        src={`/composition/index.html?v=${version}`}
+        src={`/composition/index.html?v=${version}&shape=${shape}`}
         width={width}
         height={height}
       />

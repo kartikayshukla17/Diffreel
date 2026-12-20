@@ -6,10 +6,11 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { END_CARD } from "../app/editor/core/composition.ts";
+import { END_CARD, SHAPES, type Shape } from "../app/editor/core/composition.ts";
 import { draft, scenesWithoutCode } from "../app/editor/core/draft.ts";
 import {
   addCaption,
+  addFootage,
   addMoment,
   type Change,
   duration,
@@ -22,7 +23,8 @@ import {
   time,
   trimClip,
 } from "../app/editor/core/edit.ts";
-import { ExportError, exportVideo } from "../app/editor/core/export.server.ts";
+import { ExportError, exportPath, exportVideo } from "../app/editor/core/export.server.ts";
+import { probeFootage } from "../app/editor/core/footage.server.ts";
 import {
   allowSecret,
   hideSecret,
@@ -69,6 +71,9 @@ Change it (each prints what changed)
   diffreel text <video> <clip> <words...> change the words a clip shows
   diffreel add <video> <moment> [--at <time>]
                                           a moment from the session, at the end or at a time
+  diffreel footage add <video> <file> [--at <time>] [--from <time>] [--length <seconds>]
+                                          a screen recording, camera clip or title card of your
+                                          own, with its sound; --from and --length pick a part
   diffreel undo <video>                   take back the last change, by anyone
   diffreel redo <video>                   put back the last change undone
 
@@ -82,7 +87,9 @@ Check what it hides
   diffreel secrets <video> --allow <id>   show one as it is, on purpose (--hide <id> to undo)
 
 Make the file
-  diffreel export <video> [--no-end-card] an MP4 next to the video file, made on this machine.
+  diffreel export <video> [--size 16:9|1:1|9:16] [--no-end-card]
+                                          an MP4 next to the video file, made on this machine.
+                                          Square and tall ones are named -1x1 and -9x16.
                                           It ends with a 2-second "Made with Diffreel" card;
                                           --no-end-card turns it off for this video, --end-card on
 
@@ -206,6 +213,8 @@ const { values: flags, positionals } = parseArgs({
     lane: { type: "string" },
     at: { type: "string" },
     allow: { type: "string" },
+    from: { type: "string" },
+    size: { type: "string" },
     hide: { type: "string" },
     help: { type: "boolean", short: "h" },
   },
@@ -358,6 +367,32 @@ async function main() {
     }
   }
 
+  if (command === "footage") {
+    if (args[0] !== "add") fail(`Try: diffreel footage add <video> <file>\n\n${HELP}`);
+    const file = videoPath(args[1]);
+    const given = args[2];
+    if (!given) fail("Give the video file of your own to add.");
+    const at = flags.at === undefined ? undefined : seconds(flags.at, "time");
+    const from = flags.from === undefined ? undefined : seconds(flags.from, "in-point");
+    const length = flags.length === undefined ? undefined : seconds(flags.length, "length");
+    const project = await load(file);
+    try {
+      const found = path.resolve(given);
+      const { duration: fileLength, audio } = await probeFootage(found, given);
+      const relative = path.relative(path.dirname(file), found);
+      const result = addFootage(
+        project,
+        { file: relative, duration: fileLength, audio },
+        { at, from, length },
+      );
+      await applyChange(file, project, result);
+      return console.log(result.note);
+    } catch (error) {
+      if (error instanceof EditError) fail(error.message);
+      throw error;
+    }
+  }
+
   if (command === "undo" || command === "redo") {
     const file = videoPath(args[0]);
     try {
@@ -406,6 +441,9 @@ async function main() {
 
   if (command === "export") {
     const file = videoPath(args[0]);
+    const shape = (flags.size ?? "16:9") as Shape;
+    if (!(shape in SHAPES))
+      fail(`"${flags.size}" is not a size. Sizes: ${Object.keys(SHAPES).join(", ")}.`);
     let project = await load(file);
     const wanted = flags["end-card"];
     if (wanted !== undefined && wanted !== (project.endCard !== false)) {
@@ -422,7 +460,7 @@ async function main() {
         `Export waits until you've seen what it will hide: ${held}, drawn as dots. See ${held.startsWith("1 ") ? "it" : "them"} with: diffreel secrets ${args[0]}`,
       );
     }
-    const out = `${file.replace(/(\.diffreel)?\.json$/, "")}.mp4`;
+    const out = exportPath(file, shape);
     let shown = -1;
     const progress = (percent: number) => {
       const step = Math.floor(percent / 10) * 10;
@@ -431,14 +469,14 @@ async function main() {
       shown = Math.max(shown, step);
     };
     try {
-      await exportVideo(project, out, progress);
+      await exportVideo(project, out, progress, shape);
     } catch (error) {
       if (process.stderr.isTTY) process.stderr.write("\n");
       if (error instanceof ExportError) fail(error.message);
       throw error;
     }
     if (process.stderr.isTTY) process.stderr.write("\n");
-    const { width, height } = project.size;
+    const { width, height } = SHAPES[shape];
     return console.log(
       `Exported ${shownPath(out)} (${time(duration(project))}${project.endCard === false ? "" : ` and the ${END_CARD}-second end card`}, ${width}×${height}, ${project.fps} fps).`,
     );

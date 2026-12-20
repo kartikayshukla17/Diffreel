@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { type TestContext, test } from "node:test";
 import { promisify } from "node:util";
-import { composition } from "../app/editor/core/composition.ts";
+import { composition, footageName } from "../app/editor/core/composition.ts";
 import { ask, LOG, result, tool } from "../app/editor/core/fixtures.ts";
 import type { Project } from "../app/editor/core/types.ts";
 
@@ -308,6 +308,75 @@ test("export waits until the secrets have been seen, and one can be let through"
   assert.match(again.stderr, /^Export waits until you've seen what it will hide: 1 new secret/);
 });
 
+/** A 2-second video with a tone, made with ffmpeg, as a screen recording stands in. */
+async function recording(file: string) {
+  await promisify(execFile)("ffmpeg", [
+    ...["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=30:duration=2"],
+    ...["-f", "lavfi", "-i", "sine=frequency=440:duration=2", "-shortest"],
+    ...["-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", file],
+  ]);
+}
+
+test("footage add puts a recording on the footage lane, and export plays it with its sound", async () => {
+  const { work, run } = await workspace();
+  await shortVideo(work);
+  await recording(path.join(work, "demo.mp4"));
+
+  const missing = await run("footage", "add", "smoke", "nowhere.mov");
+  assert.equal(missing.code, 1);
+  assert.equal(missing.stderr, 'There is no file at "nowhere.mov".\n');
+  await writeFile(path.join(work, "notes.mp4"), "not a video");
+  const unreadable = await run("footage", "add", "smoke", "notes.mp4");
+  assert.equal(unreadable.code, 1);
+  assert.equal(unreadable.stderr, '"notes.mp4" could not be read as a video.\n');
+
+  const added = await run("footage", "add", "smoke", "demo.mp4");
+  assert.equal(added.code, 0, added.stderr);
+  assert.equal(
+    added.stdout,
+    "Added c4 (demo.mp4) at 0:03.0 on the footage lane; the video is now 0:05.0 long.\n",
+  );
+  const saved = JSON.parse(
+    await readFile(path.join(work, "videos", "smoke.diffreel.json"), "utf8"),
+  );
+  assert.deepEqual(saved.clips.at(-1).footage, {
+    file: "../demo.mp4",
+    from: 0,
+    duration: 2,
+    audio: true,
+  });
+
+  const exported = await run("export", "smoke", "--no-end-card");
+  assert.equal(exported.code, 0, exported.stderr);
+  const file = path.join(work, "videos", "smoke.mp4");
+  assert.equal((await probe(file)).seconds, 5);
+  const { stdout } = await promisify(execFile)("ffprobe", [
+    ...["-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name"],
+    ...["-of", "csv=p=0", file],
+  ]);
+  assert.equal(stdout.trim(), "aac", "the recording's sound is in the MP4");
+  const footage = await frameAt(file, 4);
+  assert.notDeepEqual(footage, await frameAt(file, 2.25), "the recording replaces the code change");
+});
+
+test("export --size makes a square or tall MP4 beside the wide one, from the same timeline", async () => {
+  const { work, run } = await workspace();
+  await shortVideo(work);
+  const wrong = await run("export", "smoke", "--size", "4:3");
+  assert.equal(wrong.code, 1);
+  assert.equal(wrong.stderr, '"4:3" is not a size. Sizes: 16:9, 1:1, 9:16.\n');
+
+  const tall = await run("export", "smoke", "--size", "9:16", "--no-end-card");
+  assert.equal(tall.code, 0, tall.stderr);
+  assert.equal(tall.stdout, "Exported videos/smoke-9x16.mp4 (0:03.0, 1080×1920, 30 fps).\n");
+  const { stream } = await probe(path.join(work, "videos", "smoke-9x16.mp4"));
+  assert.deepEqual([stream.width, stream.height], [1080, 1920]);
+  const saved = JSON.parse(
+    await readFile(path.join(work, "videos", "smoke.diffreel.json"), "utf8"),
+  );
+  assert.deepEqual(saved.size, { width: 1920, height: 1080 }, "the video file keeps its own size");
+});
+
 // --- The editor ------------------------------------------------------------
 
 /** Run `diffreel open` in the background; resolves with its address once it is listening. */
@@ -535,4 +604,65 @@ test("the editor lists the secrets without their values, holds export until they
   const stopped = await nextEvent(reader, (data) => Boolean(data.exportError));
   assert.match(stopped.exportError ?? "", /^Export needs ffmpeg/, "export went on to render");
   await reader.cancel();
+});
+
+test("a file dropped in the editor is saved beside the video, added at the playhead, and played from there", async (t) => {
+  const { work, run } = await workspace();
+  await run("new", "s1", "--name", "Login fix");
+  await recording(path.join(work, "demo.mp4"));
+  const editor = await openEditor(t, work, "login-fix");
+  const upload = (name: string, body: Uint8Array, origin = editor.address.slice(0, -1)) =>
+    fetch(new URL(`api/footage?name=${encodeURIComponent(name)}&at=3`, editor.address), {
+      method: "POST",
+      headers: { "content-type": "application/octet-stream", origin },
+      body: new Blob([new Uint8Array(body)]),
+    });
+  const bytes = await readFile(path.join(work, "demo.mp4"));
+
+  const foreign = await upload("demo.mp4", bytes, "https://example.com");
+  assert.equal(foreign.status, 403);
+
+  const notVideo = await upload("notes.mp4", Buffer.from("not a video"));
+  assert.equal(notVideo.status, 400);
+  assert.deepEqual(await notVideo.json(), { error: '"notes.mp4" could not be read as a video.' });
+
+  const added = await upload("My demo.mp4", bytes);
+  assert.equal(added.status, 200);
+  assert.deepEqual(await added.json(), {
+    note: "Added c9 (My-demo.mp4) at 0:03.0 on the footage lane; the video is now 0:21.5 long.",
+  });
+  const saved = await readFile(path.join(work, "videos", "footage", "My-demo.mp4"));
+  assert.ok(saved.equals(bytes), "the file is kept beside the video");
+  const { stdout } = await run("show", "login-fix", "--json");
+  const clip = (JSON.parse(stdout) as Project).clips.find((each) => each.id === "c9");
+  assert.equal(clip?.footage?.file, "footage/My-demo.mp4");
+
+  const served = await fetch(
+    new URL(`composition/${footageName("footage/My-demo.mp4")}`, editor.address),
+    { headers: { range: "bytes=0-99" } },
+  );
+  assert.equal(served.status, 206, "the player can seek in it");
+  assert.equal((await served.arrayBuffer()).byteLength, 100);
+  assert.match((await run("undo", "login-fix")).stdout, /^Undid: Added c9 \(My-demo\.mp4\)/);
+});
+
+test("the editor previews and exports the shape chosen in it", async (t) => {
+  const { work, run } = await workspace();
+  await run("new", "s1", "--name", "Login fix");
+  const editor = await openEditor(t, work, "login-fix", {
+    HYPERFRAMES_FFMPEG_PATH: "/nowhere/ffmpeg",
+  });
+  const tall = await (
+    await fetch(new URL("composition/index.html?shape=9:16", editor.address))
+  ).text();
+  assert.match(tall, /data-width="1080" data-height="1920"/);
+  const wide = await (await fetch(new URL("composition/index.html", editor.address))).text();
+  assert.match(wide, /data-width="1920" data-height="1080"/);
+
+  const exported = await fetch(new URL("api/export", editor.address), {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: editor.address.slice(0, -1) },
+    body: JSON.stringify({ shape: "1:1" }),
+  });
+  assert.deepEqual(await exported.json(), { note: "Exporting videos/login-fix-1x1.mp4." });
 });

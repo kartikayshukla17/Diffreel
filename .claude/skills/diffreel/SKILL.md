@@ -16,7 +16,7 @@ Run it as `node cli/diffreel.ts` inside the Diffreel repo, or `diffreel` where i
 3. `diffreel show <video>`: every clip with its time, lane and id. Read it before changing anything; ids are what the other commands take.
 4. Change what the person asks, one command at a time, then `show` again. If the person wants to watch, run `diffreel open <video>` in the background first: the editor opens in their browser, follows every command you run within a second, and lists each change with undo. It stops when they close the page. Edits they make there by hand land in the same file and history, so `show` before changing anything after they have used it.
 5. `diffreel secrets <video>`: what the video hides. Keys, private settings, long random strings, emails and home folder names are drawn as dots in every frame and in the editor. Show the person the list it prints (each catch by its kind, the start and end of it, and the clips it shows in) and ask whether any should show as it is. Let one through only when they say so: `diffreel secrets <video> --allow <id>`, undone with `--hide <id>` or `undo`. Export waits until the list has been seen, and again whenever an edit brings in a new one.
-6. `diffreel export <video>`: the MP4, written next to the video file and made on this machine. It prints progress, then the file's path: pass the path on. It ends with a 2-second "Made with Diffreel" card unless the person turns it off with `--no-end-card`, which the video file remembers (`--end-card` turns it back on). If export says Chrome or ffmpeg is missing, pass on the sentence: it says what to install.
+6. `diffreel export <video>`: the MP4, written next to the video file and made on this machine. It prints progress, then the file's path: pass the path on. It ends with a 2-second "Made with Diffreel" card unless the person turns it off with `--no-end-card`, which the video file remembers (`--end-card` turns it back on). If export says Chrome or ffmpeg is missing, pass on the sentence: it says what to install. For a square or tall video add `--size 1:1` or `--size 9:16`: the same timeline, with code wrapped again for the shape, written as `-1x1.mp4` or `-9x16.mp4` beside the wide one.
 
 ## Changing the video
 
@@ -33,6 +33,10 @@ Run it as `node cli/diffreel.ts` inside the Diffreel repo, or `diffreel` where i
 | Put it back | `diffreel redo <video>` (until a new change is made) |
 
 Times are seconds or minutes:seconds. Lanes: chat, code, terminal, browser, voice, captions. A command that cannot be done says why and changes nothing. Every change goes into one history beside the video, so when the person says "undo that" or "go back", use `undo`, as many times as they ask, and pass on what it undid.
+
+## Footage
+
+`diffreel footage add <video> <file> [--at <time>] [--from <time>] [--length <seconds>]` puts a video file of the person's own (a screen recording, a camera clip, a title card) on the footage lane, with its sound. `--from` and `--length` pick a part of the file; `trim` and `split` work on it like any clip and never run past the end of the file. Only add files the person names. If the file is missing or isn't a video, pass on the sentence.
 
 ## Rules
 

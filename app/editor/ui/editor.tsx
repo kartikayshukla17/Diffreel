@@ -9,15 +9,16 @@ import {
   EyeOffIcon,
   PauseCircleSolidIcon,
   PlayCircleSolidIcon,
+  PlusIcon,
 } from "@pikaicons/core-free";
 import { PikaIcon } from "@pikaicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { END_CARD } from "../core/composition.ts";
+import { END_CARD, SHAPES, type Shape } from "../core/composition.ts";
 import { duration, time } from "../core/edit.ts";
 import { clock } from "./clock.ts";
 import { Changes, Details, Secrets } from "./panel.tsx";
 import { Player, player } from "./player.tsx";
-import { type Answer, send, useLive } from "./state.ts";
+import { type Answer, send, upload, useLive } from "./state.ts";
 import { Timeline } from "./timeline.tsx";
 
 /** The time beside the play button, written into its own text so a frame costs nothing. */
@@ -56,6 +57,11 @@ export function Editor() {
   const [showSecrets, setShowSecrets] = useState(false);
   /** Export was held for the secrets list, so say what to do once it has been seen. */
   const held = useRef(false);
+  /** A file is being dragged over the editor. */
+  const [dropping, setDropping] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  /** The shape the player shows and Export makes. */
+  const [shape, setShape] = useState<Shape>("16:9");
 
   const length = project ? duration(project) : 0;
   const total = length + (project?.endCard === false ? 0 : END_CARD);
@@ -74,6 +80,13 @@ export function Editor() {
   }, []);
   const stepHistory = useCallback(async (which: "undo" | "redo") => {
     setSaid(await send(which));
+  }, []);
+  /** Add footage at the playhead: dropped on the page or picked with the button. */
+  const addFootage = useCallback(async (files: FileList | null) => {
+    const file = [...(files ?? [])].find((each) => each.type.startsWith("video/")) ?? files?.[0];
+    if (!file) return;
+    setSaid({ note: `Adding ${file.name}…` });
+    setSaid(await upload(file, clock.get()));
   }, []);
   const seen = useCallback(async () => {
     const answer = await send("seen");
@@ -135,13 +148,32 @@ export function Editor() {
     );
   }
 
-  const { width, height } = project.size;
+  const { width, height } = SHAPES[shape];
   const exporting = state?.exporting;
   const secrets = state?.secrets ?? [];
   const panelState = state ?? { changes: [], canRedo: false, secrets: [], unseen: 0 };
 
   return (
-    <main className="editor" data-panel-open={panelOpen || undefined}>
+    <main
+      className="editor"
+      data-panel-open={panelOpen || undefined}
+      data-dropping={dropping || undefined}
+      onDragOver={(event) => {
+        if (!event.dataTransfer.types.includes("Files")) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "copy";
+        setDropping(true);
+      }}
+      onDragLeave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropping(false);
+      }}
+      onDrop={(event) => {
+        if (!event.dataTransfer.types.includes("Files")) return;
+        event.preventDefault();
+        setDropping(false);
+        addFootage(event.dataTransfer.files);
+      }}
+    >
       <header className="topbar">
         <h1 className="topbar__name">{project.name}</h1>
         <span className="topbar__length">{time(length)}</span>
@@ -177,7 +209,7 @@ export function Editor() {
           className="btn btn--action"
           disabled={Boolean(exporting)}
           onClick={async () => {
-            const answer = await send("export");
+            const answer = await send("export", { shape });
             if (!answer.error) return setSaid(undefined);
             setSaid(answer);
             if (state?.unseen) {
@@ -215,6 +247,7 @@ export function Editor() {
         <div className="player">
           <Player
             version={version}
+            shape={shape}
             width={width}
             height={height}
             total={total}
@@ -231,6 +264,35 @@ export function Editor() {
             <PikaIcon icon={playing ? PauseCircleSolidIcon : PlayCircleSolidIcon} size={28} />
           </button>
           <Clock total={total} />
+          <fieldset className="sizes">
+            <legend className="visually-hidden">Size</legend>
+            {(Object.keys(SHAPES) as Shape[]).map((each) => (
+              <label key={each}>
+                <input
+                  type="radio"
+                  name="size"
+                  value={each}
+                  checked={shape === each}
+                  onChange={() => setShape(each)}
+                />
+                {each}
+              </label>
+            ))}
+          </fieldset>
+          <button type="button" className="btn btn--quiet" onClick={() => picker.current?.click()}>
+            <PikaIcon icon={PlusIcon} size={16} />
+            <span className="controls__words">Add footage</span>
+          </button>
+          <input
+            ref={picker}
+            type="file"
+            accept="video/*"
+            hidden
+            onChange={(event) => {
+              addFootage(event.target.files);
+              event.target.value = "";
+            }}
+          />
           <p className="controls__said" aria-live="polite">
             {said && !said.error ? said.note : ""}
           </p>

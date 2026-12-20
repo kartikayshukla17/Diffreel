@@ -3,15 +3,16 @@
 // core, and tells open pages when the file changed. It stops when the last
 // page closes.
 
-import { watch } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { createReadStream, createWriteStream, watch } from "node:fs";
+import { mkdir, readFile, rm, stat } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { composition, FONTS } from "../core/composition.ts";
+import { composition, FONTS, footageName, SHAPES, type Shape } from "../core/composition.ts";
 import {
   addCaption,
+  addFootage,
   type Change,
   EditError,
   moveClip,
@@ -20,7 +21,8 @@ import {
   splitClip,
   trimClip,
 } from "../core/edit.ts";
-import { exportVideo } from "../core/export.server.ts";
+import { exportPath, exportVideo } from "../core/export.server.ts";
+import { probeFootage } from "../core/footage.server.ts";
 import {
   allowSecret,
   hide,
@@ -158,6 +160,18 @@ const PAGE = `<!doctype html>
 </html>
 `;
 
+/** A shape the page asked for, or the wide one. */
+function shapeFrom(value: unknown): Shape {
+  return typeof value === "string" && value in SHAPES ? (value as Shape) : "16:9";
+}
+
+async function exists(target: string): Promise<boolean> {
+  return stat(target).then(
+    () => true,
+    () => false,
+  );
+}
+
 export async function serveEditor(file: string, options: EditorOptions = {}): Promise<Editor> {
   const bundle: Bundle = await bundleEditor();
   const pages = new Set<ServerResponse>();
@@ -252,17 +266,100 @@ export async function serveEditor(file: string, options: EditorOptions = {}): Pr
   }
 
   /** Changes come only from the editor's own page: never from another site. */
-  function trusted(request: IncomingMessage): boolean {
+  function trusted(request: IncomingMessage, type = "application/json"): boolean {
     const own = `http://127.0.0.1:${port}`;
     return (
       request.headers.origin === own &&
       request.headers.host === own.slice("http://".length) &&
-      (request.headers["content-type"] ?? "").startsWith("application/json")
+      (request.headers["content-type"] ?? "").startsWith(type)
     );
   }
 
+  /** A file dropped on the page: kept in a footage folder beside the video, then added. */
+  async function receiveFootage(request: IncomingMessage, response: ServerResponse, url: URL) {
+    const json = (status: number, value: unknown) =>
+      send(response, JSON.stringify(value), "application/json", status);
+    if (!trusted(request, "application/octet-stream"))
+      return json(403, { error: "Only the editor's own page can change the video." });
+    const name = (url.searchParams.get("name") ?? "")
+      .split(/[\\/]/)
+      .at(-1)
+      ?.replace(/[^\w.-]+/g, "-")
+      .replace(/^[.-]+/, "");
+    if (!name) return json(400, { error: "The file needs a name." });
+    const at = url.searchParams.has("at") ? Number(url.searchParams.get("at")) : undefined;
+    const folder = path.join(path.dirname(file), "footage");
+    await mkdir(folder, { recursive: true });
+    let target = path.join(folder, name);
+    for (let n = 2; await exists(target); n++) {
+      target = path.join(folder, name.replace(/(\.[^.]*)?$/, `-${n}$1`));
+    }
+    await new Promise<void>((resolve, reject) => {
+      const out = createWriteStream(target);
+      request.pipe(out);
+      out.on("finish", resolve);
+      out.on("error", reject);
+      request.on("error", reject);
+    });
+    try {
+      const note = await serial(async () => {
+        const { duration: length, audio } = await probeFootage(target, name);
+        const before = await loadVideo(file);
+        const relative = path.relative(path.dirname(file), target);
+        const result = addFootage(before, { file: relative, duration: length, audio }, { at });
+        await applyChange(file, before, result);
+        return result.note;
+      });
+      json(200, { note });
+    } catch (error) {
+      await rm(target, { force: true });
+      if (error instanceof EditError) return json(400, { error: error.message });
+      json(500, { error: error instanceof Error ? error.message : String(error) });
+    }
+  }
+
+  /** A footage file the composition plays, by its served name, with ranges so it can seek. */
+  async function serveFootage(request: IncomingMessage, response: ServerResponse, name: string) {
+    const clip = raw?.clips.find((each) => each.footage && footageName(each.footage.file) === name);
+    if (!clip?.footage) return send(response, "Not found", "text/plain", 404);
+    const source = path.resolve(path.dirname(file), clip.footage.file);
+    let size: number;
+    try {
+      size = (await stat(source)).size;
+    } catch {
+      return send(response, "Not found", "text/plain", 404);
+    }
+    const type = /\.(mov)$/i.test(source)
+      ? "video/quicktime"
+      : /\.webm$/i.test(source)
+        ? "video/webm"
+        : "video/mp4";
+    const range = request.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+    if (!range) {
+      response.writeHead(200, {
+        "content-type": type,
+        "content-length": size,
+        "accept-ranges": "bytes",
+      });
+      return void createReadStream(source).pipe(response);
+    }
+    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start >= size || start > end) {
+      response.writeHead(416, { "content-range": `bytes */${size}` });
+      return void response.end();
+    }
+    response.writeHead(206, {
+      "content-type": type,
+      "content-length": end - start + 1,
+      "content-range": `bytes ${start}-${end}/${size}`,
+      "accept-ranges": "bytes",
+    });
+    createReadStream(source, { start, end }).pipe(response);
+  }
+
   /** Export the video as it is now, as `diffreel export` would, and report as it goes. */
-  async function exportNow(): Promise<string> {
+  async function exportNow(shape: Shape): Promise<string> {
     if (state.exporting) throw new EditError("The video is already exporting.");
     const project = await loadVideo(file);
     const held = waiting(project);
@@ -271,7 +368,7 @@ export async function serveEditor(file: string, options: EditorOptions = {}): Pr
         `Export waits until you've seen what it will hide: ${held}, drawn as dots. It's listed under Secrets.`,
       );
     }
-    const out = `${file.replace(/(\.diffreel)?\.json$/, "")}.mp4`;
+    const out = exportPath(file, shape);
     const shown = path.relative(process.cwd(), out).startsWith("..")
       ? out
       : path.relative(process.cwd(), out);
@@ -306,7 +403,7 @@ export async function serveEditor(file: string, options: EditorOptions = {}): Pr
       const input = (await body(request)) as Edit;
       const note = await serial(async () => {
         if (route === "undo" || route === "redo") return (await step(file, route)).note;
-        if (route === "export") return exportNow();
+        if (route === "export") return exportNow(shapeFrom((input as { shape?: string }).shape));
         if (route === "seen") {
           await saveVideo(file, markSeen(await loadVideo(file)));
           return "Every secret has been seen.";
@@ -329,6 +426,11 @@ export async function serveEditor(file: string, options: EditorOptions = {}): Pr
     const url = new URL(request.url ?? "/", "http://localhost");
     const route = url.pathname.match(/^\/api\/(edit|undo|redo|export|seen)$/)?.[1];
     if (request.method === "POST" && route) return void act(request, response, route);
+    if (request.method === "POST" && url.pathname === "/api/footage") {
+      return void receiveFootage(request, response, url);
+    }
+    const footage = url.pathname.match(/^\/composition\/(footage\/[\w.-]+)$/)?.[1];
+    if (footage) return void serveFootage(request, response, footage);
     if (request.method === "GET" && url.pathname === "/") {
       return send(response, PAGE, "text/html; charset=utf-8");
     }
@@ -338,7 +440,7 @@ export async function serveEditor(file: string, options: EditorOptions = {}): Pr
     if (url.pathname === "/composition/index.html") {
       // The renderer adds the runtime that times the clips at export; the player needs it here.
       const html = raw
-        ? composition(raw).replace(
+        ? composition(raw, shapeFrom(url.searchParams.get("shape"))).replace(
             "</head>",
             '<script src="/player/hyperframe.runtime.iife.js"></script></head>',
           )

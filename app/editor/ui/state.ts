@@ -81,3 +81,16 @@ export async function send(
     return { error: "The editor's server stopped. Run diffreel open again." };
   }
 }
+
+/** Send a video file of the person's own to be kept beside the video and added at `at`. */
+export async function upload(file: File, at: number): Promise<Answer> {
+  try {
+    const response = await fetch(
+      `/api/footage?name=${encodeURIComponent(file.name)}&at=${Math.round(at * 10) / 10}`,
+      { method: "POST", headers: { "content-type": "application/octet-stream" }, body: file },
+    );
+    return (await response.json()) as Answer;
+  } catch {
+    return { error: "The editor's server stopped. Run diffreel open again." };
+  }
+}

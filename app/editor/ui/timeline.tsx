@@ -11,7 +11,11 @@ import { player } from "./player.tsx";
 import type { Answer } from "./state.ts";
 
 const ROWS: { name: string; lanes: LaneId[]; className: string }[] = [
-  { name: "Video", lanes: ["chat", "code", "terminal", "browser"], className: "tl__lane--video" },
+  {
+    name: "Video",
+    lanes: ["chat", "code", "terminal", "browser", "footage"],
+    className: "tl__lane--video",
+  },
   { name: "Voice", lanes: ["voice"], className: "tl__lane--voice" },
   { name: "Captions", lanes: ["captions"], className: "tl__lane--captions" },
 ];

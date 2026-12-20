@@ -1,7 +1,15 @@
 // The Diffreel project file. One video is one JSON file in this shape: the
 // command line, the agent and the editor screen all read and write it.
 
-export const LANES = ["chat", "code", "terminal", "browser", "voice", "captions"] as const;
+export const LANES = [
+  "chat",
+  "code",
+  "terminal",
+  "browser",
+  "footage",
+  "voice",
+  "captions",
+] as const;
 export type LaneId = (typeof LANES)[number];
 
 export type MomentKind =
@@ -40,6 +48,19 @@ export interface Clip {
   moment?: string;
   /** Words shown in place of the moment's title. Captions always have it. */
   text?: string;
+  /** For the footage lane: a video file of the person's own, and the part of it that plays. */
+  footage?: Footage;
+}
+
+export interface Footage {
+  /** The file, from the folder the video file is in. */
+  file: string;
+  /** Seconds into the file where the clip starts playing. */
+  from: number;
+  /** How long the whole file is, in seconds. */
+  duration: number;
+  /** Whether the file has sound. */
+  audio: boolean;
 }
 
 export interface Project {

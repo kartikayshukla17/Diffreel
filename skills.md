@@ -486,6 +486,8 @@ Editor
 - Only the editor's own page may change the video: the server checks the origin of every change.
 - Secrets: the page is sent the video with its secrets already drawn as dots, and the list of them without their values. A Secrets button in the top bar, with the count, shows only when there are some, and swaps the panel for the list. Each row says its kind, its start and end in code type, "Drawn as dots" or "Shown as it is" with an eye icon, and the clips it is in as links. Its button is "Let through" or "Hide again". Rows are outlined, not filled, because they hold a filled button.
 - Export is never disabled for secrets. Pressed before the list has been seen, it says why in the notice and opens the list; once the list is on screen, it says to press Export again.
+- Footage: a video file dropped anywhere on the editor is added at the playhead, with a dashed outline and "Drop to add it at the playhead" while it is over the page. "Add footage" beside the time does the same without dragging; under 640 wide it shows only its icon. Dropped files are kept in a `footage` folder beside the video.
+- Size: 16:9, 1:1 and 9:16 sit beside the time as one control of radio buttons. The player shows the chosen shape and Export makes it. The choice is the page's, not the file's.
 
 ## Before calling a screen done
 
@@ -504,6 +506,7 @@ Editor
 
 ## Decisions
 
+- **2026-12-20** Square and tall videos keep the same type size as wide ones and wrap code and output to the frame's width, so a phone shows them as readably as the wide one. In a tall video the captions sit 264px above the foot, where phone apps put their buttons.
 - **2026-12-19** Secrets are drawn as dots in the editor too, not only in the export, so the timeline and the player never show what the file will hide. Being on screen in the Secrets list counts as seen, the same as running `diffreel secrets`.
 - **2026-12-19** The real editor is built in memory by `diffreel open`, with its tokens taken from `app/app.css` as it builds, so there is one place to change them. Its timeline uses the site's three lanes, so the editor and the site's picture of it match.
 - **2026-12-18** Video frames are drawn at phone size: a 1920 frame shows at a fifth of its size on a phone, so the smallest text is 40px, and long code is cut, never shrunk. A code change marks its lines with `-` and `+`, and a test says "Passed" or "Failed", so neither depends on colour.
