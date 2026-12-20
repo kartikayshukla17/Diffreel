@@ -119,7 +119,7 @@ Lowest contrast measured in light and dark: muted text 6.1:1 on the page, 5.5:1 
 
 ### Type
 
-Two fonts, never a third. Instrument Sans for everything, Geist Mono only for real code and terminal text. Times, sizes, counts and rulers are Instrument Sans with `tabular-nums`.
+Two fonts, never a third. Geist for everything, Geist Mono only for real code and terminal text. Times, sizes, counts and rulers are Geist with `tabular-nums`.
 
 | Editor class | Size / line | Use it for |
 | --- | --- | --- |
@@ -238,7 +238,7 @@ Site, at 1440x900, 1024x768, 820x1180 and 390x844:
 - The heading names the product type and the audience in eight words or fewer: "Video editor for AI coding sessions".
 - The lead is one sentence. It says what goes in and what comes out.
 - The hero is exactly one screen, on every device. From 1024 wide the words sit beside the product; below that they stack. No heading from the next section shows. Only very small phones (320 wide), a phone on its side, and large text may run longer.
-- Under 768 wide the words take what they need and the product gets all the height that is left. Its window is drawn whole, with the photo all round it: the fold never cuts it. With less room it drops, in order: the voice lane, ruler, file name and caption; then the unchanged code; then its title bar. The video, the request and the clips always stay, and code is shown in whole lines only.
+- Under 768 wide the words take what they need and the product gets all the height that is left. Its window is drawn whole, with the photo all round it: the fold never cuts it. On a phone it is simpler from the start: the menu bar, the video with its caption, the request and one strip of frames. No title bar, file name, size label, ruler or voice lane. With less room it drops, in order: shorter frames; then the caption; then the unchanged code. The video, the request and the clips always stay, and code is shown in whole lines only.
 - Measure a phone with its browser bars showing (`svh`): 390x664 and 412x785, not only 844 and 922.
 - The words are centred in their own column, never left at the top with empty space under them. From 768 wide the product runs off the foot of the screen, below its timeline. From 1024 it takes about two thirds of the width. Nothing readable is cut.
 - The product's desktop starts 32px under the header from 1024 wide (up to 1040px tall). When the window cannot get wider, the photo shows more sky and water above it. The upper ridge and its pixels reach up to the header, so the top of the hero is never a plain band.
@@ -333,7 +333,7 @@ The features section is the model: `app/landing/features.tsx`, with one file per
 - Copy sits above the picture: a short heading that starts with a verb, then one line of text.
 - Rows change their split (4+2, 2+4, 3+3), so the columns never line up into a table. Tablets use 6, 3+3, 6, 3+3. Phones use one column.
 - Build tiles with `Tile` and `Picture`; a tile is a `.pane`. A picture is drawn at the size of its slot and never scaled. One that runs past the tile's foot fades out there (`fade`), so it never looks cut off.
-- A picture plays once when half of it is on screen, then rests on its result. The exceptions are the cuts, the voiceover and the video sizes: they loop, their effect never freezes, and each has a `PauseButton`. A frozen effect looks broken.
+- A picture is served on its result, so no tile is ever empty: before scripts run, in a screenshot, or above the fold. Once it is off screen it goes back to its first frame, which shows the scene waiting (faint rows, a faint line, a bar where a value will be covered), never a blank. It plays once when half of it is on screen, then rests on its result. The exceptions are the cuts, the voiceover and the video sizes: they loop, their effect never freezes, and each has a `PauseButton`. A frozen effect looks broken.
 - A state is never shown by movement alone. The microphone is outlined with a line through it when off, and filled when on.
 - The voice is a wave that starts at the microphone and moves outward. It is ours (`voice-wave.tsx`), takes the page's ink, and goes quiet when the microphone does. The glow behind it follows the same level, stays behind the microphone and the words, and fades right out when the microphone is off.
 - The three video sizes play the same moment at once, from one timeline under them. Code is broken again for each shape, never shrunk.
@@ -575,4 +575,6 @@ Editor
 - **2026-12-14** Hero rebuilt after review: words centred in a narrow column, the editor wider and running off the foot of the screen, and one playable story in it. The old one left 300px empty under the words and squeezed the editor into a tall box.
 - **2026-12-14** The site follows the system's light or dark setting, using the editor's own greys in dark mode.
 - **2026-12-14** Product demos are built with the stageshow kit in `app/stageshow/` (MIT). Don't edit the kit; style it from the demo's own CSS.
+- **2026-12-20** Fixes after review: bento pictures are served on their result and wait on a frame that is never empty; the redaction covers are a quiet grey in dark mode, where white bars were the brightest thing on the page; the code tile sizes its type from the tile on a phone, so no line is cut; the phone hero lost its title bar, file name, size label, ruler and voice lane.
+- **2026-12-19** Instrument Sans was replaced by Geist, which sits with Geist Mono and holds its shape at small sizes. The statement heading (`5.7cqi`) and the footer name (`32.4cqi`) were re-fitted by calculation, not by eye: check them in a browser.
 - **2026-12-14** The fonts load for the whole app, not only the landing page.

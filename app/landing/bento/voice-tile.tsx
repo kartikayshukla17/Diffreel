@@ -54,7 +54,7 @@ export function VoiceTile() {
     <Tile
       id="voice"
       title="Adds a voiceover"
-      text="A spoken line explains each change. Edit it like text."
+      text="Each change gets a spoken line. Edit it like text."
       control={<PauseButton what="voiceover" paused={paused} onToggle={() => setPaused(!paused)} />}
     >
       <Picture<S>

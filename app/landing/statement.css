@@ -3,10 +3,10 @@
    room for five readable frames, down when there is not. */
 
 /* One line, edge to edge with the picture under it, up to the size of the page's main heading. The words are
-   16.7 times as wide as the type is tall, so the size is the column's width over that. New words need a new
+   17.4 times as wide as the type is tall, so the size is the column's width over that. New words need a new
    number: measure them on one line. It is taken from the column and not the window, which counts a scrollbar
    that the column does not have */
-.say { margin: 0; max-width: none; font: var(--display-weight) min(5.97cqi, var(--t-h1))/1 var(--font-display); letter-spacing: -.04em; color: var(--p-ink); white-space: nowrap; }
+.say { margin: 0; max-width: none; font: var(--display-weight) min(5.7cqi, var(--t-h1))/1 var(--font-display); letter-spacing: -.04em; color: var(--p-ink); white-space: nowrap; }
 .say__word { display: inline-block; }
 #statement .say__sub { margin-top: var(--s-5); max-width: 52ch; font-size: var(--t-lead); line-height: 1.5; color: var(--p-muted); text-wrap: pretty; }
 /* The read half of the strip waits off to the side, and would let the page scroll there */

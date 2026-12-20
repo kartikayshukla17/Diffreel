@@ -17,8 +17,8 @@ export function RunTile() {
   return (
     <Tile
       id="runs"
-      title="Replays the test run"
-      text="The command, its output and the result play back as real text."
+      title="Turns a test log into video"
+      text="The command, its output and Passed or Failed play back as real text."
     >
       <Picture<S>
         from={{ command: "", files: 0, done: false }}

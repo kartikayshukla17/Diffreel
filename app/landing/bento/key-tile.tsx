@@ -20,7 +20,8 @@ export function KeyTile() {
     <Tile
       id="keys"
       title="Hides keys and tokens"
-      text="API keys, passwords and tokens are covered before the first frame is drawn."
+      text="Secrets in the session are covered before the first frame is drawn."
+      fade
     >
       <Picture<S>
         from={{ covered: 0 }}
@@ -48,12 +49,11 @@ export function KeyTile() {
                     {typeof value === "string" ? (
                       value
                     ) : (
-                      <span
-                        className="bt-cover"
-                        data-on={i < covered || undefined}
-                        style={{ "--w": `${value}%` }}
-                      >
-                        <PikaIcon icon={LockCloseSolidIcon} size={14} />
+                      // A faint bar stands for the value until the cover reaches it; the value itself is never drawn
+                      <span className="bt-secret" style={{ "--w": `${value}%` }}>
+                        <span className="bt-cover" data-on={i < covered || undefined}>
+                          <PikaIcon icon={LockCloseSolidIcon} size={14} />
+                        </span>
                       </span>
                     )}
                   </dd>

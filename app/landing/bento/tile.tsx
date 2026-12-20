@@ -67,9 +67,11 @@ type PictureProps<S extends object> = {
 };
 
 /**
- * A stage exactly as big as its slot, so text is never scaled. It plays once, when half of it is on
- * screen, and then stays on its last frame, unless it is told to loop. Under reduced motion, or
- * paused, it only shows that frame.
+ * A stage exactly as big as its slot, so text is never scaled. It is served on its last frame, so no
+ * tile is ever empty: before any script runs, in a screenshot, or above the fold. Once it is off
+ * screen it goes back to its first frame, which shows the scene waiting, never a blank. It plays once
+ * when half of it is on screen, and then stays on its last frame, unless it is told to loop. Under
+ * reduced motion, or paused, it only shows the last frame.
  */
 export function Picture<S extends object>({
   from,
@@ -86,6 +88,8 @@ export function Picture<S extends object>({
   const still = reduced || paused;
   const [size, setSize] = useState({ width: 340, height: 220 });
   const [seen, setSeen] = useState(false);
+  // Set back to the first frame, which only happens where nobody can see it
+  const [armed, setArmed] = useState(false);
 
   useBrowserLayoutEffect(() => {
     const node = slot.current;
@@ -97,11 +101,15 @@ export function Picture<S extends object>({
     resize.observe(node);
     const view = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting) {
+          setArmed(true);
+          return;
+        }
+        if (entry.intersectionRatio < 0.5) return;
         view.disconnect();
         setSeen(true);
       },
-      { threshold: 0.5 },
+      { threshold: [0, 0.5] },
     );
     view.observe(node);
     return () => {
@@ -112,15 +120,15 @@ export function Picture<S extends object>({
 
   return (
     <div ref={slot} className="bt__slot">
-      {/* A stage does not notice a new poster, unless its script changes too, so these two cases mount a fresh one */}
+      {/* A stage does not notice a new poster, unless its script changes too, so each case mounts a fresh one */}
       <Stage<S>
-        key={reduced || (paused && !seen) ? "still" : "play"}
+        key={reduced || (paused && !seen) ? "still" : seen || armed ? "play" : "served"}
         {...size}
         theme={theme}
         fidelity="realistic"
         tokens={tokens}
         initial={from}
-        poster={still ? to : from}
+        poster={still || !(seen || armed) ? to : from}
         play={loop ? "loop" : "once"}
         script={seen && !still ? play : undefined}
       >

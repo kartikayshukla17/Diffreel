@@ -34,8 +34,7 @@ export const SITE = "diffreel.vercel.app";
 
 /** The font files a composition loads, by the name it loads them from, and the package file. */
 export const FONTS: Record<string, string> = {
-  "fonts/instrument-sans.woff2":
-    "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2",
+  "fonts/geist.woff2": "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
   "fonts/geist-mono-400.woff2": "@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2",
   "fonts/geist-mono-500.woff2": "@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2",
 };
@@ -294,8 +293,8 @@ function endCard(at: number): string {
 
 // The editor's tokens (app/app.css), at video scale.
 const STYLE = `
-@font-face { font-family: "Instrument Sans"; font-weight: 400 700;
-  src: url("fonts/instrument-sans.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 400 700;
+  src: url("fonts/geist.woff2") format("woff2"); }
 @font-face { font-family: "Geist Mono"; font-weight: 400;
   src: url("fonts/geist-mono-400.woff2") format("woff2"); }
 @font-face { font-family: "Geist Mono"; font-weight: 500;
@@ -305,7 +304,7 @@ const STYLE = `
   --success: #86b98f; --danger: #e0857c; --now: #5c8dff;
   --added: color-mix(in srgb, #86b98f 18%, #0b0c0e);
   --removed: color-mix(in srgb, #e0857c 18%, #0b0c0e);
-  --sans: "Instrument Sans", system-ui, sans-serif;
+  --sans: "Geist", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, monospace; }
 body { margin: 0; }
 #root { position: relative; overflow: hidden; background: var(--screen); color: var(--primary);

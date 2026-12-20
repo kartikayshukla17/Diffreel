@@ -113,10 +113,14 @@ html[data-mode="dark"] .hd { --photo: .82; }
   .hd-timeline .tl { padding: 0 8px; }
   .hd .ss-stage[data-layout="compact"] .tl { --ruler: 22px; --film: 56px; --voice: 24px; }
   .hd-timeline .tl__head { bottom: 0; }
+  /* Simpler from the start: the menu bar already names the app, and the story needs only the video, the
+     request and the frames. No title bar, file name, size label, ruler or voice lane */
+  .hd-win .ss-window__bar, .hd .ss-stage[data-layout="compact"] :is(.hd-file, .hd-size, .tl__lane--voice, .tl__ruler span) { display: none; }
+  .hd .ss-stage[data-layout="compact"] .tl { --ruler: 8px; --voice: 0px; }
 }
 @media (max-width: 47.9375em) and (max-height: 45em) { .hd { --drop: 0.5rem; padding-bottom: 0.625rem; } }
 /* Less room, in steps. The drawing scales with its width, so what counts is the shape: 358 wide and this
-   tall, in the stage's own px. First the frames alone tell the timeline */
+   tall, in the stage's own px. First shorter frames */
 @container shot (min-aspect-ratio: 358 / 395) {
   .hd .ss-stage[data-layout="compact"] .tl { --ruler: 8px; --film: 46px; }
   .hd .ss-stage[data-layout="compact"] :is(.tl__lane--voice, .tl__ruler span) { display: none; }

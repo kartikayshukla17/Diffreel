@@ -13,7 +13,9 @@ export function Features() {
         <div className="section-head">
           <h2 id="features-h">
             Code, tests and results on video.{" "}
-            <span className="section-head__more muted">Built from the session file.</span>
+            <span className="section-head__more muted">
+              Each tile shows a session turning into video.
+            </span>
           </h2>
         </div>
         <div className="bento ed">

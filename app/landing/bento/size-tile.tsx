@@ -116,7 +116,7 @@ export function SizeTile() {
     <Tile
       id="sizes"
       title="Exports three video sizes"
-      text="Wide, square and tall from one edit, with the code refitted for each."
+      text="One edit becomes wide, square and tall, with the code refitted for each."
       control={
         <PauseButton what="video sizes" paused={paused} onToggle={() => setPaused(!paused)} />
       }

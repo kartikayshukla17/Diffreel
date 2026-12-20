@@ -28,8 +28,8 @@ export function CodeTile() {
   return (
     <Tile
       id="diffs"
-      title="Types out each code change"
-      text="Added lines appear one at a time, at a speed people can read."
+      title="Turns a diff into typed code"
+      text="A changed file in your session becomes lines that type in, at a speed people can read."
       fade
     >
       <Picture<S>

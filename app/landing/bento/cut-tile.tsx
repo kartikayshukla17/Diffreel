@@ -117,7 +117,7 @@ export function CutTile() {
     <Tile
       id="cuts"
       title="Cuts out the waiting"
-      text="The agent keeps the prompt, the changes and the result."
+      text="Hours of agent work shrink to the prompt, the changes and the result."
       control={<PauseButton what="cutting" paused={paused} onToggle={() => setPaused(!paused)} />}
     >
       <Picture<S> from={from} to={to} loop paused={paused} tokens={PAGE_LOOK} play={play}>

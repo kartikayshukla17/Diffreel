@@ -61,7 +61,7 @@
   --color-wave: color-mix(in oklab, var(--tint) 78%, var(--ground));
   --color-wave-playing: var(--tint);
 
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --text-time: 0.6875rem;

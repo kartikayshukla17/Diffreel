@@ -10,7 +10,7 @@
 
 /* Pause, for a picture that keeps moving. In a card it sits in the top corner, level with the heading */
 .pause-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 6px solid transparent; border-radius: 50%; background: transparent padding-box; color: var(--p-muted); cursor: pointer; transition: color .15s ease, background-color .15s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
-.pane > .pause-btn { position: absolute; top: calc(var(--card-inset) - var(--s-3)); right: calc(var(--card-inset) - var(--s-4)); }
+.pane > .pause-btn { position: absolute; top: calc(var(--card-inset) - var(--s-3)); inset-inline-end: calc(var(--card-inset) - var(--s-4)); }
 .pane:has(> .pause-btn) .pane__copy h3 { padding-inline-end: var(--s-6); }
 @media (hover: hover) { .pause-btn:hover { color: var(--p-ink); background-color: color-mix(in oklab, var(--p-ink) 9%, transparent); } }
 .pause-btn[data-lit] { color: var(--p-ink); background-color: color-mix(in oklab, var(--p-ink) 9%, transparent); }
